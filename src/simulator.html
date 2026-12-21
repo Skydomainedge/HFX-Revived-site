@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="css/04-layout.css">
   <link rel="stylesheet" href="css/05-patterns.css">
 </head>
-<body class="m3-shell m3-theme-transition">
+<body class="m3-shell m3-theme-transition hfx-has-preset-dock">
   <!-- Topbar -->
   <header class="m3-topbar">
     <div class="m3-topbar__inner">
@@ -84,17 +84,19 @@
     <section class="m3-section m3-section--hero">
       <div class="m3-container m3-stack">
         <span class="m3-label-medium m3-muted" data-i18n="sim.eyebrow">Throughput Simulator &amp; v5 Preview</span>
-        <h1 class="m3-display-medium" data-i18n="sim.title">Explore multi-rail throughput.</h1>
+        <h1 class="m3-display-medium" data-i18n="sim.title">Explore multi-rail throughput</h1>
         <p class="m3-body-large m3-muted" data-i18n="sim.lead">
           Toggle Wi-Fi 7 MLO, wired USB speeds, OS throttling, and L4 slow-rail isolation to compare current measurements with 10GbE and USB4 headroom.
         </p>
 
-        <div class="m3-segmented" role="group" aria-label="Simulator presets">
-          <button type="button" class="m3-segmented__btn" data-sim-preset="measured5g" aria-pressed="true" data-i18n="sim.pMeasured">3-Rail Measured (511.2)</button>
-          <button type="button" class="m3-segmented__btn" data-sim-preset="wifi7Solo" aria-pressed="false" data-i18n="sim.pWifi">Wi-Fi 7 Solo (383.0)</button>
-          <button type="button" class="m3-segmented__btn" data-sim-preset="guarded" aria-pressed="false" data-i18n="sim.pGuard">L4 Guard</button>
-          <button type="button" class="m3-segmented__btn" data-sim-preset="mlo2x2" aria-pressed="false" data-i18n="sim.pMlo2">10GbE MLO (2x2) + Gen 2</button>
-          <button type="button" class="m3-segmented__btn" data-sim-preset="mlo4x4" aria-pressed="false" data-i18n="sim.pMlo4">10GbE 4x4 MLO + USB4</button>
+        <div class="hfx-preset-dock">
+          <div class="m3-segmented" role="group" aria-label="Simulator presets">
+            <button type="button" class="m3-segmented__btn" data-sim-preset="measured5g" aria-pressed="true" data-i18n="sim.pMeasured">3-Rail 511.2</button>
+            <button type="button" class="m3-segmented__btn" data-sim-preset="wifi7Solo" aria-pressed="false" data-i18n="sim.pWifi">Wi-Fi 7 Solo</button>
+            <button type="button" class="m3-segmented__btn" data-sim-preset="guarded" aria-pressed="false" data-i18n="sim.pGuard">L4 Guard</button>
+            <button type="button" class="m3-segmented__btn" data-sim-preset="mlo2x2" aria-pressed="false" data-i18n="sim.pMlo2">10G MLO + Gen 2</button>
+            <button type="button" class="m3-segmented__btn" data-sim-preset="mlo4x4" aria-pressed="false" data-i18n="sim.pMlo4">10G 4x4 + USB4</button>
+          </div>
         </div>
       </div>
     </section>
@@ -209,61 +211,63 @@
             <span id="simStatusBadge" class="m3-chip m3-chip--telemetry m3-chip--warn">511.2 MB/s · Early Baseline</span>
           </div>
 
-          <!-- Wireless vs Wired USB summary cards -->
+          <!-- Wireless vs Wired USB summary cards with nested rail sub-meters -->
           <div class="hfx-bus-split">
             <div class="hfx-bus-card">
-              <span class="m3-label-medium m3-muted" data-i18n="sim.busWifiTitle">Wireless Link</span>
-              <span id="simBusWifiSpeed" class="hfx-bus-card__speed">381.2 MB/s</span>
-              <span id="simBusWifiMeta" class="m3-body-small m3-mono m3-muted">2x2 5.76 Gbps -> 5GbE</span>
+              <div class="hfx-bus-card__head">
+                <div class="hfx-bus-card__top">
+                  <span class="m3-label-medium m3-muted" data-i18n="sim.busWifiTitle">Wireless Link</span>
+                  <span id="simBusWifiSpeed" class="hfx-bus-card__speed">381.2 MB/s</span>
+                </div>
+                <span id="simBusWifiMeta" class="m3-body-small m3-mono m3-muted">2x2 5.76 Gbps -> 5GbE</span>
+              </div>
+              <div class="hfx-bus-card__rails">
+                <div class="hfx-gauge-item">
+                  <div class="hfx-gauge-item__head">
+                    <span class="m3-title-small">Wi-Fi 7 6 GHz</span>
+                    <span id="simWifiVal" class="m3-body-small m3-mono">381.2 MB/s</span>
+                  </div>
+                  <div class="hfx-gauge-bar"><div id="simWifiBar" class="hfx-gauge-fill" style="--gauge-pct: 60%; --gauge-color: var(--hfx-rail-wifi);"></div></div>
+                </div>
+                <div class="hfx-gauge-item">
+                  <div class="hfx-gauge-item__head">
+                    <span class="m3-title-small">MLO 5 GHz</span>
+                    <span id="simMlo5Val" class="m3-body-small m3-mono">0.0 MB/s</span>
+                  </div>
+                  <div class="hfx-gauge-bar"><div id="simMlo5Bar" class="hfx-gauge-fill" style="--gauge-pct: 0%; --gauge-color: var(--hfx-rail-mlo);"></div></div>
+                </div>
+              </div>
             </div>
+
             <div class="hfx-bus-card">
-              <span class="m3-label-medium m3-muted" data-i18n="sim.busUsbTitle">Wired USB</span>
-              <span id="simBusUsbSpeed" class="hfx-bus-card__speed">130.0 MB/s</span>
-              <span id="simBusUsbMeta" class="m3-body-small m3-mono m3-muted">USB 3.2 Gen 1 (5 Gbps)</span>
+              <div class="hfx-bus-card__head">
+                <div class="hfx-bus-card__top">
+                  <span class="m3-label-medium m3-muted" data-i18n="sim.busUsbTitle">Wired USB</span>
+                  <span id="simBusUsbSpeed" class="hfx-bus-card__speed">130.0 MB/s</span>
+                </div>
+                <span id="simBusUsbMeta" class="m3-body-small m3-mono m3-muted">USB 3.2 Gen 1 (5 Gbps)</span>
+              </div>
+              <div class="hfx-bus-card__rails">
+                <div class="hfx-gauge-item">
+                  <div class="hfx-gauge-item__head">
+                    <span class="m3-title-small">USB <code>rndis0</code></span>
+                    <span id="simRndisVal" class="m3-body-small m3-mono">110.0 MB/s</span>
+                  </div>
+                  <div class="hfx-gauge-bar"><div id="simRndisBar" class="hfx-gauge-fill" style="--gauge-pct: 20%; --gauge-color: var(--hfx-rail-usb);"></div></div>
+                </div>
+                <div class="hfx-gauge-item">
+                  <div class="hfx-gauge-item__head">
+                    <span class="m3-title-small">USB ADB</span>
+                    <span id="simAdbVal" class="m3-body-small m3-mono">20.0 MB/s</span>
+                  </div>
+                  <div class="hfx-gauge-bar"><div id="simAdbBar" class="hfx-gauge-fill" style="--gauge-pct: 4%; --gauge-color: var(--hfx-rail-adb);"></div></div>
+                </div>
+              </div>
             </div>
           </div>
 
           <div class="hfx-canvas-frame">
             <canvas id="simHistoryCanvas" class="hfx-canvas" width="560" height="190" aria-label="Stacked multi-rail throughput history chart"></canvas>
-          </div>
-
-          <!-- Side-by-side rail meters -->
-          <div class="hfx-gauge-split">
-            <div class="hfx-gauge-group">
-              <span class="m3-label-medium m3-muted" data-i18n="sim.groupWifi">Wireless Rails</span>
-              <div class="hfx-gauge-item">
-                <div class="hfx-gauge-item__head">
-                  <span class="m3-title-small">Wi-Fi 7 6 GHz</span>
-                  <span id="simWifiVal" class="m3-body-small m3-mono">381.2 MB/s</span>
-                </div>
-                <div class="hfx-gauge-bar"><div id="simWifiBar" class="hfx-gauge-fill" style="--gauge-pct: 60%; --gauge-color: var(--hfx-rail-wifi);"></div></div>
-              </div>
-              <div class="hfx-gauge-item">
-                <div class="hfx-gauge-item__head">
-                  <span class="m3-title-small">MLO 5 GHz</span>
-                  <span id="simMlo5Val" class="m3-body-small m3-mono">0.0 MB/s</span>
-                </div>
-                <div class="hfx-gauge-bar"><div id="simMlo5Bar" class="hfx-gauge-fill" style="--gauge-pct: 0%; --gauge-color: var(--hfx-rail-mlo);"></div></div>
-              </div>
-            </div>
-
-            <div class="hfx-gauge-group">
-              <span class="m3-label-medium m3-muted" data-i18n="sim.groupUsb">Wired USB Rails</span>
-              <div class="hfx-gauge-item">
-                <div class="hfx-gauge-item__head">
-                  <span class="m3-title-small">USB <code>rndis0</code></span>
-                  <span id="simRndisVal" class="m3-body-small m3-mono">110.0 MB/s</span>
-                </div>
-                <div class="hfx-gauge-bar"><div id="simRndisBar" class="hfx-gauge-fill" style="--gauge-pct: 20%; --gauge-color: var(--hfx-rail-usb);"></div></div>
-              </div>
-              <div class="hfx-gauge-item">
-                <div class="hfx-gauge-item__head">
-                  <span class="m3-title-small">USB ADB</span>
-                  <span id="simAdbVal" class="m3-body-small m3-mono">20.0 MB/s</span>
-                </div>
-                <div class="hfx-gauge-bar"><div id="simAdbBar" class="hfx-gauge-fill" style="--gauge-pct: 4%; --gauge-color: var(--hfx-rail-adb);"></div></div>
-              </div>
-            </div>
           </div>
 
           <!-- IDM-style 20 GB dynamic range-splitting progress bar directly above Burst Runner -->

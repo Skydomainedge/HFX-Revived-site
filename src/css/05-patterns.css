@@ -436,7 +436,7 @@
   transition: width var(--md-sys-motion-duration-default-spatial) var(--md-sys-motion-spring-default-spatial);
 }
 
-/* Explicit Wireless vs Direct-USB bus split summary */
+/* Explicit Wireless vs Wired USB summary cards with nested rail sub-meters */
 .hfx-bus-split {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -446,18 +446,65 @@
 .hfx-bus-card {
   display: flex;
   flex-direction: column;
-  gap: var(--md-sys-space-1);
+  gap: var(--md-sys-space-2);
   padding: var(--md-sys-space-4);
   border-radius: var(--md-sys-shape-corner-large);
   background-color: var(--md-sys-color-surface-container);
 }
 
+.hfx-bus-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hfx-bus-card__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--md-sys-space-2);
+}
+
 .hfx-bus-card__speed {
   font-family: var(--md-ref-typeface-mono);
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hfx-bus-card__rails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-2);
+  padding: var(--md-sys-space-3);
+  margin-top: var(--md-sys-space-1);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background-color: var(--md-sys-color-surface-container-low);
+}
+
+/* Simulator preset dock (inline single-row pill on desktop, floating M3E dock on mobile) */
+.hfx-preset-dock {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+}
+
+.hfx-preset-dock .m3-segmented {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hfx-preset-dock .m3-segmented::-webkit-scrollbar {
+  display: none;
+}
+
+.hfx-preset-dock .m3-segmented__btn {
+  flex: none;
+  white-space: nowrap;
 }
 
 .hfx-gauge-group {
@@ -748,6 +795,41 @@
 
   .hfx-v5-shell__frame {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Floating M3E bottom preset toolbar on mobile & tablet for thumb-zone switching */
+  body.hfx-has-preset-dock {
+    padding-bottom: 84px;
+  }
+
+  .hfx-preset-dock {
+    position: fixed;
+    left: var(--md-sys-space-3);
+    right: var(--md-sys-space-3);
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: var(--md-sys-z-topbar);
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .hfx-preset-dock .m3-segmented {
+    pointer-events: auto;
+    width: auto;
+    max-width: 100%;
+    padding: 5px;
+    scroll-padding-inline: var(--md-sys-space-3);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-full);
+    background-color: color-mix(in srgb, var(--md-sys-color-surface-container-high) 96%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: var(--md-sys-elevation-level3);
+  }
+
+  .hfx-preset-dock .m3-segmented__btn {
+    min-height: 36px;
+    padding: var(--md-sys-space-1) var(--md-sys-space-3);
+    font-size: var(--md-sys-typescale-body-small-size);
   }
 }
 

@@ -245,12 +245,22 @@ function initSimulator() {
     }
   }
 
-  function syncPresetButtons() {
+  function centerPresetInDock(btn, instant = false) {
+    const dockBar = btn && btn.closest(".m3-segmented");
+    if (!dockBar || dockBar.scrollWidth <= dockBar.clientWidth) return;
+    const targetLeft = Math.max(0, btn.offsetLeft - (dockBar.clientWidth - btn.offsetWidth) / 2);
+    dockBar.scrollTo({ left: targetLeft, behavior: instant || reducedMotion ? "auto" : "smooth" });
+  }
+
+  function syncPresetButtons(instantCenter = false) {
+    let activeBtn = null;
     presetButtons.forEach((btn) => {
       const preset = PRESETS[btn.dataset.simPreset];
       const matches = Boolean(preset) && Object.keys(preset).every((k) => state[k] === preset[k]);
       btn.setAttribute("aria-pressed", String(matches));
+      if (matches) activeBtn = btn;
     });
+    if (activeBtn) centerPresetInDock(activeBtn, instantCenter);
   }
 
   function syncInputs() {
@@ -862,6 +872,7 @@ function initSimulator() {
       burstActive = false;
       if (burstBtn) burstBtn.disabled = false;
       presetButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      centerPresetInDock(btn, false);
       state = { ...PRESETS[key] };
       syncInputs();
       saveState();

@@ -33,7 +33,7 @@ window.HFX_ZH = {
 
   // Home page
   "home.eyebrow": "HFX-Revived · 局域网多轨高速传输",
-  "home.title": "局域网多轨高速传输，从底层洁净重建。",
+  "home.title": "多轨高速传输，底层洁净重建",
   "home.lead": "聚合 Wi-Fi 7 无线与有线 USB 链路，以清晰的分层架构摆脱旧 Java 8 运行时瓶颈，让局域网大文件互传既快又稳。",
   "home.ctaSim": "打开模拟器",
   "home.ctaGit": "访问 GitHub",
@@ -43,7 +43,7 @@ window.HFX_ZH = {
   "home.mode5g": "三轨 511.2",
   "home.modeWifi": "Wi-Fi 7 383",
   "home.modeTarget": "演进目标",
-  "home.diagHeading": "真实硬件实测，直面链路瓶颈。",
+  "home.diagHeading": "真实硬件实测，直面链路瓶颈",
   "home.diagLead": "早期实机测试在 Wi-Fi 7 6 GHz 与有线 USB 协同下已突破 511 MB/s，同时也暴露出移动端系统层的有线限速瓶颈。",
   "home.diagCta": "查看基准与路线",
   "home.stat1Chip": "Wi-Fi 7 6 GHz",
@@ -55,7 +55,7 @@ window.HFX_ZH = {
   "home.stat3Chip": "有线瓶颈",
   "home.stat3Title": "系统限速下的 ADB 慢轨",
   "home.stat3Desc": "在 ColorOS 下与 rndis0 并发时 ADB 掉速明显，促使我们引入慢轨自动隔离。",
-  "home.resetHeading": "摆脱历史包袱，面向高速硬件。",
+  "home.resetHeading": "摆脱历史包袱，面向高速硬件",
   "home.resetLead": "用清晰的六层边界取代累积多年的跨版本补丁，从客户端交互壳一路贯彻到原子落盘。",
   "home.resetCta": "浏览 L1–L6 分层",
   "home.p1Title": "告别旧 Java 8 性能上限",
@@ -66,7 +66,7 @@ window.HFX_ZH = {
   "home.p3Desc": "当系统层或驱动导致 ADB 掉速至 20 MB/s 时，L4 调度层及时隔离，防止尾块被慢轨拖垮。",
   "home.p4Title": "确定性回收与原子落盘",
   "home.p4Desc": "有界超时退出杜绝僵尸工作线程，L6 流式校验通过后才原子重命名发布目标文件。",
-  "home.flowHeading": "一次多轨会话如何保持干净可控。",
+  "home.flowHeading": "一次多轨会话如何保持干净可控",
   "home.flowLead": "点击下方步骤查看链路探测、慢轨隔离、有界回收与原子校验的协作流程。",
   "home.step0": "探测各物理链路",
   "home.step1": "识别系统限速慢轨",
@@ -93,7 +93,7 @@ window.HFX_ZH = {
 
   // Architecture page
   "arch.eyebrow": "分层架构设计",
-  "arch.title": "六层解耦，故障边界清晰。",
+  "arch.title": "六层解耦，故障边界清晰",
   "arch.lead": "UI 不直接触碰底层套接字，会话取消即确定性回收，劣化链路在拖慢尾延迟前即被隔离。",
   "arch.expHeading": "职责与故障边界浏览器",
   "arch.expLead": "点击任意一层（L1–L6），查看它唯一持有的状态、故障边界与升级动因。",
@@ -111,7 +111,7 @@ window.HFX_ZH = {
   "arch.ipcLead": "精简 NDJSON 边界让任意客户端壳直接观测单轨实速、慢轨隔离与有界回收状态。",
   "arch.ipcEvents": "推送事件",
   "arch.ipcCommands": "控制命令",
-  "arch.whyHeading": "为什么 L4 必须隔离被系统限速的有线轨。",
+  "arch.whyHeading": "为什么 L4 必须隔离受限慢轨",
   "arch.whyLead": "ColorOS 实测拆解表明，若不隔离掉速至 20 MB/s 的 ADB，慢轨会显著拖慢多轨收尾效率。",
   "arch.whyCta": "在模拟器中体验",
   "arch.c1Chip": "实测基线 · 511.2 MB/s",
@@ -171,13 +171,13 @@ window.HFX_ZH = {
 
   // Simulator page
   "sim.eyebrow": "多轨吞吐模拟器与 v5 预览",
-  "sim.title": "交互探索多轨传输性能。",
+  "sim.title": "交互探索多轨传输性能",
   "sim.lead": "自由组合 Wi-Fi 7 MLO、高速 USB、系统限速与 L4 慢轨隔离，直观对比当前实测与 10GbE / USB4 硬件演进空间。",
-  "sim.pMeasured": "三轨实测 (511.2)",
-  "sim.pWifi": "Wi-Fi 7 单无线 (383.0)",
-  "sim.pGuard": "L4 慢轨隔离",
-  "sim.pMlo2": "10GbE MLO (2×2) + Gen 2",
-  "sim.pMlo4": "10GbE 4×4 MLO + USB4",
+  "sim.pMeasured": "三轨 511.2",
+  "sim.pWifi": "Wi-Fi 7 单无线",
+  "sim.pGuard": "L4 隔离",
+  "sim.pMlo2": "10G MLO + Gen 2",
+  "sim.pMlo4": "10G 4×4 + USB4",
   "sim.ctrlHeading": "链路与硬件参数",
   "sim.grpWifi": "无线链路",
   "sim.grpUsb": "有线 USB",
@@ -274,7 +274,7 @@ window.HFX_ZH = {
 
   // Roadmap & Benchmarks page
   "road.eyebrow": "基准观测与演进路线",
-  "road.title": "实测驱动演进，里程碑清晰可见。",
+  "road.title": "实测驱动演进，里程碑清晰可见",
   "road.lead": "当前数据反映工程演进阶段的实机观测，基准表现、核心能力状态与运行日志将随各分层落地持续更新。",
   "road.benchHeading": "实测基准与目标区间",
   "road.benchLead": "真实硬件实测快照与重构演进目标的直接对照。",
@@ -311,7 +311,7 @@ window.HFX_ZH = {
 
   // Workshop page
   "ws.eyebrow": "设计系统 · Material 3 Expressive",
-  "ws.title": "纯净实色表面，服务高速本地传输。",
+  "ws.title": "纯净实色表面，服务高速传输",
   "ws.lead": "零渐变、五阶实色表面容器、深浅双主题 WCAG 2.1 AA 对比度与零构建原生交互原语。",
   "ws.btnSheet": "查看 IPC 弹窗",
   "ws.btnBrowse": "浏览组件",

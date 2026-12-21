@@ -8,6 +8,7 @@
   line-height: var(--md-sys-typescale-display-large-line);
   font-weight: var(--md-sys-typescale-display-large-weight);
   letter-spacing: var(--md-sys-typescale-display-large-tracking);
+  text-wrap: balance;
 }
 
 .m3-display-medium {
@@ -17,6 +18,7 @@
   line-height: var(--md-sys-typescale-display-medium-line);
   font-weight: var(--md-sys-typescale-display-medium-weight);
   letter-spacing: var(--md-sys-typescale-display-medium-tracking);
+  text-wrap: balance;
 }
 
 .m3-display-small {
@@ -26,6 +28,7 @@
   line-height: var(--md-sys-typescale-display-small-line);
   font-weight: var(--md-sys-typescale-display-small-weight);
   letter-spacing: var(--md-sys-typescale-display-small-tracking);
+  text-wrap: balance;
 }
 
 .m3-headline-large {
@@ -35,6 +38,7 @@
   line-height: var(--md-sys-typescale-headline-large-line);
   font-weight: var(--md-sys-typescale-headline-large-weight);
   letter-spacing: var(--md-sys-typescale-headline-large-tracking);
+  text-wrap: balance;
 }
 
 .m3-headline-medium {
@@ -44,6 +48,13 @@
   line-height: var(--md-sys-typescale-headline-medium-line);
   font-weight: var(--md-sys-typescale-headline-medium-weight);
   letter-spacing: var(--md-sys-typescale-headline-medium-tracking);
+  text-wrap: balance;
+}
+
+html[lang="zh-CN"] .m3-display-large,
+html[lang="zh-CN"] .m3-display-medium {
+  line-height: 1.2;
+  letter-spacing: -0.015em;
 }
 
 .m3-headline-small {

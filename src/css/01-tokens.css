@@ -68,13 +68,13 @@
   --md-ref-typeface-plain: "Inter", "Segoe UI Variable Text", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
   --md-ref-typeface-mono: "JetBrains Mono", "Cascadia Mono", "Cascadia Code", "SF Mono", "Consolas", "Menlo", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", sans-serif;
 
-  --md-sys-typescale-display-large-size: clamp(2.5rem, 4.4vw, 3.65rem);
-  --md-sys-typescale-display-large-line: 1.06;
+  --md-sys-typescale-display-large-size: clamp(2.15rem, 3.85vw, 3.3rem);
+  --md-sys-typescale-display-large-line: 1.12;
   --md-sys-typescale-display-large-weight: 700;
-  --md-sys-typescale-display-large-tracking: -0.03em;
+  --md-sys-typescale-display-large-tracking: -0.025em;
 
-  --md-sys-typescale-display-medium-size: clamp(2.1rem, 3.4vw, 3rem);
-  --md-sys-typescale-display-medium-line: 1.08;
+  --md-sys-typescale-display-medium-size: clamp(1.9rem, 3.1vw, 2.75rem);
+  --md-sys-typescale-display-medium-line: 1.14;
   --md-sys-typescale-display-medium-weight: 700;
   --md-sys-typescale-display-medium-tracking: -0.025em;
 
