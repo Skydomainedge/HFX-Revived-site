@@ -128,35 +128,35 @@ function computeThroughput(state) {
   }
 
   if (isMeasured2x2Base && state.wifi7 && state.rndis0 && state.adb && !state.l4Guard) {
-    badge = tr("sim.v.measuredBadge", "511.2 MB/s · Early Baseline");
+    badge = tr("sim.v.measuredBadge", "Early Baseline");
     badgeTone = "m3-chip--warn";
     note = tr("sim.v.measuredNote", "Matches current 3-rail observation: Wi-Fi 7 carries 381.2 MB/s alongside rndis0 (110.0 MB/s) and throttled ADB (20.0 MB/s).");
   } else if (isMeasured2x2Base && state.wifi7 && !state.rndis0 && !state.adb) {
-    badge = tr("sim.v.wifiBadge", "Wi-Fi 7 6 GHz Solo");
+    badge = tr("sim.v.wifiBadge", "Wi-Fi 7 Solo");
     badgeTone = "m3-chip--wifi";
     note = tr("sim.v.wifiNote", "Single 320 MHz Wi-Fi 7 6 GHz wireless baseline at 383.0 MB/s with 5GbE headroom remaining.");
   } else if (state.usbGen === "usb4" && is4x4 && state.wifi7 && state.wifi5Mlo && state.hostNic === "10gbe") {
-    badge = tr("sim.v.futureUsb4Badge", "Projected · 10GbE 4x4 MLO + USB4");
+    badge = tr("sim.v.futureUsb4Badge", "4x4 MLO + USB4");
     badgeTone = "m3-chip--mlo";
     note = tr("sim.v.futureUsb4Note", "Next-gen projection for 4x4 MLO + USB4 phones and tablets: wireless saturates 10GbE (1,150 MB/s) while USB4 adds ~1,850 MB/s.");
   } else if (state.usbGen === "gen2" && !is4x4 && state.wifi7 && state.wifi5Mlo && state.hostNic === "10gbe") {
-    badge = tr("sim.v.mlo2Gen2Badge", "Projected · 10GbE 2x2 MLO + USB Gen 2");
+    badge = tr("sim.v.mlo2Gen2Badge", "2x2 MLO + Gen 2");
     badgeTone = "m3-chip--mlo";
     note = tr("sim.v.mlo2Gen2Note", "Projection combining 2x2 dual-band MLO (~700 MB/s over 10GbE) with USB 3.2 Gen 2 (~880 MB/s).");
   } else if (nicCapped) {
-    badge = tr("sim.v.nicCapBadge", `${nicTag} Backhaul Saturated`);
+    badge = tr("sim.v.nicCapBadge", `${nicTag} Saturated`);
     badgeTone = "m3-chip--warn";
     note = tr("sim.v.nicCapNote", `Wireless air throughput (${rawWireless.toFixed(0)} MB/s) reaches the ${nicTag} backhaul ceiling (~${wifiNicCeiling} MB/s) while wired USB adds ${usbTotal.toFixed(1)} MB/s.`);
   } else if (adbQuarantined) {
-    badge = tr("sim.v.guardBadge", "L4 Slow-Rail Guard Active");
+    badge = tr("sim.v.guardBadge", "L4 Guard Active");
     badgeTone = "m3-chip--ok";
     note = tr("sim.v.guardNote", "L4 detects ADB below 35 MB/s and isolates it so tail chunks finish cleanly on fast rails.");
   } else if (!state.colorOsCap) {
-    badge = tr("sim.v.unresBadge", "Unthrottled Projection");
+    badge = tr("sim.v.unresBadge", "Unthrottled");
     badgeTone = "m3-chip--ok";
     note = tr("sim.v.unresNote", `Projected unthrottled aggregate: ${wirelessTotal.toFixed(1)} MB/s wireless + ${usbTotal.toFixed(1)} MB/s over ${usbSpec.label}.`);
   } else {
-    badge = tr("sim.v.mixBadge", "Active Multi-Rail Mix");
+    badge = tr("sim.v.mixBadge", "Active Rail Mix");
     badgeTone = "m3-chip--usb";
     note = tr("sim.v.mixNote", `Active combination delivering ${wirelessTotal.toFixed(1)} MB/s wireless + ${usbTotal.toFixed(1)} MB/s wired USB under the simulated ColorOS throttle profile.`);
   }
@@ -781,7 +781,7 @@ function initSimulator() {
 
     const badge = document.getElementById("simStatusBadge");
     if (badge) {
-      badge.className = `m3-chip m3-chip--telemetry ${res.badgeTone}`;
+      badge.className = `m3-chip m3-chip--telemetry hfx-sim-status-chip ${res.badgeTone}`;
       badge.textContent = res.badge;
     }
 
