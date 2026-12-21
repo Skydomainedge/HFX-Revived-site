@@ -1,8 +1,4 @@
-// Home page: Canvas multi-rail lane preview, 4-step flow switcher & dynamic preview slot
-
-function readToken(name) {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-}
+// Home page: crisp native-DOM vector multi-rail lane preview, KPI roll & 4-step flow switcher
 
 function getBenchCopy(scenario) {
   const isZh = window.HFX_I18N && window.HFX_I18N.isZh();
@@ -16,29 +12,116 @@ function getBenchCopy(scenario) {
 }
 
 function initHeroVisualizer() {
-  const canvas = document.getElementById("heroRailCanvas");
+  const board = document.getElementById("heroRailLanes");
   const modeButtons = document.querySelectorAll("[data-hero-mode]");
   const pauseBtn = document.getElementById("heroPauseBtn");
   const speedEl = document.getElementById("heroSpeedReadout");
   const noteEl = document.getElementById("heroModeNote");
   const badgeEl = document.getElementById("heroModeBadge");
-  if (!canvas || !window.HFX_DATA) return;
+  if (!board || !window.HFX_DATA) return;
 
-  const ctx = canvas.getContext("2d");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let activeKey = "combined5g";
   let paused = reducedMotion;
-  let phase = 0;
+  let shownSpeed = 511.2;
+  let speedRaf = null;
 
   function syncPauseLabel() {
     if (!pauseBtn) return;
     const i18n = window.HFX_I18N;
+    pauseBtn.setAttribute("aria-pressed", String(paused));
     pauseBtn.textContent = paused
       ? (i18n ? i18n.t("ui.resumeMotion", "Resume Motion") : "Resume Motion")
       : (i18n ? i18n.t("ui.pauseMotion", "Pause Motion") : "Pause Motion");
+    board.classList.toggle("is-paused", paused);
   }
 
-  function applyMode(key) {
+  function animateSpeed(target, instant) {
+    if (!speedEl) return;
+    if (speedRaf) {
+      window.cancelAnimationFrame(speedRaf);
+      speedRaf = null;
+    }
+    if (instant || reducedMotion || Math.abs(target - shownSpeed) < 0.2) {
+      shownSpeed = target;
+      speedEl.textContent = `${target.toFixed(1)} MB/s`;
+      return;
+    }
+    const startVal = shownSpeed;
+    const startTs = performance.now();
+    const duration = 260;
+
+    function tick(now) {
+      const t = Math.min(1, (now - startTs) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      shownSpeed = startVal + (target - startVal) * eased;
+      speedEl.textContent = `${shownSpeed.toFixed(1)} MB/s`;
+      if (t < 1) {
+        speedRaf = window.requestAnimationFrame(tick);
+      } else {
+        shownSpeed = target;
+        speedEl.textContent = `${target.toFixed(1)} MB/s`;
+        speedRaf = null;
+      }
+    }
+    speedRaf = window.requestAnimationFrame(tick);
+  }
+
+  function syncLaneSpans() {
+    board.querySelectorAll(".hfx-lane-track").forEach((track) => {
+      const span = Math.max(120, track.clientWidth + 12);
+      track.style.setProperty("--lane-span", `${span}px`);
+    });
+  }
+
+  function renderLanes(scenario) {
+    const idleLabel = window.HFX_I18N ? window.HFX_I18N.t("ui.idle", "Idle") : "Idle";
+    board.innerHTML = "";
+
+    scenario.rails.forEach((rail) => {
+      const row = document.createElement("div");
+      row.className = "hfx-lane-row";
+
+      const name = document.createElement("span");
+      name.className = "hfx-lane-name";
+      name.textContent = rail.name;
+
+      const track = document.createElement("div");
+      track.className = "hfx-lane-track";
+      track.style.setProperty("--lane-color", `var(${rail.colorToken})`);
+
+      const fillRatio = rail.mbps > 0 ? Math.min(100, Math.max(8, Math.round((rail.mbps / 460) * 100))) : 0;
+      const fill = document.createElement("div");
+      fill.className = "hfx-lane-fill";
+      fill.style.setProperty("--lane-pct", `${fillRatio}%`);
+      track.appendChild(fill);
+
+      if (rail.mbps > 0 && !reducedMotion) {
+        const packetCount = Math.max(1, Math.min(5, Math.round(rail.mbps / 75)));
+        const durSec = Math.max(1.35, Math.min(4.6, 4.6 - (rail.mbps / 460) * 3.1));
+        for (let p = 0; p < packetCount; p += 1) {
+          const pkt = document.createElement("span");
+          pkt.className = "hfx-lane-packet";
+          pkt.setAttribute("aria-hidden", "true");
+          pkt.style.setProperty("--pkt-dur", `${durSec.toFixed(2)}s`);
+          pkt.style.setProperty("--pkt-delay", `-${((p / packetCount) * durSec).toFixed(2)}s`);
+          track.appendChild(pkt);
+        }
+      }
+
+      const val = document.createElement("span");
+      val.className = `hfx-lane-val${rail.mbps > 0 ? "" : " is-idle"}`;
+      val.textContent = rail.mbps > 0 ? `${rail.mbps.toFixed(1)} MB/s` : idleLabel;
+
+      row.append(name, track, val);
+      board.appendChild(row);
+    });
+
+    syncLaneSpans();
+    board.classList.toggle("is-paused", paused);
+  }
+
+  function applyMode(key, animate = false) {
     const scenario = window.HFX_DATA.benchmarks[key] || window.HFX_DATA.benchmarks.combined5g;
     const copy = getBenchCopy(scenario);
     activeKey = scenario.id;
@@ -47,7 +130,7 @@ function initHeroVisualizer() {
       btn.setAttribute("aria-pressed", String(btn.dataset.heroMode === activeKey));
     });
 
-    if (speedEl) speedEl.textContent = `${scenario.totalMBps.toFixed(1)} MB/s`;
+    animateSpeed(scenario.totalMBps, !animate);
     if (noteEl) noteEl.textContent = copy.summary;
     if (badgeEl) {
       const toneClass = scenario.tone === "ok"
@@ -58,102 +141,31 @@ function initHeroVisualizer() {
       badgeEl.className = `m3-chip m3-chip--telemetry ${toneClass}`;
       badgeEl.textContent = copy.badge;
     }
+
+    renderLanes(scenario);
     syncPauseLabel();
-    drawFrame();
-  }
-
-  function drawFrame() {
-    const scenario = window.HFX_DATA.benchmarks[activeKey];
-    const w = canvas.width;
-    const h = canvas.height;
-    const isZh = window.HFX_I18N && window.HFX_I18N.isZh();
-
-    const bg = readToken("--md-sys-color-surface-container-lowest");
-    const trackBg = readToken("--md-sys-color-surface-container-high");
-    const textMain = readToken("--md-sys-color-on-surface");
-    const textMuted = readToken("--md-sys-color-on-surface-variant");
-
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, w, h);
-
-    const rowHeight = 46;
-    const startY = 18;
-    const trackX = 148;
-    const trackW = w - trackX - 92;
-
-    scenario.rails.forEach((rail, idx) => {
-      const y = startY + idx * rowHeight;
-      const color = readToken(rail.colorToken);
-
-      ctx.fillStyle = textMain;
-      ctx.font = "600 12px Inter, 'PingFang SC', 'Microsoft YaHei UI', system-ui, sans-serif";
-      ctx.textBaseline = "middle";
-      ctx.fillText(rail.name, 14, y + 16);
-
-      ctx.fillStyle = trackBg;
-      ctx.beginPath();
-      ctx.roundRect(trackX, y + 6, trackW, 20, 10);
-      ctx.fill();
-
-      if (rail.mbps > 0) {
-        const fillRatio = Math.min(1, rail.mbps / 460);
-        const packetCount = Math.max(1, Math.round(rail.mbps / 75));
-        const speedFactor = 0.25 + fillRatio * 1.9;
-        const barW = Math.max(14, Math.round(trackW * fillRatio));
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.roundRect(trackX, y + 6, trackW, 20, 10);
-        ctx.clip();
-
-        ctx.globalAlpha = 0.24;
-        ctx.fillStyle = color;
-        ctx.fillRect(trackX, y + 6, barW, 20);
-
-        ctx.globalAlpha = 1;
-        for (let p = 0; p < packetCount; p += 1) {
-          const offset = ((phase * speedFactor * 48) + p * (trackW / packetCount)) % (trackW + 34);
-          const px = trackX + offset - 28;
-          ctx.beginPath();
-          ctx.roundRect(px, y + 10, 26, 12, 6);
-          ctx.fill();
-        }
-        ctx.restore();
-      }
-
-      ctx.fillStyle = rail.mbps > 0 ? textMain : textMuted;
-      ctx.font = "600 12px 'JetBrains Mono', 'Cascadia Mono', Consolas, 'PingFang SC', 'Microsoft YaHei UI', sans-serif";
-      const idleLabel = isZh ? "--" : "Idle";
-      const valText = rail.mbps > 0 ? `${rail.mbps.toFixed(1)} MB/s` : idleLabel;
-      ctx.fillText(valText, trackX + trackW + 12, y + 16);
-    });
-  }
-
-  function tick() {
-    if (!paused) {
-      phase += 0.016;
-      drawFrame();
-    }
-    window.requestAnimationFrame(tick);
   }
 
   modeButtons.forEach((btn) => {
-    btn.addEventListener("click", () => applyMode(btn.dataset.heroMode));
+    btn.addEventListener("click", () => applyMode(btn.dataset.heroMode, true));
   });
 
   if (pauseBtn) {
     pauseBtn.addEventListener("click", () => {
       paused = !paused;
-      pauseBtn.setAttribute("aria-pressed", String(paused));
       syncPauseLabel();
-      drawFrame();
     });
   }
 
-  window.addEventListener("hfx:themechange", drawFrame);
-  window.addEventListener("hfx:langchange", () => applyMode(activeKey));
-  applyMode("combined5g");
-  window.requestAnimationFrame(tick);
+  if ("ResizeObserver" in window) {
+    const obs = new ResizeObserver(syncLaneSpans);
+    obs.observe(board);
+  } else {
+    window.addEventListener("resize", syncLaneSpans);
+  }
+
+  window.addEventListener("hfx:langchange", () => applyMode(activeKey, false));
+  applyMode("combined5g", false);
 }
 
 // Four-step transfer & recovery stepper

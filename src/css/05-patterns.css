@@ -48,6 +48,91 @@
   border-radius: var(--md-sys-shape-corner-medium);
 }
 
+/* Crisp vector DOM multi-rail lane board (zero raster text blur at any zoom/DPR) */
+.hfx-lane-board {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-3);
+  padding: var(--md-sys-space-4);
+  border-radius: var(--md-sys-shape-corner-large);
+  background-color: var(--md-sys-color-surface-container-lowest);
+}
+
+.hfx-lane-row {
+  display: grid;
+  grid-template-columns: minmax(0, 128px) minmax(0, 1fr) minmax(0, 86px);
+  align-items: center;
+  gap: var(--md-sys-space-3);
+}
+
+.hfx-lane-name {
+  font-size: var(--md-sys-typescale-body-small-size);
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hfx-lane-track {
+  position: relative;
+  height: 20px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-sys-color-surface-container-high);
+  overflow: hidden;
+}
+
+.hfx-lane-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--lane-pct, 0%);
+  border-radius: inherit;
+  background-color: var(--lane-color, var(--md-sys-color-primary));
+  opacity: 0.24;
+  transition: width var(--md-sys-motion-duration-default-spatial) var(--md-sys-motion-spring-default-spatial);
+}
+
+@keyframes hfx-packet-glide {
+  from { transform: translate3d(-30px, 0, 0); }
+  to { transform: translate3d(var(--lane-span, 240px), 0, 0); }
+}
+
+.hfx-lane-packet {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 24px;
+  height: 12px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--lane-color, var(--md-sys-color-primary));
+  animation: hfx-packet-glide var(--pkt-dur, 2.4s) linear infinite;
+  animation-delay: var(--pkt-delay, 0s);
+  will-change: transform;
+}
+
+.hfx-lane-board.is-paused .hfx-lane-packet {
+  animation-play-state: paused;
+}
+
+.hfx-lane-val {
+  font-family: var(--md-ref-typeface-mono);
+  font-size: var(--md-sys-typescale-body-small-size);
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--md-sys-color-on-surface);
+}
+
+.hfx-lane-val.is-idle {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hfx-lane-packet {
+    display: none;
+  }
+}
+
 /* 2. Stat highlight cards & numbered badges */
 .hfx-stat-card {
   display: flex;
@@ -692,5 +777,17 @@
 
   .hfx-bus-split {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .hfx-lane-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: var(--md-sys-space-2);
+  }
+
+  .hfx-lane-track {
+    grid-column: 1 / -1;
+    order: 3;
   }
 }

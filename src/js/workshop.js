@@ -1,5 +1,9 @@
 // Stage 3 Workshop interactive logic (reads dynamic HFX_DATA + bilingual HFX_ZH_REPORT)
 
+function wsTr(key, fallback) {
+  return window.HFX_I18N ? window.HFX_I18N.t(key, fallback) : fallback;
+}
+
 // Spring comparison tester
 function initMotionTester() {
   const triggerBtn = document.getElementById("springTriggerBtn");
@@ -14,18 +18,22 @@ function initMotionTester() {
       track.style.setProperty("--puck-travel", `${travel}px`);
     });
   };
+  const syncLabel = () => {
+    if (!stateLabel) return;
+    stateLabel.textContent = toggled
+      ? wsTr("ws.springMoved", "Displaced: compare Spatial overshoot against critically damped Effects.")
+      : wsTr("ws.springRest", 'Click "Replay Springs" to compare both curves. Automatically collapses under prefers-reduced-motion.');
+  };
+
   syncTravel();
   window.addEventListener("resize", syncTravel);
+  window.addEventListener("hfx:langchange", syncLabel);
 
   triggerBtn.addEventListener("click", () => {
     syncTravel();
     toggled = !toggled;
     tracks.forEach((track) => track.classList.toggle("is-triggered", toggled));
-    if (stateLabel) {
-      stateLabel.textContent = toggled
-        ? "Displaced: compare Spatial overshoot against critically damped Effects."
-        : "Resting state: trigger again to replay both curves.";
-    }
+    syncLabel();
   });
 }
 
@@ -63,19 +71,20 @@ function initControlsSandbox() {
 
   const sync = () => {
     const streams = Number(streamSlider.value);
-    if (streamValue) streamValue.textContent = `${streams} stream${streams > 1 ? "s" : ""}`;
+    const unit = wsTr("ws.streamUnit", streams > 1 ? "streams" : "stream");
+    if (streamValue) streamValue.textContent = `${streams} ${unit}`;
     if (!policySummary) return;
 
     if (usbSwitch.checked && adbSwitch.checked && !guardSwitch.checked) {
-      policySummary.textContent = "Warning: rndis0 (~110 MB/s) + suppressed ADB (~20 MB/s) active without guard.";
+      policySummary.textContent = wsTr("ws.polWarn", "Warning: rndis0 (~110 MB/s) + throttled ADB (~20 MB/s) active without guard.");
     } else if (usbSwitch.checked && adbSwitch.checked && guardSwitch.checked) {
-      policySummary.textContent = `L4 Guard active: rndis0 uses ${streams} streams; 20 MB/s ADB quarantined.`;
+      policySummary.textContent = wsTr("ws.polGuard", `L4 Guard active: rndis0 uses ${streams} streams; 20 MB/s ADB quarantined.`).replace("{n}", String(streams));
     } else if (usbSwitch.checked) {
-      policySummary.textContent = `Wired NIC active with ${streams} streams alongside Wi-Fi 7 6 GHz.`;
+      policySummary.textContent = wsTr("ws.polUsb", `Wired NIC active with ${streams} streams alongside Wi-Fi 7 6 GHz.`).replace("{n}", String(streams));
     } else if (adbSwitch.checked) {
-      policySummary.textContent = `Fallback ADB active with ${streams} streams.`;
+      policySummary.textContent = wsTr("ws.polAdb", `Fallback ADB active with ${streams} streams.`).replace("{n}", String(streams));
     } else {
-      policySummary.textContent = "Wired rails off: wireless Wi-Fi 7 6 GHz solo (~383 MB/s).";
+      policySummary.textContent = wsTr("ws.polWifi", "Wired rails off: wireless Wi-Fi 7 6 GHz solo (~383 MB/s).");
     }
   };
 
@@ -83,6 +92,7 @@ function initControlsSandbox() {
     el.addEventListener("input", sync);
     el.addEventListener("change", sync);
   });
+  window.addEventListener("hfx:langchange", sync);
   sync();
 }
 

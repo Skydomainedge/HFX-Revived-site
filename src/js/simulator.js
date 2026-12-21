@@ -326,11 +326,11 @@ function initSimulator() {
     ctx.globalAlpha = 1;
   }
 
-  // HiDPI-sharp discrete spaced packet telemetry chart (240ms unified upward draw)
+  // HiDPI-sharp discrete spaced packet telemetry chart (240ms unified upward draw, up to 3x DPR)
   function drawChart() {
     const cssW = canvas.clientWidth || 560;
     const cssH = 190;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
     const targetW = Math.round(cssW * dpr);
     const targetH = Math.round(cssH * dpr);
     if (canvas.width !== targetW || canvas.height !== targetH) {
@@ -482,7 +482,7 @@ function initSimulator() {
     if (idmCanvas && idmCtx) {
       const cssW = idmCanvas.clientWidth || 440;
       const cssH = 18;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
       const targetW = Math.round(cssW * dpr);
       const targetH = Math.round(cssH * dpr);
       if (idmCanvas.width !== targetW || idmCanvas.height !== targetH) {
@@ -701,6 +701,56 @@ function initSimulator() {
     pushDiscreteSample(base);
   }
 
+  const kpiVals = { total: null, wifi: null, usb: null };
+  let kpiRaf = null;
+
+  function animateKpiReadouts(res, instant) {
+    const elTotal = document.getElementById("simTotalValue");
+    const elWifi = document.getElementById("simBusWifiSpeed");
+    const elUsb = document.getElementById("simBusUsbSpeed");
+    if (kpiRaf) {
+      window.cancelAnimationFrame(kpiRaf);
+      kpiRaf = null;
+    }
+
+    if (instant || reducedMotion || kpiVals.total === null) {
+      kpiVals.total = res.total;
+      kpiVals.wifi = res.wirelessTotal;
+      kpiVals.usb = res.usbTotal;
+      if (elTotal) elTotal.textContent = res.total.toFixed(1);
+      if (elWifi) elWifi.textContent = `${res.wirelessTotal.toFixed(1)} MB/s`;
+      if (elUsb) elUsb.textContent = `${res.usbTotal.toFixed(1)} MB/s`;
+      return;
+    }
+
+    const from = { ...kpiVals };
+    const startTs = performance.now();
+    const duration = 240;
+
+    function tick(now) {
+      const t = Math.min(1, (now - startTs) / duration);
+      const e = 1 - Math.pow(1 - t, 3);
+      kpiVals.total = from.total + (res.total - from.total) * e;
+      kpiVals.wifi = from.wifi + (res.wirelessTotal - from.wifi) * e;
+      kpiVals.usb = from.usb + (res.usbTotal - from.usb) * e;
+      if (elTotal) elTotal.textContent = kpiVals.total.toFixed(1);
+      if (elWifi) elWifi.textContent = `${kpiVals.wifi.toFixed(1)} MB/s`;
+      if (elUsb) elUsb.textContent = `${kpiVals.usb.toFixed(1)} MB/s`;
+      if (t < 1) {
+        kpiRaf = window.requestAnimationFrame(tick);
+      } else {
+        kpiVals.total = res.total;
+        kpiVals.wifi = res.wirelessTotal;
+        kpiVals.usb = res.usbTotal;
+        if (elTotal) elTotal.textContent = res.total.toFixed(1);
+        if (elWifi) elWifi.textContent = `${res.wirelessTotal.toFixed(1)} MB/s`;
+        if (elUsb) elUsb.textContent = `${res.usbTotal.toFixed(1)} MB/s`;
+        kpiRaf = null;
+      }
+    }
+    kpiRaf = window.requestAnimationFrame(tick);
+  }
+
   function render(addSample = true, resetChunks = true) {
     const res = computeThroughput(state);
     const setText = (id, val) => {
@@ -708,10 +758,9 @@ function initSimulator() {
       if (el) el.textContent = val;
     };
 
-    setText("simTotalValue", res.total.toFixed(1));
-    setText("simBusWifiSpeed", `${res.wirelessTotal.toFixed(1)} MB/s`);
+    const isBooting = document.documentElement.classList.contains("hfx-booting");
+    animateKpiReadouts(res, isBooting || !resetChunks);
     setText("simBusWifiMeta", res.busWifiMeta);
-    setText("simBusUsbSpeed", `${res.usbTotal.toFixed(1)} MB/s`);
     setText("simBusUsbMeta", res.busUsbMeta);
     setText("simDiagnosticNote", res.note);
 
@@ -864,6 +913,18 @@ function initSimulator() {
     drawChart();
     drawIdmBar(computeThroughput(state));
   };
+
+  // Reallocate HiDPI Canvas buffers cleanly whenever browser zoom / DPR changes
+  function watchDprChange() {
+    const mq = window.matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`);
+    const onDpr = () => {
+      redrawCanvases();
+      watchDprChange();
+    };
+    if (mq.addEventListener) mq.addEventListener("change", onDpr, { once: true });
+  }
+  watchDprChange();
+
   window.addEventListener("resize", redrawCanvases);
   window.addEventListener("hfx:themechange", redrawCanvases);
   window.addEventListener("hfx:langchange", () => render(false, false));
