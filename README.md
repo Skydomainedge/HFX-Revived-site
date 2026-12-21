@@ -1,67 +1,111 @@
+<div align="center">
+
 # HFX-Revived Site
 
-Product preview, layered architecture explorer, and interactive dual-bus throughput simulator for **[HFX-Revived](https://github.com/Skydomainedge/HFX-Revived)** — built with **zero-bundler native HTML5, CSS3, and ES6 JavaScript** on **Google Material 3 Expressive (M3E)**.
+**Zero-Bundler Material 3 Expressive Product Preview, Layered Architecture Explorer & Multi-Rail Throughput Simulator**
 
-- **Live Preview (GitHub Pages)**: <https://skydomainedge.github.io/hfx-revived-site/>
-- **Main Engineering Repository**: <https://github.com/Skydomainedge/HFX-Revived>
+[![Live Site](https://img.shields.io/badge/Live_Site-skydomainedge.github.io-0B57D0?style=flat-square&logo=githubpages&logoColor=white)](https://skydomainedge.github.io/hfx-revived-site/)
+[![Pages CI](https://img.shields.io/github/actions/workflow/status/Skydomainedge/hfx-revived-site/pages.yml?branch=main&style=flat-square&label=Pages_CI&logo=githubactions&logoColor=white)](https://github.com/Skydomainedge/hfx-revived-site/actions/workflows/pages.yml)
+[![Stack](https://img.shields.io/badge/Stack-HTML5_%C2%B7_CSS3_%C2%B7_ES6-006875?style=flat-square)](./src)
+[![Design](https://img.shields.io/badge/UI-Material_3_Expressive-5D32D6?style=flat-square)](./DESIGN_FREEZE.md)
+[![WCAG AA](https://img.shields.io/badge/WCAG_2.1_AA-62%2F62_Pass-126B3A?style=flat-square)](./scripts/lint_m3e.py)
+[![i18n](https://img.shields.io/badge/i18n-EN_%2F_%E4%B8%AD%E6%96%87-1A202C?style=flat-square)](./src/i18n)
+[![License](https://img.shields.io/badge/License-GPL--3.0-232A38?style=flat-square)](./LICENSE)
 
-## Highlights
+**[Live Preview](https://skydomainedge.github.io/hfx-revived-site/)** · **[Throughput Simulator](https://skydomainedge.github.io/hfx-revived-site/simulator.html)** · **[L1–L6 Architecture](https://skydomainedge.github.io/hfx-revived-site/architecture.html)** · **[Core Engine Repo](https://github.com/Skydomainedge/HFX-Revived)**
 
-- **Pure Solid-Tonal Material 3 Expressive UI**: Zero CSS gradients, zero neon glow rims, 5-level tonal surface containers, Dark & Light themes passing **62/62 WCAG 2.1 AA** contrast checks, gliding spring pill indicators, and full `prefers-reduced-motion` support.
-- **Bilingual (`EN / 中文`) with Zero-Flash Lifecycle**: Pre-paint `boot.js` + synchronous `defer` locale hydration eliminate dark-to-light and English-to-Chinese flicker across multi-page navigation.
-- **Interactive Dual-Bus Throughput Simulator (`simulator.html`)**:
-  - Strictly separates **Path A (Wireless → PC 5GbE / 10GbE NIC: Wi-Fi 7 6 GHz 320 MHz + MLO 5 GHz 160 MHz, 2×2 / 4×4 MIMO)** from **Path B (Direct Wired USB: USB 3.2 Gen 1 / Gen 2 / USB4 phone & tablet tiers)**.
-  - Includes a **20 GB IDM-style dynamic range-splitting progress bar** (randomized uneven breakpoints + mid-flight range halving) and a **discrete spaced packet-capsule Canvas chart**.
-- **Data-Driven Evaluation Intake (`intake/` + `scripts/sync_report.py`)**: Keeps site benchmarks, feature readiness, diagnostic logs, and real UI screenshot slots synchronized with verified engineering runs rather than fabricated claims.
+</div>
 
-## Honest Baseline Scope
+---
 
-HFX-Revived is undergoing a clean-slate architectural baseline upgrade to move beyond legacy Java 8 performance bottlenecks and cross-version maintenance debt:
+## Overview
 
-- **Path A (Wireless → PC 5GbE NIC)**: `383.0 MB/s` solo (`~381.2 MB/s` in 3-rail mode) — still below the 5GbE NIC ceiling.
-- **Path B (Direct USB 3.2 Gen 1, 5 Gbps)**: `rndis0` virtual NIC carries `~110.0 MB/s` while `USB ADB` is suppressed to `~20.0 MB/s` (`~130.0 MB/s` combined, suspected ColorOS OS-level throttling) — far below USB 3.2 Gen 1 capacity.
-- **Combined Provisional Observation**: `511.2 MB/s` across both unsaturated physical buses; 10GbE MLO (`2×2` / `4×4`) and USB Gen 2 / USB4 presets are clearly labeled as theoretical projections.
+Frontend showcase and interactive workbench for **[HFX-Revived](https://github.com/Skydomainedge/HFX-Revived)** — a clean-slate multi-rail local file transfer engine combining **Wi-Fi 7 (6 GHz / MLO)** and **high-speed wired USB** without legacy Java 8 bottlenecks.
 
-## Repository Layout
+Built in **zero-bundler native Web standards** (`0` build tools, `0` `node_modules/`): pure semantic HTML5, layered CSS3 Custom Properties, HiDPI HTML5 Canvas visualizers, and modular Vanilla ES6 JavaScript.
+
+```text
+  [ Live Site: https://skydomainedge.github.io/hfx-revived-site/ ]
+  ├── index.html         ── Product overview + live multi-rail lane canvas
+  ├── architecture.html  ── L1–L6 fault-boundary explorer + NDJSON local IPC browser
+  ├── simulator.html     ── 5GbE/10GbE MLO + USB4 simulator, 20 GB IDM chunk bar & v5 shell
+  ├── roadmap.html       ── Hardware observations, capability matrix & upgrade milestones
+  └── workshop.html      ── Material 3 Expressive tonal tokens, motion springs & primitives
+```
+
+---
+
+## Live Pages & Interactive Modules
+
+| Route | Live URL | Key Capabilities |
+| :--- | :--- | :--- |
+| **Overview** | [`/`](https://skydomainedge.github.io/hfx-revived-site/) | Live multi-rail Canvas lane preview, hardware observation cards, 4-step lifecycle flow |
+| **Architecture** | [`/architecture.html`](https://skydomainedge.github.io/hfx-revived-site/architecture.html) | Interactive `L1`–`L6` ownership explorer, versioned `NDJSON` JSON-RPC 2.0 IPC contract browser |
+| **Simulator** | [`/simulator.html`](https://skydomainedge.github.io/hfx-revived-site/simulator.html) | Wi-Fi 7 MLO (`2×2`/`4×4`, `5GbE`/`10GbE`) & USB (`Gen 1`/`Gen 2`/`USB4`), `240ms` discrete packet bar chart, **20 GB IDM dynamic range-splitting progress bar**, v5 M3E shell concept |
+| **Roadmap** | [`/roadmap.html`](https://skydomainedge.github.io/hfx-revived-site/roadmap.html) | Benchmark comparison table, data-driven capability readiness, sanitized field logs & four-phase plan |
+| **Workshop** | [`/workshop.html`](https://skydomainedge.github.io/hfx-revived-site/workshop.html) | Solid-tonal M3E surface hierarchy, typography scale, spatial vs. effects spring tester, live primitives |
+
+---
+
+## Current Field Observations (Baseline Snapshot)
+
+| Scenario | Observed / Target | Status | Summary |
+| :--- | :---: | :---: | :--- |
+| **Wi-Fi 7 6 GHz Solo** | `383.0 MB/s` | `Observed` | Single `320 MHz` 6 GHz link with headroom remaining on `5GbE` |
+| **3-Rail Combined** | `511.2 MB/s` | `Early Baseline` | Wi-Fi 7 (`~381.2`) + USB `rndis0` (`~110.0`) + throttled ADB (`~20.0`) |
+| **Next-Gen Target** | `880+ MB/s` | `Target` | Post-Java-8 framing + L4 slow-rail isolation scaling toward wire ceilings |
+
+---
+
+## Design & Engineering Contract
+
+- **Solid-Tonal M3E Surface System**: Zero CSS gradients, zero neon glow shadows, 5 tonal elevation containers, Dark & Light themes passing **62/62 WCAG 2.1 AA** pairs.
+- **Zero-FOUC Multi-Page Lifecycle**: Synchronous pre-paint [`src/js/boot.js`](./src/js/boot.js) + `defer`-time [`src/js/i18n.js`](./src/js/i18n.js) eliminate theme and `EN / 中文` language flashes across navigation, paired with gliding M3E spring pill indicators.
+- **Data-Driven Intake Pipeline**: Edit [`intake/EVALUATION_REPORT.json`](./intake/EVALUATION_REPORT.json) and run `python scripts/sync_report.py` to validate telemetry and regenerate site data modules automatically.
+
+---
+
+## Directory Structure
 
 ```text
 .
-├── .github/workflows/pages.yml   # Automated M3E lint + GitHub Pages deployment (publishes src/)
-├── DESIGN_FREEZE.md              # Frozen visual DNA (open/extensible layout & content)
-├── VISUAL_HIGHLIGHTS_BACKLOG.md  # Planned visual anchors & M3E pattern motion backlog
-├── intake/                       # Dev-Agent evaluation report schema & collection kit
+├── .github/workflows/pages.yml   # CI lint gate + GitHub Pages deploy (publishes src/)
+├── DESIGN_FREEZE.md              # Frozen M3E visual DNA (layout/content open to evolve)
+├── VISUAL_HIGHLIGHTS_BACKLOG.md  # Planned visual anchors & M3E motion patterns
+├── intake/                       # Benchmark report schema & Dev-Agent collection kit
 ├── scripts/
-│   ├── lint_m3e.py               # WCAG AA contrast, zero-gradient, token & link linter
-│   └── sync_report.py            # Syncs intake/EVALUATION_REPORT.json -> src/js/hfx-data.js
+│   ├── lint_m3e.py               # WCAG AA contrast, zero-gradient, token & relative-link linter
+│   └── sync_report.py            # Compiles intake/EVALUATION_REPORT.json -> src/js/hfx-data.js
 └── src/                          # Deployable zero-bundler static site root
-    ├── index.html                # Overview & live multi-rail lane canvas
-    ├── architecture.html         # L1-L6 layered baseline & NDJSON IPC explorer
-    ├── simulator.html            # Dual-bus simulator, 20 GB IDM chunk bar & v5 shell concept
-    ├── roadmap.html              # Evaluation table, dynamic features, logs & preview slots
-    ├── workshop.html             # M3E color roles, typography, motion & component workbench
-    ├── css/                      # Layered stylesheets (01-tokens through 05-patterns)
-    ├── i18n/                     # Isolated Simplified Chinese locale packs
-    └── js/                       # Modular zero-dependency ES6 scripts
+    ├── *.html                    # 5 semantic HTML5 pages
+    ├── assets/svg/               # Vector brand mark
+    ├── css/                      # 01-tokens -> 02-motion -> 03-components -> 04-layout -> 05-patterns
+    ├── i18n/                     # Isolated zh-CN locale packs
+    └── js/                       # boot, i18n, shell, hfx-data & per-page modules
 ```
 
-## Local Development & Verification
+---
 
-Serve `src/` with any static HTTP server (zero `npm install` or bundler required):
+## Quickstart & Verification
 
 ```bash
+# 1. Serve locally (zero build step)
 python -m http.server 4173 --directory src
-# Open http://127.0.0.1:4173/
-```
+# -> http://127.0.0.1:4173/
 
-Run the M3E visual/token/WCAG AA linter or sync an updated engineering report:
-
-```bash
+# 2. Run M3E token, zero-gradient, WCAG AA & link checks
 python scripts/lint_m3e.py --stage all src
+
+# 3. Sync updated engineering benchmarks into src/js/hfx-data.js
 python scripts/sync_report.py
 ```
 
-## Author, Upstream Credit & License
+---
+
+## Maintainer, Attribution & License
 
 - **Maintainer**: [`Skydomainedge`](https://github.com/Skydomainedge)
-- **Upstream Attribution**: Conceptually derived from [`weixiansen574/HybridFileXfer`](https://github.com/weixiansen574/HybridFileXfer) (`v3.0.0-beta`, baseline commit `14e75ab`)
-- **License**: GNU General Public License v3.0 (GPL-3.0). See [LICENSE](./LICENSE).
+- **Upstream Credit**: Conceptually derived from [`weixiansen574/HybridFileXfer`](https://github.com/weixiansen574/HybridFileXfer) (`v3.0.0-beta`, commit `14e75ab`)
+- **License**: GNU General Public License v3.0 ([`LICENSE`](./LICENSE))
+
+<!-- Topics: hfx-revived, material-3-expressive, zero-bundler, html5-canvas, wifi7, usb4, throughput-simulator, bilingual, github-pages -->
