@@ -1,0 +1,31 @@
+GNU GENERAL PUBLIC LICENSE
+Version 3, 29 June 2007 (GPL-3.0)
+
+Copyright (C) 2026 Skydomainedge
+
+This repository (the HFX-Revived product preview and UX showcase website) is
+distributed under the terms of the GNU General Public License as published by
+the Free Software Foundation, version 3 of the License (GPL-3.0).
+
+Full license text:
+  https://www.gnu.org/licenses/gpl-3.0.txt
+
+Upstream Attribution & Modification Notice (GPL-3.0 Section 5a):
+  HFX-Revived originated as an architectural derivative of HybridFileXfer by
+  weixiansen574 (https://github.com/weixiansen574/HybridFileXfer), originally
+  baselined on v3.0.0-beta (commit 14e75ab) and licensed under GPL-3.0.
+  Ongoing next-generation redesign under HFX-Revived
+  (https://github.com/Skydomainedge/HFX-Revived) re-architects the layered
+  multi-rail transfer baseline, lifecycle governance, and this standalone
+  Material 3 Expressive web showcase authored by Skydomainedge.
+
+Warranty Disclaimer:
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+  GNU General Public License v3.0 for more details.
+
+Redistribution Note:
+  Any modified version or redistribution must preserve this copyright and
+  upstream attribution notice, state significant changes made, and provide
+  corresponding source code under GPL-3.0.

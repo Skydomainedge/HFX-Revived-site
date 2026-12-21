@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architecture — HFX-Revived Layered Baseline</title>
+  <meta name="description" content="Language-agnostic L1-L6 layered architecture, versioned local IPC contract explorer, and ColorOS rndis0/ADB bottleneck isolation.">
+  <link rel="icon" type="image/svg+xml" href="assets/svg/hfx-mark.svg">
+  <script src="js/boot.js"></script>
+  <link rel="stylesheet" href="css/01-tokens.css">
+  <link rel="stylesheet" href="css/02-motion.css">
+  <link rel="stylesheet" href="css/03-components.css">
+  <link rel="stylesheet" href="css/04-layout.css">
+  <link rel="stylesheet" href="css/05-patterns.css">
+</head>
+<body class="m3-shell m3-theme-transition">
+  <!-- Topbar -->
+  <header class="m3-topbar">
+    <div class="m3-topbar__inner">
+      <a class="m3-brand" href="index.html">
+        <span class="m3-brand__mark" aria-hidden="true">
+          <img src="assets/svg/hfx-mark.svg" alt="" width="34" height="34">
+        </span>
+        <span>HFX-Revived</span>
+      </a>
+
+      <nav class="m3-nav" aria-label="Primary navigation">
+        <a class="m3-nav__link" href="index.html" data-i18n="nav.overview">Overview</a>
+        <a class="m3-nav__link is-active" aria-current="page" href="architecture.html" data-i18n="nav.architecture">Architecture</a>
+        <a class="m3-nav__link" href="simulator.html" data-i18n="nav.simulator">Simulator</a>
+        <a class="m3-nav__link" href="roadmap.html" data-i18n="nav.roadmap">Roadmap</a>
+        <a class="m3-nav__link" href="workshop.html" data-i18n="nav.workshop">Workshop</a>
+      </nav>
+
+      <div class="m3-topbar__actions">
+        <button type="button" class="m3-btn m3-btn--outlined m3-btn--sm" data-lang-toggle aria-pressed="false">
+          <span data-lang-label>ZH</span>
+        </button>
+        <button type="button" class="m3-btn m3-btn--tonal m3-btn--sm" data-theme-toggle aria-pressed="false">
+          <span data-theme-label>Light</span>
+        </button>
+        <button type="button" id="drawerOpenBtn" class="m3-btn m3-btn--icon m3-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg class="m3-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div id="drawerBackdrop" class="m3-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobileDrawer" class="m3-drawer" aria-label="Site navigation" aria-hidden="true">
+    <div class="m3-sheet__header">
+      <span class="m3-title-large">HFX-Revived</span>
+      <button type="button" id="drawerCloseBtn" class="m3-btn m3-btn--icon" aria-label="Close menu">
+        <svg class="m3-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="m3-drawer__links">
+      <a class="m3-nav__link" href="index.html" data-i18n="nav.overview">Overview</a>
+      <a class="m3-nav__link is-active" aria-current="page" href="architecture.html" data-i18n="nav.architecture">Architecture</a>
+      <a class="m3-nav__link" href="simulator.html" data-i18n="nav.simulator">Simulator</a>
+      <a class="m3-nav__link" href="roadmap.html" data-i18n="nav.roadmap">Roadmap</a>
+      <a class="m3-nav__link" href="workshop.html" data-i18n="nav.workshop">Workshop</a>
+    </nav>
+    <div class="m3-cluster">
+      <button type="button" class="m3-btn m3-btn--outlined m3-btn--sm" data-lang-toggle aria-pressed="false">
+        <span data-lang-label>ZH</span>
+      </button>
+      <button type="button" class="m3-btn m3-btn--filled m3-btn--sm" data-theme-toggle aria-pressed="false">
+        <span data-theme-label>Light</span>
+      </button>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Page intro -->
+    <section class="m3-section m3-section--hero">
+      <div class="m3-container m3-stack">
+        <span class="m3-label-medium m3-muted" data-i18n="arch.eyebrow">Language-Agnostic Architecture</span>
+        <h1 class="m3-display-medium" data-i18n="arch.title">Six layers with clear ownership.</h1>
+        <p class="m3-body-large m3-muted" data-i18n="arch.lead">
+          Upgrading away from legacy Java 8 constraints starts with clean fault boundaries:
+          UI never touches sockets, sessions close deterministically, and slow rails are quarantined.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive L1-L6 diagram -->
+    <section class="m3-section m3-section--band">
+      <div class="m3-container">
+        <div class="m3-section__head m3-reveal">
+          <div class="m3-section__intro">
+            <h2 class="m3-headline-large" data-i18n="arch.expHeading">Responsibility &amp; Fault-Boundary Explorer</h2>
+            <p class="m3-body-medium m3-muted" data-i18n="arch.expLead">Select any layer from L1 to L6 to inspect what it owns and why it replaces legacy coupling.</p>
+          </div>
+        </div>
+
+        <div class="m3-two-pane">
+          <div class="hfx-layer-stack" role="tablist" aria-label="Architecture layers">
+            <button type="button" class="hfx-layer-btn" role="tab" data-layer-id="L1" aria-selected="false">
+              <span><strong class="m3-title-medium" data-i18n="layer.L1.name">L1 · Client Shell</strong><br><span class="m3-body-small m3-muted" data-i18n="arch.l1Sub">Thin desktop, mobile, or web UI</span></span>
+              <span class="hfx-layer-tag">L1</span>
+            </button>
+            <button type="button" class="hfx-layer-btn" role="tab" data-layer-id="L2" aria-selected="false">
+              <span><strong class="m3-title-medium" data-i18n="layer.L2.name">L2 · Versioned Local IPC</strong><br><span class="m3-body-small m3-muted" data-i18n="arch.l2Sub">Structured command and event stream</span></span>
+              <span class="hfx-layer-tag">L2</span>
+            </button>
+            <button type="button" class="hfx-layer-btn" role="tab" data-layer-id="L3" aria-selected="false">
+              <span><strong class="m3-title-medium" data-i18n="layer.L3.name">L3 · Session &amp; Lifecycle Arbiter</strong><br><span class="m3-body-small m3-muted" data-i18n="arch.l3Sub">Single owner for teardown and settlement</span></span>
+              <span class="hfx-layer-tag">L3</span>
+            </button>
+            <button type="button" class="hfx-layer-btn" role="tab" data-layer-id="L4" aria-selected="true">
+              <span><strong class="m3-title-medium" data-i18n="layer.L4.name">L4 · Adaptive Multi-Rail Scheduler</strong><br><span class="m3-body-small m3-muted" data-i18n="arch.l4Sub">Chunk dispatch and slow-rail quarantine</span></span>
+              <span class="hfx-layer-tag">L4</span>
+            </button>
+            <button type="button" class="hfx-layer-btn" role="tab" data-layer-id="L5" aria-selected="false">
+              <span><strong class="m3-title-medium" data-i18n="layer.L5.name">L5 · Framed Transport &amp; Auth</strong><br><span class="m3-body-small m3-muted" data-i18n="arch.l5Sub">High-rate wire framing without Java 8 caps</span></span>
+              <span class="hfx-layer-tag">L5</span>
+            </button>
+            <button type="button" class="hfx-layer-btn" role="tab" data-layer-id="L6" aria-selected="false">
+              <span><strong class="m3-title-medium" data-i18n="layer.L6.name">L6 · Atomic Storage &amp; Integrity</strong><br><span class="m3-body-small m3-muted" data-i18n="arch.l6Sub">Out-of-order writes and checksum commit</span></span>
+              <span class="hfx-layer-tag">L6</span>
+            </button>
+          </div>
+
+          <article class="m3-card" role="tabpanel" aria-live="polite">
+            <div class="m3-cluster">
+              <span id="layerDetailTag" class="m3-chip m3-chip--telemetry m3-chip--usb">L4</span>
+              <span id="layerDetailRole" class="m3-body-small m3-muted"></span>
+            </div>
+            <h3 id="layerDetailTitle" class="m3-headline-medium">L4 · Adaptive Multi-Rail Scheduler</h3>
+
+            <ul class="hfx-kv-list">
+              <li class="hfx-kv-row">
+                <span class="m3-label-medium m3-muted" data-i18n="arch.kOwns">Owns</span>
+                <span id="layerDetailOwns" class="m3-body-medium"></span>
+              </li>
+              <li class="hfx-kv-row">
+                <span class="m3-label-medium m3-muted" data-i18n="arch.kBoundary">Fault Boundary</span>
+                <span id="layerDetailBoundary" class="m3-body-medium"></span>
+              </li>
+              <li class="hfx-kv-row">
+                <span class="m3-label-medium m3-muted" data-i18n="arch.kRationale">Upgrade Rationale</span>
+                <span id="layerDetailRationale" class="m3-body-medium"></span>
+              </li>
+              <li class="hfx-kv-row">
+                <span class="m3-label-medium m3-muted" data-i18n="arch.kInvariant">Safety Invariant</span>
+                <span id="layerDetailInvariant" class="m3-body-medium m3-mono"></span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local IPC contract browser -->
+    <section class="m3-section">
+      <div class="m3-container">
+        <div class="m3-section__head m3-reveal">
+          <div class="m3-section__intro">
+            <h2 class="m3-headline-large" data-i18n="arch.ipcHeading">Versioned Local IPC Contract</h2>
+            <p class="m3-body-medium m3-muted" data-i18n="arch.ipcLead">
+              A clean NDJSON boundary lets any future UI shell inspect real rail speeds, quarantine events, and bounded teardown status.
+            </p>
+          </div>
+
+          <div class="m3-segmented" role="group" aria-label="IPC message category">
+            <button type="button" class="m3-segmented__btn" data-ipc-kind="events" aria-pressed="true" data-i18n="arch.ipcEvents">Push Events</button>
+            <button type="button" class="m3-segmented__btn" data-ipc-kind="commands" aria-pressed="false" data-i18n="arch.ipcCommands">Commands</button>
+          </div>
+        </div>
+
+        <div class="m3-stack">
+          <div id="ipcItemList" class="m3-cluster" aria-label="Available IPC methods"></div>
+
+          <article class="m3-card">
+            <p id="ipcItemSummary" class="m3-body-medium m3-muted"></p>
+            <div class="m3-codeblock">
+              <div class="m3-codeblock__bar">
+                <span id="ipcCodeLabel" class="m3-codeblock__label">NDJSON · rail.telemetry</span>
+                <button type="button" class="m3-btn m3-btn--text m3-btn--sm" data-copy-target="ipcCodeBody" data-i18n="ui.copy">Copy</button>
+              </div>
+              <pre id="ipcCodeBody" class="m3-codeblock__pre"></pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ColorOS wired throttling attribution -->
+    <section class="m3-section m3-section--band">
+      <div class="m3-container">
+        <div class="m3-section__head m3-reveal">
+          <div class="m3-section__intro">
+            <h2 class="m3-headline-large" data-i18n="arch.whyHeading">Why L4 isolates throttled wired rails.</h2>
+            <p class="m3-body-medium m3-muted" data-i18n="arch.whyLead">
+              Observed 3-rail measurements on ColorOS show why naive aggregation lets a suppressed wired channel drag down overall efficiency.
+            </p>
+          </div>
+          <a class="m3-btn m3-btn--filled" href="simulator.html" data-i18n="arch.whyCta">Test in Simulator</a>
+        </div>
+
+        <div class="m3-bento">
+          <article class="m3-card">
+            <span class="m3-chip m3-chip--telemetry m3-chip--warn" data-i18n="arch.c1Chip">Observed · 511.2 MB/s</span>
+            <h3 class="m3-title-large" data-i18n="arch.c1Title">Unprotected 3-Rail Split</h3>
+            <p class="m3-body-medium m3-muted" data-i18n="arch.c1Desc">
+              Wi-Fi 7 6 GHz carries ~381.2 MB/s and rndis0 carries ~110.0 MB/s, while ADB drops to ~20.0 MB/s.
+              Suspected ColorOS OS-level restrictions throttle both ADB and virtual USB NIC throughput below 5GbE expectations.
+            </p>
+          </article>
+
+          <article class="m3-card">
+            <span class="m3-chip m3-chip--telemetry m3-chip--ok" data-i18n="arch.c2Chip">Next-Gen Guard</span>
+            <h3 class="m3-title-large" data-i18n="arch.c2Title">L4 Quarantine &amp; Work-Stealing</h3>
+            <p class="m3-body-medium m3-muted" data-i18n="arch.c2Desc">
+              L4 monitors per-rail goodput in real time, suspends rails falling under the slow-rail floor,
+              and reassigns remaining tail chunks to fast Wi-Fi 7 6 GHz or unrestricted wired paths.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="m3-footer">
+    <div class="m3-container m3-footer__inner">
+      <span class="m3-body-small" data-i18n="footer.short">HFX-Revived · Author: Skydomainedge · GPL-3.0</span>
+      <nav class="m3-footer__links" aria-label="Footer links">
+        <a href="index.html" data-i18n="nav.overview">Overview</a>
+        <a href="simulator.html" data-i18n="nav.simulator">Simulator</a>
+        <a href="roadmap.html" data-i18n="nav.roadmap">Roadmap</a>
+        <a href="workshop.html" data-i18n="nav.workshop">Workshop</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="i18n/zh-CN.js" defer></script>
+  <script src="i18n/zh-report-overlay.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/hfx-data.js" defer></script>
+  <script src="js/shell.js" defer></script>
+  <script src="js/architecture.js" defer></script>
+</body>
+</html>

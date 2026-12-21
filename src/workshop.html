@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workshop — HFX-Revived Material 3 Expressive</title>
+  <meta name="description" content="Frozen solid tonal Material 3 Expressive design system workshop for HFX-Revived.">
+  <link rel="icon" type="image/svg+xml" href="assets/svg/hfx-mark.svg">
+  <script src="js/boot.js"></script>
+  <link rel="stylesheet" href="css/01-tokens.css">
+  <link rel="stylesheet" href="css/02-motion.css">
+  <link rel="stylesheet" href="css/03-components.css">
+  <link rel="stylesheet" href="css/04-layout.css">
+</head>
+<body class="m3-shell m3-theme-transition">
+  <!-- Topbar -->
+  <header class="m3-topbar">
+    <div class="m3-topbar__inner">
+      <a class="m3-brand" href="index.html">
+        <span class="m3-brand__mark" aria-hidden="true">
+          <img src="assets/svg/hfx-mark.svg" alt="" width="34" height="34">
+        </span>
+        <span>HFX-Revived</span>
+      </a>
+
+      <nav class="m3-nav" aria-label="Primary navigation">
+        <a class="m3-nav__link" href="index.html" data-i18n="nav.overview">Overview</a>
+        <a class="m3-nav__link" href="architecture.html" data-i18n="nav.architecture">Architecture</a>
+        <a class="m3-nav__link" href="simulator.html" data-i18n="nav.simulator">Simulator</a>
+        <a class="m3-nav__link" href="roadmap.html" data-i18n="nav.roadmap">Roadmap</a>
+        <a class="m3-nav__link is-active" aria-current="page" href="workshop.html" data-i18n="nav.workshop">Workshop</a>
+      </nav>
+
+      <div class="m3-topbar__actions">
+        <button type="button" class="m3-btn m3-btn--outlined m3-btn--sm" data-lang-toggle aria-pressed="false">
+          <span data-lang-label>ZH</span>
+        </button>
+        <button type="button" class="m3-btn m3-btn--tonal m3-btn--sm" data-theme-toggle aria-pressed="false">
+          <span data-theme-label>Light</span>
+        </button>
+        <button type="button" id="drawerOpenBtn" class="m3-btn m3-btn--icon m3-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg class="m3-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div id="drawerBackdrop" class="m3-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobileDrawer" class="m3-drawer" aria-label="Site navigation" aria-hidden="true">
+    <div class="m3-sheet__header">
+      <span class="m3-title-large">HFX-Revived</span>
+      <button type="button" id="drawerCloseBtn" class="m3-btn m3-btn--icon" aria-label="Close menu">
+        <svg class="m3-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="m3-drawer__links">
+      <a class="m3-nav__link" href="index.html" data-i18n="nav.overview">Overview</a>
+      <a class="m3-nav__link" href="architecture.html" data-i18n="nav.architecture">Architecture</a>
+      <a class="m3-nav__link" href="simulator.html" data-i18n="nav.simulator">Simulator</a>
+      <a class="m3-nav__link" href="roadmap.html" data-i18n="nav.roadmap">Roadmap</a>
+      <a class="m3-nav__link is-active" aria-current="page" href="workshop.html" data-i18n="nav.workshop">Workshop</a>
+    </nav>
+    <div class="m3-cluster">
+      <button type="button" class="m3-btn m3-btn--outlined m3-btn--sm" data-lang-toggle aria-pressed="false">
+        <span data-lang-label>ZH</span>
+      </button>
+      <button type="button" class="m3-btn m3-btn--filled m3-btn--sm" data-theme-toggle aria-pressed="false">
+        <span data-theme-label>Light</span>
+      </button>
+    </div>
+  </aside>
+
+  <main id="top" class="m3-ws-main">
+    <!-- Hero: frozen design system showcase -->
+    <section class="m3-ws-hero m3-reveal is-visible" aria-labelledby="wsHeroTitle">
+      <div class="m3-ws-hero__copy">
+        <span class="m3-label-medium m3-muted" data-i18n="ws.eyebrow">Frozen Design System Workshop · Material 3 Expressive</span>
+        <h1 id="wsHeroTitle" class="m3-display-medium" data-i18n="ws.title">Clean tonal surfaces. Built for fast local transfers.</h1>
+        <p class="m3-body-large m3-muted" data-i18n="ws.lead">
+          Zero gradients, solid surface tiers, 62/62 WCAG 2.1 AA pairings, and reusable native HTML/CSS/JS primitives (design contract frozen).
+        </p>
+        <div class="m3-ws-row">
+          <button type="button" class="m3-btn m3-btn--filled" data-open-sheet data-i18n="ws.btnSheet">Inspect IPC Sheet</button>
+          <a class="m3-btn m3-btn--outlined" href="#controls" data-i18n="ws.btnBrowse">Browse Components</a>
+        </div>
+      </div>
+
+      <!-- Clean Material 3 App concept preview card -->
+      <aside class="m3-app-preview" aria-label="Material 3 app transfer card preview">
+        <div class="m3-app-preview__top">
+          <div>
+            <p class="m3-title-medium" data-i18n="home.appTitle">Workstation to Android</p>
+            <p class="m3-body-small m3-muted" data-i18n="ws.appSub">3-rail provisional snapshot</p>
+          </div>
+          <span class="m3-chip m3-chip--telemetry m3-chip--warn">5GbE Host</span>
+        </div>
+
+        <div class="m3-app-preview__speed">
+          <span class="m3-label-medium" data-i18n="ws.appSpeedLabel">Provisional 3-Rail Aggregate</span>
+          <span class="m3-display-small m3-mono">511.2 MB/s</span>
+          <span class="m3-body-small" data-i18n="ws.appSpeedNote">Wi-Fi 7 6 GHz solo reaches 383.0 MB/s; wired rails appear OS-capped</span>
+        </div>
+
+        <div class="m3-app-preview__rails">
+          <div class="m3-app-preview__row">
+            <span class="m3-title-small">Wi-Fi 7 6 GHz</span>
+            <span class="m3-body-small m3-mono">~381.2 MB/s</span>
+          </div>
+          <div class="m3-app-preview__row">
+            <span class="m3-title-small">Wired USB NIC (<code>rndis0</code>)</span>
+            <span class="m3-body-small m3-mono">~110.0 MB/s</span>
+          </div>
+          <div class="m3-app-preview__row">
+            <span class="m3-title-small">USB ADB Channel</span>
+            <span class="m3-chip m3-chip--telemetry m3-chip--adb">~20 MB/s</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Color tokens -->
+    <section id="tokens" class="m3-ws-section m3-reveal">
+      <div class="m3-ws-heading-group">
+        <h2 class="m3-headline-large" data-i18n="ws.colorHeading">Tonal Surfaces &amp; Semantic Color</h2>
+        <p class="m3-body-medium m3-muted" data-i18n="ws.colorLead">
+          Five tone-based container levels replace borders and drop-shadow noise. All 62 Dark and Light pairings pass WCAG 2.1 AA.
+        </p>
+      </div>
+
+      <div class="m3-swatch-grid">
+        <div class="m3-swatch" style="--swatch-bg: var(--md-sys-color-surface-dim); --swatch-fg: var(--md-sys-color-on-surface);">
+          <span class="m3-title-small">Surface Dim</span>
+          <span class="m3-body-small m3-mono m3-muted">surface-dim</span>
+        </div>
+        <div class="m3-swatch" style="--swatch-bg: var(--md-sys-color-surface-container-low); --swatch-fg: var(--md-sys-color-on-surface);">
+          <span class="m3-title-small">Container Low</span>
+          <span class="m3-body-small m3-mono m3-muted">container-low</span>
+        </div>
+        <div class="m3-swatch" style="--swatch-bg: var(--md-sys-color-surface-container); --swatch-fg: var(--md-sys-color-on-surface);">
+          <span class="m3-title-small">Container</span>
+          <span class="m3-body-small m3-mono m3-muted">container</span>
+        </div>
+        <div class="m3-swatch" style="--swatch-bg: var(--md-sys-color-surface-container-high); --swatch-fg: var(--md-sys-color-on-surface);">
+          <span class="m3-title-small">Container High</span>
+          <span class="m3-body-small m3-mono m3-muted">container-high</span>
+        </div>
+        <div class="m3-swatch" style="--swatch-bg: var(--md-sys-color-primary); --swatch-fg: var(--md-sys-color-on-primary);">
+          <span class="m3-title-small">Primary</span>
+          <span class="m3-body-small m3-mono">Cobalt</span>
+        </div>
+        <div class="m3-swatch" style="--swatch-bg: var(--md-sys-color-primary-container); --swatch-fg: var(--md-sys-color-on-primary-container);">
+          <span class="m3-title-small">Primary Container</span>
+          <span class="m3-body-small m3-mono">Tonal accent</span>
+        </div>
+        <div class="m3-swatch" style="--swatch-bg: var(--md-sys-color-secondary-container); --swatch-fg: var(--md-sys-color-on-secondary-container);">
+          <span class="m3-title-small">Secondary Container</span>
+          <span class="m3-body-small m3-mono">Wi-Fi 7 rail</span>
+        </div>
+        <div class="m3-swatch" style="--swatch-bg: var(--md-sys-color-tertiary-container); --swatch-fg: var(--md-sys-color-on-tertiary-container);">
+          <span class="m3-title-small">Tertiary Container</span>
+          <span class="m3-body-small m3-mono">Wi-Fi 7 MLO</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Typography & shapes -->
+    <section id="typography" class="m3-ws-section m3-reveal">
+      <div class="m3-ws-heading-group">
+        <h2 class="m3-headline-large" data-i18n="ws.typeHeading">Typography &amp; Expressive Shape</h2>
+        <p class="m3-body-medium m3-muted" data-i18n="ws.typeLead">
+          Geometric headings paired with readable body copy and tabular monospace figures for real throughput numbers.
+        </p>
+      </div>
+
+      <div class="m3-ws-grid-2">
+        <div class="m3-type-list">
+          <div class="m3-type-row">
+            <span class="m3-display-small">Multi-Rail Ceiling</span>
+            <span class="m3-body-small m3-mono m3-muted">Display Small</span>
+          </div>
+          <div class="m3-type-row">
+            <span class="m3-headline-medium">Deterministic Lifecycle</span>
+            <span class="m3-body-small m3-mono m3-muted">Headline Medium</span>
+          </div>
+          <div class="m3-type-row">
+            <span class="m3-title-large">Contention Arbiter</span>
+            <span class="m3-body-small m3-mono m3-muted">Title Large</span>
+          </div>
+          <div class="m3-type-row">
+            <span class="m3-body-medium">Prose lines stay within 60ch for calm reading across desktop and mobile.</span>
+            <span class="m3-body-small m3-mono m3-muted">Body Medium</span>
+          </div>
+          <div class="m3-type-row">
+            <span class="m3-mono m3-title-large">383.0 · 511.2 · 110.0 · 20.0 MB/s</span>
+            <span class="m3-body-small m3-mono m3-muted">Tabular Mono</span>
+          </div>
+        </div>
+
+        <article class="m3-card">
+          <h3 class="m3-title-large">Corner Radius Scale</h3>
+          <p class="m3-body-small m3-muted">
+            Large solid containers use 28px or 32px corners; nested surfaces step down cleanly to 20px and 12px.
+          </p>
+          <div class="m3-shape-grid">
+            <div class="m3-shape-sample" style="--sample-radius: var(--md-sys-shape-corner-small);">
+              <span class="m3-label-large">Small</span>
+              <span class="m3-body-small m3-mono m3-muted">8px</span>
+            </div>
+            <div class="m3-shape-sample" style="--sample-radius: var(--md-sys-shape-corner-medium);">
+              <span class="m3-label-large">Medium</span>
+              <span class="m3-body-small m3-mono m3-muted">12px</span>
+            </div>
+            <div class="m3-shape-sample" style="--sample-radius: var(--md-sys-shape-corner-large);">
+              <span class="m3-label-large">Large</span>
+              <span class="m3-body-small m3-mono m3-muted">20px</span>
+            </div>
+            <div class="m3-shape-sample" style="--sample-radius: var(--md-sys-shape-corner-extra-large);">
+              <span class="m3-label-large">XL</span>
+              <span class="m3-body-small m3-mono m3-muted">28px</span>
+            </div>
+            <div class="m3-shape-sample" style="--sample-radius: var(--md-sys-shape-corner-extra-large-plus);">
+              <span class="m3-label-large">XL+</span>
+              <span class="m3-body-small m3-mono m3-muted">32px</span>
+            </div>
+            <div class="m3-shape-sample" style="--sample-radius: var(--md-sys-shape-corner-full);">
+              <span class="m3-label-large">Pill</span>
+              <span class="m3-body-small m3-mono m3-muted">Full</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive primitives -->
+    <section id="controls" class="m3-ws-section m3-reveal">
+      <div class="m3-ws-heading-group">
+        <h2 class="m3-headline-large" data-i18n="ws.compHeading">Core Components</h2>
+        <p class="m3-body-medium m3-muted" data-i18n="ws.compLead">
+          Tactile pill buttons with press corner-morph, filter chips, switches, sliders, and solid tonal card surfaces.
+        </p>
+      </div>
+
+      <div class="m3-ws-grid-2">
+        <article class="m3-card">
+          <h3 class="m3-title-large">Buttons &amp; Chips</h3>
+          <div class="m3-ws-row">
+            <button type="button" class="m3-btn m3-btn--filled">Filled</button>
+            <button type="button" class="m3-btn m3-btn--tonal">Tonal</button>
+            <button type="button" class="m3-btn m3-btn--outlined">Outlined</button>
+            <button type="button" class="m3-btn m3-btn--text">Text</button>
+            <button type="button" class="m3-btn m3-btn--icon" aria-label="Add rail">
+              <svg class="m3-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="m3-ws-row">
+            <button type="button" class="m3-chip m3-chip--filter" data-filter-chip="L3 Lifecycle" aria-pressed="true">L3 Lifecycle</button>
+            <button type="button" class="m3-chip m3-chip--filter" data-filter-chip="L4 Scheduler" aria-pressed="true">L4 Scheduler</button>
+            <button type="button" class="m3-chip m3-chip--filter" data-filter-chip="L6 Storage" aria-pressed="false">L6 Storage</button>
+          </div>
+          <p class="m3-body-small m3-muted">Active filters: <strong id="chipFilterReadout" class="m3-mono">L3 Lifecycle · L4 Scheduler</strong></p>
+
+          <div class="m3-ws-row">
+            <span class="m3-chip m3-chip--telemetry m3-chip--wifi">Wi-Fi 7 · 383 MB/s</span>
+            <span class="m3-chip m3-chip--telemetry m3-chip--usb">rndis0 · 110 MB/s</span>
+            <span class="m3-chip m3-chip--telemetry m3-chip--adb">ADB · 20 MB/s</span>
+            <span class="m3-chip m3-chip--telemetry m3-chip--mlo">Wi-Fi 7 MLO</span>
+          </div>
+        </article>
+
+        <article class="m3-card">
+          <h3 class="m3-title-large">Switches &amp; Concurrency Slider</h3>
+
+          <label class="m3-switch">
+            <span>
+              <span class="m3-title-small">Wired USB NIC (<code>rndis0</code>)</span><br>
+              <span class="m3-body-small m3-muted">~110 MB/s main wired share</span>
+            </span>
+            <input id="wsSwitchUsb" class="m3-switch__input" type="checkbox" checked>
+          </label>
+
+          <label class="m3-switch">
+            <span>
+              <span class="m3-title-small">USB ADB Channel</span><br>
+              <span class="m3-body-small m3-muted">Suppressed to ~20 MB/s on ColorOS</span>
+            </span>
+            <input id="wsSwitchAdb" class="m3-switch__input" type="checkbox" checked>
+          </label>
+
+          <label class="m3-switch">
+            <span>
+              <span class="m3-title-small">L4 Slow-Rail Guard</span><br>
+              <span class="m3-body-small m3-muted">Quarantines suppressed ADB rail</span>
+            </span>
+            <input id="wsSwitchGuard" class="m3-switch__input" type="checkbox" checked>
+          </label>
+
+          <div class="m3-slider-field">
+            <div class="m3-slider-field__top">
+              <label for="wsStreamSlider" class="m3-title-small">Parallel Streams</label>
+              <span id="wsStreamValue" class="m3-body-small m3-mono">4 streams</span>
+            </div>
+            <input id="wsStreamSlider" class="m3-slider" type="range" min="1" max="8" value="4">
+          </div>
+
+          <div class="m3-card__subpanel">
+            <p id="wsPolicySummary" class="m3-body-small m3-mono"></p>
+          </div>
+        </article>
+      </div>
+
+      <div class="m3-ws-grid-3">
+        <article class="m3-card m3-card--elevated">
+          <h3 class="m3-title-large">Elevated Card</h3>
+          <p class="m3-body-small m3-muted">Low surface container with subtle neutral elevation shadow for primary content.</p>
+        </article>
+        <article class="m3-card m3-card--filled">
+          <h3 class="m3-title-large">Filled Card</h3>
+          <p class="m3-body-small m3-muted">Step-up tonal fill with zero borders for clean section grouping.</p>
+        </article>
+        <article class="m3-card m3-card--outlined">
+          <h3 class="m3-title-large">Outlined Card</h3>
+          <p class="m3-body-small m3-muted">Base surface with hairline outline-variant for comparison specs.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Motion tester -->
+    <section id="motion" class="m3-ws-section m3-reveal">
+      <div class="m3-ws-section__head">
+        <div class="m3-ws-heading-group">
+          <h2 class="m3-headline-large" data-i18n="ws.motionHeading">Spatial &amp; Effects Springs</h2>
+          <p class="m3-body-medium m3-muted" data-i18n="ws.motionLead">Movement uses subtle overshoot; opacity and color stay critically damped.</p>
+        </div>
+        <button type="button" id="springTriggerBtn" class="m3-btn m3-btn--filled" data-i18n="ws.replay">Replay Springs</button>
+      </div>
+
+      <div class="m3-card">
+        <div class="m3-motion-lane">
+          <div class="m3-slider-field__top">
+            <span class="m3-title-small">Spatial Spring (Overshoot)</span>
+            <span class="m3-body-small m3-mono m3-muted">650ms</span>
+          </div>
+          <div class="m3-motion-track" data-spring-track>
+            <div class="m3-motion-puck m3-motion-puck--spatial"></div>
+          </div>
+        </div>
+
+        <div class="m3-motion-lane">
+          <div class="m3-slider-field__top">
+            <span class="m3-title-small">Effects Spring (Critically Damped)</span>
+            <span class="m3-body-small m3-mono m3-muted">350ms</span>
+          </div>
+          <div class="m3-motion-track" data-spring-track>
+            <div class="m3-motion-puck m3-motion-puck--effects"></div>
+          </div>
+        </div>
+
+        <p id="springStateLabel" class="m3-body-small m3-muted">
+          Click "Replay Springs" to compare both curves. Automatically collapses under prefers-reduced-motion.
+        </p>
+      </div>
+    </section>
+
+    <!-- Diagnostic switcher & code block -->
+    <section id="telemetry" class="m3-ws-section m3-reveal">
+      <div class="m3-ws-section__head">
+        <div class="m3-ws-heading-group">
+          <h2 class="m3-headline-large" data-i18n="ws.diagHeading">Segmented Meter &amp; Local IPC</h2>
+          <p class="m3-body-medium m3-muted" data-i18n="ws.diagLead">Switch real Wi-Fi 7 6 GHz and 3-rail 5GbE diagnostic scenarios.</p>
+        </div>
+
+        <div class="m3-segmented" role="group" aria-label="Diagnostic profiles">
+          <button type="button" class="m3-segmented__btn" data-profile-btn="combined5g" aria-pressed="true" data-i18n="home.mode5g">3-Rail 511.2</button>
+          <button type="button" class="m3-segmented__btn" data-profile-btn="wifi7Solo" aria-pressed="false" data-i18n="home.modeWifi">Wi-Fi 7 383</button>
+          <button type="button" class="m3-segmented__btn" data-profile-btn="nextGenTarget" aria-pressed="false" data-i18n="home.modeTarget">Target</button>
+        </div>
+      </div>
+
+      <div class="m3-ws-grid-2">
+        <article class="m3-card">
+          <div class="m3-meter">
+            <div class="m3-meter__header">
+              <div>
+                <p id="meterProfileTitle" class="m3-title-large">3-Rail Combined (5GbE)</p>
+                <p id="meterCeilingNote" class="m3-body-small m3-muted"></p>
+              </div>
+              <span id="meterStatusBadge" class="m3-chip m3-chip--telemetry m3-chip--warn">
+                <span class="m3-chip__dot" aria-hidden="true"></span>
+                Below 5GbE Expectation
+              </span>
+            </div>
+
+            <div>
+              <span id="meterTotalValue" class="m3-meter__value">511.2</span>
+              <span class="m3-meter__unit m3-mono">MB/s</span>
+            </div>
+
+            <div class="m3-meter__track" aria-label="Multi-rail throughput distribution">
+              <div id="meterSegWifi" class="m3-meter__seg m3-meter__seg--wifi" style="--seg-pct: 40%;"></div>
+              <div id="meterSegUsb" class="m3-meter__seg m3-meter__seg--usb" style="--seg-pct: 12%;"></div>
+              <div id="meterSegAdb" class="m3-meter__seg m3-meter__seg--adb" style="--seg-pct: 2%;"></div>
+            </div>
+
+            <div class="m3-meter__legend m3-mono">
+              <span class="m3-meter__key">
+                <span class="m3-meter__swatch" style="--swatch-bg: var(--hfx-rail-wifi);"></span>
+                <span id="meterWifiLegend"></span>
+              </span>
+              <span class="m3-meter__key">
+                <span class="m3-meter__swatch" style="--swatch-bg: var(--hfx-rail-usb);"></span>
+                <span id="meterUsbLegend"></span>
+              </span>
+              <span class="m3-meter__key">
+                <span class="m3-meter__swatch" style="--swatch-bg: var(--hfx-rail-adb);"></span>
+                <span id="meterAdbLegend"></span>
+              </span>
+            </div>
+          </div>
+
+          <p id="meterDiagnosticNote" class="m3-body-small m3-mono m3-muted"></p>
+        </article>
+
+        <article class="m3-card">
+          <div class="m3-meter__header">
+            <h3 class="m3-title-large">Local IPC Payload</h3>
+            <button type="button" class="m3-btn m3-btn--tonal m3-btn--sm" data-open-sheet data-i18n="ws.btnSheet">Open Sheet</button>
+          </div>
+
+          <div class="m3-codeblock">
+            <div class="m3-codeblock__bar">
+              <span class="m3-codeblock__label">NDJSON · rail.telemetry</span>
+              <button type="button" class="m3-btn m3-btn--text m3-btn--sm" data-copy-target="wsIpcSample" data-i18n="ui.copy">Copy</button>
+            </div>
+            <pre id="wsIpcSample" class="m3-codeblock__pre"><code>{
+  "jsonrpc": "2.0",
+  "method": "rail.telemetry",
+  "params": {
+    "hostNic": "5GbE",
+    "aggregateMBps": 511.2,
+    "rails": [
+      { "id": "wifi7_6ghz", "mbps": 381.2 },
+      { "id": "rndis0", "mbps": 110.0 },
+      { "id": "usb_adb", "mbps": 20.0, "warn": "slow" }
+    ]
+  }
+}</code></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal sheet -->
+  <div id="ipcSheetBackdrop" class="m3-sheet-backdrop" hidden>
+    <div class="m3-sheet m3-sheet-animate" role="dialog" aria-modal="true" aria-labelledby="ipcSheetTitle">
+      <div class="m3-sheet__header">
+        <h2 id="ipcSheetTitle" class="m3-headline-small">L2 Local IPC Snapshot</h2>
+        <button type="button" class="m3-btn m3-btn--icon" data-close-sheet aria-label="Close dialog">
+          <svg class="m3-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <p class="m3-body-medium m3-muted">
+        Solid tonal modal sheet supporting Escape key dismissal, backdrop click close, and focus restoration.
+      </p>
+
+      <div class="m3-codeblock">
+        <div class="m3-codeblock__bar">
+          <span class="m3-codeblock__label">session.snapshot</span>
+          <button type="button" class="m3-btn m3-btn--text m3-btn--sm" data-copy-target="wsSheetPayload" data-i18n="ui.copy">Copy</button>
+        </div>
+        <pre id="wsSheetPayload" class="m3-codeblock__pre"><code>{
+  "schema": "hfx.ipc.vNext",
+  "diagnostics": {
+    "wifi7Solo_MBps": 383.0,
+    "combined5GbE_MBps": 511.2,
+    "rndis0Wired_MBps": 110.0,
+    "adbSuppressed_MBps": 20.0
+  }
+}</code></pre>
+      </div>
+
+      <div class="m3-sheet__footer">
+        <button type="button" class="m3-btn m3-btn--filled" data-close-sheet data-i18n="ui.done">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="m3-footer">
+    <div class="m3-container m3-footer__inner">
+      <span class="m3-body-small" data-i18n="footer.short">HFX-Revived · Author: Skydomainedge · GPL-3.0</span>
+      <nav class="m3-footer__links" aria-label="Footer links">
+        <a href="index.html" data-i18n="nav.overview">Overview</a>
+        <a href="architecture.html" data-i18n="nav.architecture">Architecture</a>
+        <a href="simulator.html" data-i18n="nav.simulator">Simulator</a>
+        <a href="roadmap.html" data-i18n="nav.roadmap">Roadmap</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="i18n/zh-CN.js" defer></script>
+  <script src="i18n/zh-report-overlay.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/hfx-data.js" defer></script>
+  <script src="js/shell.js" defer></script>
+  <script src="js/workshop.js" defer></script>
+</body>
+</html>

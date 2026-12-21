@@ -1,0 +1,75 @@
+{
+  "packetVersion": "1.0.0",
+  "note": "Extensible Dev-Agent delivery template. Additional keys, extra scenarios, custom engineering goals, and page-layout recommendations are explicitly welcome.",
+  "dataStatus": "provisional_iterating",
+  "buildMetadata": {
+    "reportDate": "YYYY-MM-DD",
+    "repoBranch": "feat/...",
+    "commitSha": "0000000",
+    "runtimeStack": "Specify upgraded runtime/language baseline",
+    "hostRig": "OS + Wi-Fi backhaul NIC (5GbE/10GbE) + direct USB controller (USB 3.2 Gen 1/Gen 2)",
+    "mobileDevice": "Device model + OS version (e.g. ColorOS build) + negotiated USB/Wi-Fi link rates",
+    "verifiedBy": "Dev-Agent run ID or test command"
+  },
+  "benchmarks": {
+    "wifi7Solo": {
+      "id": "wifi7Solo",
+      "status": "measured_verified",
+      "label": { "en": "Wi-Fi 7 6 GHz Solo", "zh": "Wi-Fi 7 6 GHz 单无线" },
+      "totalMBps": 0.0,
+      "badge": { "en": "Verified Run", "zh": "实测核验" },
+      "tone": "wifi",
+      "summary": { "en": "...", "zh": "..." },
+      "logRef": "logs/wifi7_solo.log (sha256:...)",
+      "rails": [
+        { "id": "wifi7", "name": "Wi-Fi 7 6 GHz (5GbE NIC)", "mbps": 0.0, "colorToken": "--hfx-rail-wifi", "state": "active" }
+      ]
+    }
+  },
+  "scenarioSweeps": [
+    {
+      "sweepId": "SWEEP-01",
+      "title": { "en": "USB Transport Mode Comparison (USB 3.2 Gen 1)", "zh": "USB 3.2 Gen 1 有线传输模式对比" },
+      "axis": "transport_mode",
+      "dataset": "4.8 GB random binary",
+      "observations": [
+        { "param": "rndis0_only", "mbps": 0.0, "notes": "Replace with real measurement" },
+        { "param": "cdc_ncm_only", "mbps": 0.0, "notes": "Optional if tested" },
+        { "param": "adb_only", "mbps": 0.0, "notes": "Baseline without rndis0 contention" },
+        { "param": "rndis0_plus_adb", "mbps": 0.0, "notes": "Record per-rail split and ColorOS behavior" }
+      ]
+    }
+  ],
+  "engineeringGoals": [
+    {
+      "id": "GOAL-01",
+      "priority": "high",
+      "status": "in_progress",
+      "title": { "en": "Optional newly added engineering objective", "zh": "新增工程目标示例（可自由增删）" },
+      "detail": { "en": "Describe finer capability or architectural goal not yet shown on the website.", "zh": "描述当前网站尚未体现的细化能力或新增工程目标。" },
+      "evidenceRef": "commit / test command"
+    }
+  ],
+  "dynamicFeatures": [],
+  "diagnosticLogs": [],
+  "previewAssets": {
+    "desktopShell": {
+      "kind": "interactive_concept",
+      "path": "",
+      "commitSha": "0000000",
+      "caption": { "en": "Switch kind to real_screenshot once PNG/WebP is placed under src/assets/previews/", "zh": "放入真实截图后将 kind 改为 real_screenshot" }
+    },
+    "androidShell": {
+      "kind": "interactive_concept",
+      "path": "",
+      "commitSha": "0000000",
+      "caption": { "en": "Android capture slot", "zh": "Android 实机截图槽位" }
+    }
+  },
+  "recommendedPageUpdates": [
+    {
+      "targetPage": "index.html | architecture.html | simulator.html | roadmap.html | new-page",
+      "suggestion": "Describe any new section, visual anchor, pattern animation, or capability card recommended by engineering findings."
+    }
+  ]
+}

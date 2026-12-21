@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluation, Logs &amp; Roadmap — HFX-Revived</title>
+  <meta name="description" content="Dynamic benchmark table, Dev-Agent feature readiness matrix, diagnostic logs, real preview slots, and baseline upgrade roadmap.">
+  <link rel="icon" type="image/svg+xml" href="assets/svg/hfx-mark.svg">
+  <script src="js/boot.js"></script>
+  <link rel="stylesheet" href="css/01-tokens.css">
+  <link rel="stylesheet" href="css/02-motion.css">
+  <link rel="stylesheet" href="css/03-components.css">
+  <link rel="stylesheet" href="css/04-layout.css">
+  <link rel="stylesheet" href="css/05-patterns.css">
+</head>
+<body class="m3-shell m3-theme-transition">
+  <!-- Topbar -->
+  <header class="m3-topbar">
+    <div class="m3-topbar__inner">
+      <a class="m3-brand" href="index.html">
+        <span class="m3-brand__mark" aria-hidden="true">
+          <img src="assets/svg/hfx-mark.svg" alt="" width="34" height="34">
+        </span>
+        <span>HFX-Revived</span>
+      </a>
+
+      <nav class="m3-nav" aria-label="Primary navigation">
+        <a class="m3-nav__link" href="index.html" data-i18n="nav.overview">Overview</a>
+        <a class="m3-nav__link" href="architecture.html" data-i18n="nav.architecture">Architecture</a>
+        <a class="m3-nav__link" href="simulator.html" data-i18n="nav.simulator">Simulator</a>
+        <a class="m3-nav__link is-active" aria-current="page" href="roadmap.html" data-i18n="nav.roadmap">Roadmap</a>
+        <a class="m3-nav__link" href="workshop.html" data-i18n="nav.workshop">Workshop</a>
+      </nav>
+
+      <div class="m3-topbar__actions">
+        <button type="button" class="m3-btn m3-btn--outlined m3-btn--sm" data-lang-toggle aria-pressed="false">
+          <span data-lang-label>ZH</span>
+        </button>
+        <button type="button" class="m3-btn m3-btn--tonal m3-btn--sm" data-theme-toggle aria-pressed="false">
+          <span data-theme-label>Light</span>
+        </button>
+        <button type="button" id="drawerOpenBtn" class="m3-btn m3-btn--icon m3-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg class="m3-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div id="drawerBackdrop" class="m3-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobileDrawer" class="m3-drawer" aria-label="Site navigation" aria-hidden="true">
+    <div class="m3-sheet__header">
+      <span class="m3-title-large">HFX-Revived</span>
+      <button type="button" id="drawerCloseBtn" class="m3-btn m3-btn--icon" aria-label="Close menu">
+        <svg class="m3-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="m3-drawer__links">
+      <a class="m3-nav__link" href="index.html" data-i18n="nav.overview">Overview</a>
+      <a class="m3-nav__link" href="architecture.html" data-i18n="nav.architecture">Architecture</a>
+      <a class="m3-nav__link" href="simulator.html" data-i18n="nav.simulator">Simulator</a>
+      <a class="m3-nav__link is-active" aria-current="page" href="roadmap.html" data-i18n="nav.roadmap">Roadmap</a>
+      <a class="m3-nav__link" href="workshop.html" data-i18n="nav.workshop">Workshop</a>
+    </nav>
+    <div class="m3-cluster">
+      <button type="button" class="m3-btn m3-btn--outlined m3-btn--sm" data-lang-toggle aria-pressed="false">
+        <span data-lang-label>ZH</span>
+      </button>
+      <button type="button" class="m3-btn m3-btn--filled m3-btn--sm" data-theme-toggle aria-pressed="false">
+        <span data-theme-label>Light</span>
+      </button>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Page intro -->
+    <section class="m3-section m3-section--hero">
+      <div class="m3-container m3-stack">
+        <span class="m3-label-medium m3-muted" data-i18n="road.eyebrow">Evaluation Report, Dynamic Features &amp; Roadmap</span>
+        <h1 class="m3-display-medium" data-i18n="road.title">Provisional benchmarks. Driven by Dev-Agent reports.</h1>
+        <p class="m3-body-large m3-muted" data-i18n="road.lead">
+          The visual specification is frozen while the engine iterates. Metrics, feature statuses, diagnostic logs, and build previews hydrate dynamically from intake/EVALUATION_REPORT.json.
+        </p>
+        <span class="hfx-status-note" data-report-status>Provisional Data · Engine Iterating (Awaiting Dev-Agent Evaluation Report)</span>
+      </div>
+    </section>
+
+    <!-- Dynamic benchmark table -->
+    <section class="m3-section m3-section--band">
+      <div class="m3-container">
+        <div class="m3-section__head m3-reveal">
+          <div class="m3-section__intro">
+            <h2 class="m3-headline-large" data-i18n="road.benchHeading">Measured Diagnostics vs Target Envelope</h2>
+            <p class="m3-body-medium m3-muted" data-i18n="road.benchLead">Hydrated directly from intake/EVALUATION_REPORT.json via scripts/sync_report.py.</p>
+          </div>
+        </div>
+
+        <div class="hfx-table-wrap m3-reveal">
+          <table class="hfx-table">
+            <thead>
+              <tr>
+                <th data-i18n="road.thScenario">Scenario</th>
+                <th data-i18n="road.thRate">Observed / Target</th>
+                <th data-i18n="road.thStatus">Status</th>
+                <th data-i18n="road.thNotes">Rail Breakdown &amp; Engineering Notes</th>
+              </tr>
+            </thead>
+            <tbody id="roadmapBenchBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic features readiness matrix -->
+    <section class="m3-section">
+      <div class="m3-container">
+        <div class="m3-section__head m3-reveal">
+          <div class="m3-section__intro">
+            <h2 class="m3-headline-large" data-i18n="road.featHeading">Dynamic Feature Matrix (Report-Driven)</h2>
+            <p class="m3-body-medium m3-muted" data-i18n="road.featLead">Each capability displays its verified status and evidence reference directly from the Dev-Agent evaluation report.</p>
+          </div>
+        </div>
+
+        <div id="roadmapFeatureGrid" class="m3-bento m3-bento--3 m3-reveal"></div>
+      </div>
+    </section>
+
+    <!-- Diagnostic logs & preview image backfill slots -->
+    <section class="m3-section m3-section--band">
+      <div class="m3-container">
+        <div class="m3-section__head m3-reveal">
+          <div class="m3-section__intro">
+            <h2 class="m3-headline-large" data-i18n="road.logHeading">Diagnostic Logs &amp; Preview Image Slots</h2>
+            <p class="m3-body-medium m3-muted" data-i18n="road.logLead">Sanitized runtime logs and build preview slots update automatically after Dev-Agent fills the report and runs sync_report.py.</p>
+          </div>
+        </div>
+
+        <div class="m3-two-pane">
+          <div id="roadmapLogList" class="m3-stack"></div>
+          <div id="roadmapPreviewSlots" class="m3-stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Baseline upgrade phases -->
+    <section class="m3-section">
+      <div class="m3-container">
+        <div class="m3-section__head m3-reveal">
+          <div class="m3-section__intro">
+            <h2 class="m3-headline-large" data-i18n="road.phaseHeading">Four-Phase Baseline Upgrade</h2>
+            <p class="m3-body-medium m3-muted" data-i18n="road.phaseLead">Short, clean milestones designed to eliminate long cross-version maintenance drag.</p>
+          </div>
+        </div>
+
+        <div class="hfx-timeline">
+          <article class="hfx-phase-card hfx-phase-card--active m3-reveal m3-stagger-1">
+            <span class="m3-label-medium" data-i18n="road.ph1Tag">Phase 01 · Active</span>
+            <h3 class="m3-title-large" data-i18n="road.ph1Title">Baseline Reset</h3>
+            <p class="m3-body-small" data-i18n="road.ph1Desc">
+              Retire legacy Java 8 bytecode constraints and trim sprawling cross-version compatibility layers.
+            </p>
+          </article>
+
+          <article class="hfx-phase-card m3-reveal m3-stagger-2">
+            <span class="m3-label-medium m3-muted" data-i18n="road.ph2Tag">Phase 02 · Next</span>
+            <h3 class="m3-title-large" data-i18n="road.ph2Title">Deterministic L3</h3>
+            <p class="m3-body-small m3-muted" data-i18n="road.ph2Desc">
+              Single session arbiter with bounded teardown timeouts and zero surviving worker threads after cancel.
+            </p>
+          </article>
+
+          <article class="hfx-phase-card m3-reveal m3-stagger-3">
+            <span class="m3-label-medium m3-muted" data-i18n="road.ph3Tag">Phase 03 · Data Plane</span>
+            <h3 class="m3-title-large" data-i18n="road.ph3Title">L4-L6 Scheduling</h3>
+            <p class="m3-body-small m3-muted" data-i18n="road.ph3Desc">
+              Slow-rail quarantine for throttled wired paths, tail work-stealing, and crash-safe atomic rename commit.
+            </p>
+          </article>
+
+          <article class="hfx-phase-card m3-reveal m3-stagger-4">
+            <span class="m3-label-medium m3-muted" data-i18n="road.ph4Tag">Phase 04 · v5 Shell</span>
+            <h3 class="m3-title-large" data-i18n="road.ph4Title">M3E Cross-Platform UI</h3>
+            <p class="m3-body-small m3-muted" data-i18n="road.ph4Desc">
+              Thin desktop and mobile Material 3 Expressive shells connected strictly over versioned L2 local IPC.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local commands & attribution -->
+    <section class="m3-section m3-section--band">
+      <div class="m3-container m3-two-pane">
+        <article class="m3-card">
+          <div class="m3-cluster m3-cluster--between">
+            <h2 class="m3-title-large" data-i18n="road.cmdHeading">Report Sync, Preview &amp; QA</h2>
+            <div class="m3-segmented" role="group" aria-label="Command presets">
+              <button type="button" class="m3-segmented__btn" data-cmd-tab="sync" aria-pressed="true" data-i18n="road.cmdSync">Sync Report</button>
+              <button type="button" class="m3-segmented__btn" data-cmd-tab="preview" aria-pressed="false" data-i18n="road.cmdPreview">Preview</button>
+              <button type="button" class="m3-segmented__btn" data-cmd-tab="lint" aria-pressed="false" data-i18n="road.cmdLint">M3E Lint</button>
+            </div>
+          </div>
+
+          <div class="m3-codeblock">
+            <div class="m3-codeblock__bar">
+              <span id="roadmapCmdLabel" class="m3-codeblock__label">Python · Sync Dev-Agent Evaluation Report into Website</span>
+              <button type="button" class="m3-btn m3-btn--text m3-btn--sm" data-copy-target="roadmapCmdBody" data-i18n="ui.copy">Copy</button>
+            </div>
+            <pre id="roadmapCmdBody" class="m3-codeblock__pre"></pre>
+          </div>
+        </article>
+
+        <article class="m3-card">
+          <h2 class="m3-title-large" data-i18n="road.attrHeading">Upstream Attribution &amp; License</h2>
+          <p class="m3-body-medium m3-muted" data-i18n="road.attrDesc">
+            HFX-Revived is maintained by Skydomainedge under the GNU General Public License v3.0 (GPL-3.0),
+            originating conceptually from weixiansen574/HybridFileXfer (v3.0.0-beta, commit 14e75ab).
+          </p>
+          <div class="m3-cluster">
+            <a class="m3-btn m3-btn--filled" href="https://github.com/Skydomainedge/HFX-Revived" target="_blank" rel="noopener noreferrer" data-i18n="road.btnRepo">HFX-Revived Repo</a>
+            <a class="m3-btn m3-btn--outlined" href="https://github.com/weixiansen574/HybridFileXfer" target="_blank" rel="noopener noreferrer" data-i18n="road.btnUpstream">Upstream Project</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="m3-footer">
+    <div class="m3-container m3-footer__inner">
+      <span class="m3-body-small" data-i18n="footer.short">HFX-Revived · Author: Skydomainedge · GPL-3.0</span>
+      <nav class="m3-footer__links" aria-label="Footer links">
+        <a href="index.html" data-i18n="nav.overview">Overview</a>
+        <a href="architecture.html" data-i18n="nav.architecture">Architecture</a>
+        <a href="simulator.html" data-i18n="nav.simulator">Simulator</a>
+        <a href="workshop.html" data-i18n="nav.workshop">Workshop</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="i18n/zh-CN.js" defer></script>
+  <script src="i18n/zh-report-overlay.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/hfx-data.js" defer></script>
+  <script src="js/shell.js" defer></script>
+  <script src="js/roadmap.js" defer></script>
+</body>
+</html>

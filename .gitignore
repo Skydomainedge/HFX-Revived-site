@@ -1,0 +1,28 @@
+# Dependencies and package artifacts (forbidden inside src/)
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and IDE folders
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary runtime logs and scratch artifacts
+*.log
+*.tmp
+tmp/
+.tmp/
+verify/scratch/
+verify/tmp/
+
+# Uncomment if verified Playwright golden PNG baselines should stay local only
+# verify/golden/*.png

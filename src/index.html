@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HFX-Revived — Next-Gen Multi-Rail File Transfer Preview</title>
+  <meta name="description" content="HFX-Revived product showcase: frozen Material 3 Expressive design system, bilingual EN/ZH switcher, and Dev-Agent evaluation report sync.">
+  <link rel="icon" type="image/svg+xml" href="assets/svg/hfx-mark.svg">
+  <script src="js/boot.js"></script>
+  <link rel="stylesheet" href="css/01-tokens.css">
+  <link rel="stylesheet" href="css/02-motion.css">
+  <link rel="stylesheet" href="css/03-components.css">
+  <link rel="stylesheet" href="css/04-layout.css">
+  <link rel="stylesheet" href="css/05-patterns.css">
+</head>
+<body class="m3-shell m3-theme-transition">
+  <!-- Topbar -->
+  <header class="m3-topbar">
+    <div class="m3-topbar__inner">
+      <a class="m3-brand" href="index.html">
+        <span class="m3-brand__mark" aria-hidden="true">
+          <img src="assets/svg/hfx-mark.svg" alt="" width="34" height="34">
+        </span>
+        <span>HFX-Revived</span>
+      </a>
+
+      <nav class="m3-nav" aria-label="Primary navigation">
+        <a class="m3-nav__link is-active" aria-current="page" href="index.html" data-i18n="nav.overview">Overview</a>
+        <a class="m3-nav__link" href="architecture.html" data-i18n="nav.architecture">Architecture</a>
+        <a class="m3-nav__link" href="simulator.html" data-i18n="nav.simulator">Simulator</a>
+        <a class="m3-nav__link" href="roadmap.html" data-i18n="nav.roadmap">Roadmap</a>
+        <a class="m3-nav__link" href="workshop.html" data-i18n="nav.workshop">Workshop</a>
+      </nav>
+
+      <div class="m3-topbar__actions">
+        <button type="button" class="m3-btn m3-btn--outlined m3-btn--sm" data-lang-toggle aria-pressed="false">
+          <span data-lang-label>ZH</span>
+        </button>
+        <button type="button" class="m3-btn m3-btn--tonal m3-btn--sm" data-theme-toggle aria-pressed="false">
+          <span data-theme-label>Light</span>
+        </button>
+        <button type="button" id="drawerOpenBtn" class="m3-btn m3-btn--icon m3-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg class="m3-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div id="drawerBackdrop" class="m3-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobileDrawer" class="m3-drawer" aria-label="Site navigation" aria-hidden="true">
+    <div class="m3-sheet__header">
+      <span class="m3-title-large">HFX-Revived</span>
+      <button type="button" id="drawerCloseBtn" class="m3-btn m3-btn--icon" aria-label="Close menu">
+        <svg class="m3-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="m3-drawer__links">
+      <a class="m3-nav__link is-active" aria-current="page" href="index.html" data-i18n="nav.overview">Overview</a>
+      <a class="m3-nav__link" href="architecture.html" data-i18n="nav.architecture">Architecture</a>
+      <a class="m3-nav__link" href="simulator.html" data-i18n="nav.simulator">Simulator</a>
+      <a class="m3-nav__link" href="roadmap.html" data-i18n="nav.roadmap">Roadmap</a>
+      <a class="m3-nav__link" href="workshop.html" data-i18n="nav.workshop">Workshop</a>
+    </nav>
+    <div class="m3-cluster">
+      <button type="button" class="m3-btn m3-btn--outlined m3-btn--sm" data-lang-toggle aria-pressed="false">
+        <span data-lang-label>ZH</span>
+      </button>
+      <button type="button" class="m3-btn m3-btn--filled m3-btn--sm" data-theme-toggle aria-pressed="false">
+        <span data-theme-label>Light</span>
+      </button>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Hero: airy product-first copy + live M3 App concept window -->
+    <section class="m3-section m3-section--hero">
+      <div class="m3-container m3-split-hero">
+        <div class="hfx-hero-copy m3-reveal is-visible">
+          <span class="m3-label-medium m3-muted" data-i18n="home.eyebrow">HFX-Revived · Next-Gen Local Transfer Baseline</span>
+          <h1 class="m3-display-large" data-i18n="home.title">Local multi-rail speed, rebuilt cleanly.</h1>
+          <p class="m3-body-large m3-muted" data-i18n="home.lead">
+            A clean-slate layered architecture moving beyond legacy Java 8 performance limits and
+            long cross-version maintenance debt across Wi-Fi 7 6 GHz and wired USB rails.
+          </p>
+          <div class="m3-cluster">
+            <a class="m3-btn m3-btn--filled" href="simulator.html" data-i18n="home.ctaSim">Open Live Simulator</a>
+            <a class="m3-btn m3-btn--outlined" href="https://github.com/Skydomainedge/HFX-Revived" target="_blank" rel="noopener noreferrer" data-i18n="home.ctaGit">View on GitHub</a>
+          </div>
+          <p class="m3-body-small m3-muted" data-report-status>Provisional Data · Engine Iterating (Awaiting Dev-Agent Evaluation Report)</p>
+        </div>
+
+        <!-- Product app preview card with interactive Canvas rail lanes -->
+        <aside class="hfx-app-window m3-reveal is-visible" aria-label="Interactive HFX-Revived app transfer preview">
+          <div class="hfx-app-window__bar">
+            <div>
+              <p class="m3-title-medium" data-i18n="home.appTitle">Workstation to Android</p>
+              <p class="m3-body-small m3-muted" data-i18n="home.appSub">Interactive multi-rail concept preview</p>
+            </div>
+            <span id="heroModeBadge" class="m3-chip m3-chip--telemetry m3-chip--warn">Below 5GbE Expectation</span>
+          </div>
+
+          <div class="hfx-app-window__metric">
+            <span class="m3-label-medium" data-i18n="home.appMetricLabel">Observed Aggregate Throughput</span>
+            <span id="heroSpeedReadout" class="m3-display-small m3-mono">511.2 MB/s</span>
+          </div>
+
+          <div class="hfx-canvas-frame">
+            <canvas id="heroRailCanvas" class="hfx-canvas" width="480" height="162" aria-label="Animated multi-rail packet lane diagram"></canvas>
+          </div>
+
+          <p id="heroModeNote" class="m3-body-small m3-muted"></p>
+
+          <div class="m3-cluster m3-cluster--between">
+            <div class="m3-segmented" role="group" aria-label="Hero throughput scenarios">
+              <button type="button" class="m3-segmented__btn" data-hero-mode="combined5g" aria-pressed="true" data-i18n="home.mode5g">3-Rail 511.2</button>
+              <button type="button" class="m3-segmented__btn" data-hero-mode="wifi7Solo" aria-pressed="false" data-i18n="home.modeWifi">Wi-Fi 7 383</button>
+              <button type="button" class="m3-segmented__btn" data-hero-mode="nextGenTarget" aria-pressed="false" data-i18n="home.modeTarget">Target</button>
+            </div>
+            <button type="button" id="heroPauseBtn" class="m3-btn m3-btn--text m3-btn--sm" aria-pressed="false">Pause Motion</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Honest measured diagnostics band -->
+    <section class="m3-section m3-section--band">
+      <div class="m3-container">
+        <div class="m3-section__head m3-reveal">
+          <div class="m3-section__intro">
+            <h2 class="m3-headline-large" data-i18n="home.diagHeading">Real hardware numbers, no inflated claims.</h2>
+            <p class="m3-body-medium m3-muted" data-i18n="home.diagLead">
+              Only the Wi-Fi 7 6 GHz rail routes through the PC 5GbE NIC while wired rails connect directly over USB 3.2 Gen 1; neither physical path has reached its ceiling yet.
+            </p>
+          </div>
+          <a class="m3-btn m3-btn--tonal" href="roadmap.html" data-i18n="home.diagCta">See Benchmarks &amp; Logs</a>
+        </div>
+
+        <div class="m3-bento m3-bento--3">
+          <article class="hfx-stat-card m3-reveal m3-stagger-1">
+            <span class="m3-chip m3-chip--telemetry m3-chip--wifi" data-i18n="home.stat1Chip">Wi-Fi 7 -> 5GbE NIC</span>
+            <p class="hfx-stat-card__num">383.0 MB/s</p>
+            <h3 class="m3-title-medium" data-i18n="home.stat1Title">Wi-Fi 7 6 GHz Solo Run</h3>
+            <p class="m3-body-small m3-muted" data-i18n="home.stat1Desc">
+              Single Wi-Fi 7 6 GHz link routing through the 5GbE NIC reaches 383 MB/s without saturating 5GbE yet.
+            </p>
+          </article>
+
+          <article class="hfx-stat-card m3-reveal m3-stagger-2">
+            <span class="m3-chip m3-chip--telemetry m3-chip--usb" data-i18n="home.stat2Chip">5GbE + USB 3.2 Gen 1</span>
+            <p class="hfx-stat-card__num">511.2 MB/s</p>
+            <h3 class="m3-title-medium" data-i18n="home.stat2Title">Neither Bus at Ceiling</h3>
+            <p class="m3-body-small m3-muted" data-i18n="home.stat2Desc">
+              Wi-Fi 7 over 5GbE carries ~381.2 MB/s while direct USB 3.2 Gen 1 rndis0 contributes ~110 MB/s as the main wired share.
+            </p>
+          </article>
+
+          <article class="hfx-stat-card m3-reveal m3-stagger-3">
+            <span class="m3-chip m3-chip--telemetry m3-chip--adb" data-i18n="home.stat3Chip">USB 3.2 Gen 1 Bottleneck</span>
+            <p class="hfx-stat-card__num">~20.0 MB/s</p>
+            <h3 class="m3-title-medium" data-i18n="home.stat3Title">ADB Suppressed on USB</h3>
+            <p class="m3-body-small m3-muted" data-i18n="home.stat3Desc">
+              ADB slows sharply beside rndis0 over USB 3.2 Gen 1; suspected ColorOS limits keep both wired rails far below USB 5 Gbps capacity.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core next-gen architecture pillars -->
+    <section class="m3-section">
+      <div class="m3-container">
+        <div class="m3-section__head m3-reveal">
+          <div class="m3-section__intro">
+            <h2 class="m3-headline-large" data-i18n="home.resetHeading">Why we reset the baseline.</h2>
+            <p class="m3-body-medium m3-muted" data-i18n="home.resetLead">
+              Instead of patching old Java 8 layers forever, the redesigned stack enforces clean boundaries from UI shell down to storage commit.
+            </p>
+          </div>
+          <a class="m3-btn m3-btn--outlined" href="architecture.html" data-i18n="home.resetCta">Explore L1-L6 Layers</a>
+        </div>
+
+        <div class="m3-bento">
+          <article class="m3-card m3-reveal m3-stagger-1">
+            <span class="hfx-icon-badge" aria-hidden="true">01</span>
+            <h3 class="m3-title-large" data-i18n="home.p1Title">Move Past Legacy Java 8 Limits</h3>
+            <p class="m3-body-medium m3-muted" data-i18n="home.p1Desc">
+              Retires legacy bytecode and runtime overhead so high-rate Wi-Fi 7 and 5GbE-10GbE pipes are not capped by outdated transport plumbing.
+            </p>
+          </article>
+
+          <article class="m3-card m3-reveal m3-stagger-2">
+            <span class="hfx-icon-badge hfx-icon-badge--secondary" aria-hidden="true">02</span>
+            <h3 class="m3-title-large" data-i18n="home.p2Title">Drop Cross-Version Maintenance Debt</h3>
+            <p class="m3-body-medium m3-muted" data-i18n="home.p2Desc">
+              Replaces long multi-generation compatibility shims with one clean versioned IPC contract and explicit layer ownership.
+            </p>
+          </article>
+
+          <article class="m3-card m3-reveal m3-stagger-3">
+            <span class="hfx-icon-badge hfx-icon-badge--warn" aria-hidden="true">03</span>
+            <h3 class="m3-title-large" data-i18n="home.p3Title">Isolate OS-Throttled Slow Rails</h3>
+            <p class="m3-body-medium m3-muted" data-i18n="home.p3Desc">
+              When ColorOS or USB drivers throttle ADB to ~20 MB/s, the L4 scheduler quarantines the slow rail before tail chunks stall.
+            </p>
+          </article>
+
+          <article class="m3-card m3-reveal m3-stagger-4">
+            <span class="hfx-icon-badge hfx-icon-badge--tertiary" aria-hidden="true">04</span>
+            <h3 class="m3-title-large" data-i18n="home.p4Title">Deterministic Teardown &amp; Atomic Publish</h3>
+            <p class="m3-body-medium m3-muted" data-i18n="home.p4Desc">
+              Bounded shutdown budgets eliminate lingering workers, while L6 writes publish target filenames only after checksum verification.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clean 4-step transfer & recovery stepper -->
+    <section class="m3-section m3-section--band">
+      <div class="m3-container">
+        <div class="m3-section__head m3-reveal">
+          <div class="m3-section__intro">
+            <h2 class="m3-headline-large" data-i18n="home.flowHeading">How a multi-rail session stays clean.</h2>
+            <p class="m3-body-medium m3-muted" data-i18n="home.flowLead">
+              Select a step to inspect how discovery, rail isolation, lifecycle teardown, and atomic commit work together.
+            </p>
+          </div>
+        </div>
+
+        <div class="m3-two-pane">
+          <div class="hfx-stepper-list" role="tablist" aria-label="Transfer lifecycle steps">
+            <button type="button" class="hfx-step-btn" role="tab" data-flow-step="0" aria-selected="true">
+              <span class="hfx-step-btn__num">01</span>
+              <span class="m3-title-medium" data-i18n="home.step0">Probe Physical Links</span>
+            </button>
+            <button type="button" class="hfx-step-btn" role="tab" data-flow-step="1" aria-selected="false">
+              <span class="hfx-step-btn__num">02</span>
+              <span class="m3-title-medium" data-i18n="home.step1">Flag OS-Throttled Rails</span>
+            </button>
+            <button type="button" class="hfx-step-btn" role="tab" data-flow-step="2" aria-selected="false">
+              <span class="hfx-step-btn__num">03</span>
+              <span class="m3-title-medium" data-i18n="home.step2">Enforce Bounded Lifecycle</span>
+            </button>
+            <button type="button" class="hfx-step-btn" role="tab" data-flow-step="3" aria-selected="false">
+              <span class="hfx-step-btn__num">04</span>
+              <span class="m3-title-medium" data-i18n="home.step3">Commit Atomically</span>
+            </button>
+          </div>
+
+          <article class="m3-card m3-card--filled" role="tabpanel" aria-live="polite">
+            <span id="flowDetailChip" class="m3-chip m3-chip--telemetry m3-chip--usb">L4 Rail Probe</span>
+            <h3 id="flowDetailTitle" class="m3-headline-medium">01 · Probe Physical Links</h3>
+            <p id="flowDetailBody" class="m3-body-large m3-muted"></p>
+            <div class="m3-card__subpanel">
+              <p id="flowDetailMetric" class="m3-body-small m3-mono"></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="m3-footer">
+    <div class="m3-container m3-footer__inner">
+      <span class="m3-body-small" data-i18n="footer.copy">HFX-Revived · Author: Skydomainedge · GPL-3.0 (derived from weixiansen574/HybridFileXfer)</span>
+      <nav class="m3-footer__links" aria-label="Footer links">
+        <a href="architecture.html" data-i18n="nav.architecture">Architecture</a>
+        <a href="simulator.html" data-i18n="nav.simulator">Simulator</a>
+        <a href="roadmap.html" data-i18n="nav.roadmap">Roadmap</a>
+        <a href="workshop.html" data-i18n="nav.workshop">Workshop</a>
+        <a href="https://github.com/Skydomainedge/HFX-Revived" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="i18n/zh-CN.js" defer></script>
+  <script src="i18n/zh-report-overlay.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/hfx-data.js" defer></script>
+  <script src="js/shell.js" defer></script>
+  <script src="js/hero-visualizer.js" defer></script>
+</body>
+</html>

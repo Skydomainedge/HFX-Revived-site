@@ -1,0 +1,696 @@
+/* Stage 5: Page-specific UX patterns (solid tonal Material 3, zero gradients, zero raw colors) */
+
+/* 1. Home hero app preview & Canvas frame */
+.hfx-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--md-sys-space-5);
+}
+
+.hfx-app-window {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-5);
+  padding: var(--md-sys-space-7);
+  border-radius: var(--md-sys-shape-corner-extra-large-plus);
+  background-color: var(--md-sys-color-surface-container);
+}
+
+.hfx-app-window__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md-sys-space-3);
+}
+
+.hfx-app-window__metric {
+  padding: var(--md-sys-space-5) var(--md-sys-space-6);
+  border-radius: var(--md-sys-shape-corner-large);
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-1);
+}
+
+.hfx-canvas-frame {
+  border-radius: var(--md-sys-shape-corner-large);
+  background-color: var(--md-sys-color-surface-container-lowest);
+  padding: var(--md-sys-space-3);
+  overflow: hidden;
+}
+
+.hfx-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--md-sys-shape-corner-medium);
+}
+
+/* 2. Stat highlight cards & numbered badges */
+.hfx-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-3);
+  padding: var(--md-sys-space-7);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background-color: var(--md-sys-color-surface-container);
+}
+
+.hfx-stat-card__num {
+  font-family: var(--md-ref-typeface-mono);
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: var(--md-sys-color-on-surface);
+}
+
+.hfx-icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--md-sys-shape-corner-large);
+  display: grid;
+  place-items: center;
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  font-family: var(--md-ref-typeface-mono);
+  font-weight: 700;
+  font-size: var(--md-sys-typescale-label-large-size);
+  flex: none;
+}
+
+.hfx-icon-badge--secondary {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.hfx-icon-badge--tertiary {
+  background-color: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.hfx-icon-badge--warn {
+  background-color: var(--hfx-status-warn-container);
+  color: var(--hfx-on-status-warn-container);
+}
+
+/* 3. Interactive flow stepper (Home) */
+.hfx-stepper-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-3);
+}
+
+.hfx-step-btn {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: var(--md-sys-space-4);
+  padding: var(--md-sys-space-4) var(--md-sys-space-5);
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-large);
+  background-color: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  cursor: pointer;
+  transition:
+    background-color var(--md-sys-motion-duration-fast-effects) var(--md-sys-motion-spring-fast-effects),
+    color var(--md-sys-motion-duration-fast-effects) var(--md-sys-motion-spring-fast-effects),
+    border-radius var(--md-sys-motion-duration-fast-spatial) var(--md-sys-motion-spring-fast-spatial),
+    transform var(--md-sys-motion-duration-fast-spatial) var(--md-sys-motion-spring-fast-spatial);
+}
+
+.hfx-step-btn:hover {
+  background-color: var(--md-sys-color-surface-container-high);
+}
+
+.hfx-step-btn:active {
+  border-radius: var(--md-sys-shape-corner-medium);
+  transform: scale(0.985);
+}
+
+.hfx-step-btn[aria-selected="true"] {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+}
+
+.hfx-step-btn__num {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--md-sys-shape-corner-full);
+  display: grid;
+  place-items: center;
+  font-family: var(--md-ref-typeface-mono);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: 700;
+  background-color: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+  flex: none;
+  transition:
+    background-color var(--md-sys-motion-duration-fast-effects) var(--md-sys-motion-spring-fast-effects),
+    color var(--md-sys-motion-duration-fast-effects) var(--md-sys-motion-spring-fast-effects),
+    transform var(--md-sys-motion-duration-fast-spatial) var(--md-sys-motion-spring-fast-spatial);
+}
+
+.hfx-step-btn[aria-selected="true"] .hfx-step-btn__num {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  transform: scale(1.06);
+}
+
+/* 4. Layered architecture explorer (Architecture) */
+.hfx-layer-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-3);
+}
+
+.hfx-layer-btn {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md-sys-space-4);
+  padding: var(--md-sys-space-4) var(--md-sys-space-5);
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-large);
+  background-color: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface);
+  cursor: pointer;
+  transition:
+    background-color var(--md-sys-motion-duration-fast-effects) var(--md-sys-motion-spring-fast-effects),
+    color var(--md-sys-motion-duration-fast-effects) var(--md-sys-motion-spring-fast-effects),
+    transform var(--md-sys-motion-duration-fast-spatial) var(--md-sys-motion-spring-fast-spatial),
+    border-radius var(--md-sys-motion-duration-fast-spatial) var(--md-sys-motion-spring-fast-spatial);
+}
+
+.hfx-layer-btn:hover {
+  background-color: var(--md-sys-color-surface-container-high);
+}
+
+.hfx-layer-btn[aria-selected="true"] {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+}
+
+.hfx-layer-btn:active {
+  border-radius: var(--md-sys-shape-corner-medium);
+  transform: scale(0.985);
+}
+
+.hfx-layer-tag {
+  font-family: var(--md-ref-typeface-mono);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: 700;
+  padding: var(--md-sys-space-1) var(--md-sys-space-3);
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface);
+  flex: none;
+  transition:
+    background-color var(--md-sys-motion-duration-fast-effects) var(--md-sys-motion-spring-fast-effects),
+    color var(--md-sys-motion-duration-fast-effects) var(--md-sys-motion-spring-fast-effects),
+    transform var(--md-sys-motion-duration-fast-spatial) var(--md-sys-motion-spring-fast-spatial);
+}
+
+.hfx-layer-btn[aria-selected="true"] .hfx-layer-tag {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  transform: scale(1.06);
+}
+
+.hfx-kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hfx-kv-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-1);
+  padding: var(--md-sys-space-4);
+  border-radius: var(--md-sys-shape-corner-large);
+  background-color: var(--md-sys-color-surface-container);
+}
+
+/* 5. Simulator balanced instrument workbench & v5 App concept shell */
+.hfx-sim-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: start;
+  gap: var(--md-sys-space-6);
+}
+
+.hfx-sim-card {
+  gap: var(--md-sys-space-4);
+  padding: var(--md-sys-space-5) var(--md-sys-space-6);
+}
+
+.hfx-ctrl-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-2);
+  padding: var(--md-sys-space-3) var(--md-sys-space-4);
+  border-radius: var(--md-sys-shape-corner-large);
+  background-color: var(--md-sys-color-surface-container);
+}
+
+.hfx-ctrl-group .m3-switch {
+  padding: var(--md-sys-space-1) var(--md-sys-space-2);
+  margin: 0 calc(var(--md-sys-space-2) * -1);
+}
+
+.hfx-ctrl-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--md-sys-space-3);
+  padding-top: var(--md-sys-space-1);
+}
+
+.hfx-ctrl-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-1);
+  min-width: 0;
+}
+
+.hfx-rail-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-4);
+}
+
+.hfx-rail-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-2);
+  padding: var(--md-sys-space-4);
+  border-radius: var(--md-sys-shape-corner-large);
+  background-color: var(--md-sys-color-surface-container);
+}
+
+.hfx-gauge-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--md-sys-space-3);
+}
+
+.hfx-gauge-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-1);
+}
+
+.hfx-gauge-item__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--md-sys-space-2);
+}
+
+.hfx-gauge-item__head > span {
+  white-space: nowrap;
+}
+
+.hfx-gauge-item__head > .m3-mono {
+  flex: none;
+}
+
+.hfx-gauge-row {
+  display: grid;
+  grid-template-columns: minmax(0, 140px) minmax(0, 1fr) minmax(0, 86px);
+  align-items: center;
+  gap: var(--md-sys-space-3);
+}
+
+.hfx-gauge-bar {
+  height: 8px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-sys-color-surface-container-highest);
+  overflow: hidden;
+}
+
+.hfx-gauge-fill {
+  height: 100%;
+  width: var(--gauge-pct, 0%);
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--gauge-color, var(--md-sys-color-primary));
+  transition: width var(--md-sys-motion-duration-default-spatial) var(--md-sys-motion-spring-default-spatial);
+}
+
+/* Explicit Wireless vs Direct-USB bus split summary */
+.hfx-bus-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--md-sys-space-3);
+}
+
+.hfx-bus-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-1);
+  padding: var(--md-sys-space-4);
+  border-radius: var(--md-sys-shape-corner-large);
+  background-color: var(--md-sys-color-surface-container);
+}
+
+.hfx-bus-card__speed {
+  font-family: var(--md-ref-typeface-mono);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.hfx-gauge-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-2);
+  padding: var(--md-sys-space-4);
+  border-radius: var(--md-sys-shape-corner-large);
+  background-color: var(--md-sys-color-surface-container);
+}
+
+/* IDM-style 20 GB dynamic range-splitting progress bar (pure solid tonal M3E) */
+.hfx-chunk-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-3);
+  padding: var(--md-sys-space-4);
+  border-radius: var(--md-sys-shape-corner-large);
+  background-color: var(--md-sys-color-surface-container);
+}
+
+.hfx-chunk-box__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md-sys-space-2);
+}
+
+.hfx-idm-track {
+  padding: 4px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-sys-color-surface-container-lowest);
+  overflow: hidden;
+}
+
+.hfx-idm-canvas {
+  width: 100%;
+  height: 18px;
+  display: block;
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+.hfx-chunk-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md-sys-space-2);
+}
+
+.hfx-burst-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--md-sys-space-3);
+  padding-top: var(--md-sys-space-1);
+}
+
+.hfx-burst-actions p {
+  margin: 0;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.hfx-v5-shell {
+  border-radius: var(--md-sys-shape-corner-extra-large-plus);
+  background-color: var(--md-sys-color-surface-container);
+  padding: var(--md-sys-space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-5);
+}
+
+.hfx-v5-shell__frame {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: var(--md-sys-space-5);
+}
+
+.hfx-v5-sidebar {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-2);
+  padding: var(--md-sys-space-4);
+  border-radius: var(--md-sys-shape-corner-large);
+  background-color: var(--md-sys-color-surface-container-low);
+}
+
+.hfx-v5-sidebar .m3-v-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-sys-color-secondary-container);
+  opacity: 0;
+  transform: translate3d(var(--ind-x, 0px), var(--ind-y, 0px), 0);
+  width: var(--ind-w, 0px);
+  height: var(--ind-h, 0px);
+  will-change: transform, width, height;
+  transition:
+    transform var(--md-sys-motion-duration-fast-spatial) var(--md-sys-motion-spring-fast-spatial),
+    width var(--md-sys-motion-duration-fast-spatial) var(--md-sys-motion-spring-fast-spatial),
+    height var(--md-sys-motion-duration-fast-spatial) var(--md-sys-motion-spring-fast-spatial),
+    opacity var(--md-sys-motion-duration-fast-effects) var(--md-sys-motion-spring-fast-effects);
+}
+
+.hfx-v5-sidebar .m3-v-indicator.is-ready {
+  opacity: 1;
+}
+
+.hfx-v5-sidebar .m3-v-indicator.is-instant {
+  transition: none !important;
+}
+
+.hfx-v5-nav-item {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  text-align: left;
+  padding: var(--md-sys-space-3) var(--md-sys-space-4);
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    color var(--md-sys-motion-duration-fast-effects) var(--md-sys-motion-spring-fast-effects),
+    transform var(--md-sys-motion-duration-fast-spatial) var(--md-sys-motion-spring-fast-spatial),
+    border-radius var(--md-sys-motion-duration-fast-spatial) var(--md-sys-motion-spring-fast-spatial);
+}
+
+.hfx-v5-nav-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--md-sys-motion-duration-fast-effects) var(--md-sys-motion-spring-fast-effects);
+}
+
+.hfx-v5-nav-item:hover::before { opacity: var(--md-sys-state-hover-opacity); }
+.hfx-v5-nav-item:focus-visible::before { opacity: var(--md-sys-state-focus-opacity); }
+.hfx-v5-nav-item:active::before { opacity: var(--md-sys-state-pressed-opacity); }
+
+.hfx-v5-nav-item:active {
+  border-radius: var(--md-sys-shape-corner-medium);
+  transform: scale(0.975);
+}
+
+.hfx-v5-sidebar:not(.has-indicator) .hfx-v5-nav-item[aria-selected="true"] {
+  background-color: var(--md-sys-color-secondary-container);
+}
+
+.hfx-v5-nav-item[aria-selected="true"] {
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.hfx-v5-pane {
+  padding: var(--md-sys-space-5);
+  border-radius: var(--md-sys-shape-corner-large);
+  background-color: var(--md-sys-color-surface-container-low);
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-4);
+}
+
+.hfx-v5-pane:not([hidden]) {
+  animation: m3-panel-settle var(--md-sys-motion-duration-fast-spatial)
+    var(--md-sys-motion-spring-fast-effects) both;
+}
+
+.hfx-v5-pane[hidden] {
+  display: none;
+}
+
+/* 6. Benchmark table & clean roadmap timeline (Roadmap) */
+.hfx-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background-color: var(--md-sys-color-surface-container-low);
+}
+
+.hfx-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 580px;
+}
+
+.hfx-table th,
+.hfx-table td {
+  padding: var(--md-sys-space-4) var(--md-sys-space-5);
+  border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+  vertical-align: top;
+}
+
+.hfx-table th {
+  font-size: var(--md-sys-typescale-label-medium-size);
+  color: var(--md-sys-color-on-surface-variant);
+  background-color: var(--md-sys-color-surface-container);
+}
+
+.hfx-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.hfx-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--md-sys-space-5);
+}
+
+.hfx-phase-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-3);
+  padding: var(--md-sys-space-6);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background-color: var(--md-sys-color-surface-container-low);
+}
+
+.hfx-phase-card--active {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+/* 6b. Provisional status strip, log cards & real screenshot slot */
+.hfx-status-note {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--md-sys-space-2);
+  padding: var(--md-sys-space-2) var(--md-sys-space-4);
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--hfx-status-warn-container);
+  color: var(--hfx-on-status-warn-container);
+  font-size: var(--md-sys-typescale-body-small-size);
+  font-weight: 600;
+}
+
+.hfx-log-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-3);
+  padding: var(--md-sys-space-5);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background-color: var(--md-sys-color-surface-container-low);
+}
+
+.hfx-log-excerpt {
+  margin: 0;
+  padding: var(--md-sys-space-3) var(--md-sys-space-4);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background-color: var(--md-sys-color-surface-container-lowest);
+  font-family: var(--md-ref-typeface-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.hfx-preview-img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--md-sys-shape-corner-large);
+}
+
+/* 7. Responsive adjustments */
+@media (max-width: 1023px) {
+  .hfx-sim-workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hfx-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hfx-v5-shell__frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .hfx-ctrl-row,
+  .hfx-gauge-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .hfx-app-window,
+  .hfx-stat-card,
+  .hfx-v5-shell,
+  .hfx-phase-card {
+    padding: var(--md-sys-space-5);
+  }
+
+  .hfx-timeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hfx-gauge-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--md-sys-space-1);
+  }
+
+  .hfx-bus-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

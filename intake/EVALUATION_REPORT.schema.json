@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-07/schema",
+  "title": "HFX-Revived Dev-Agent Website Evaluation & Telemetry Report (Extensible)",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schemaVersion",
+    "dataStatus",
+    "statusLabel",
+    "buildMetadata",
+    "benchmarks",
+    "dynamicFeatures",
+    "diagnosticLogs",
+    "previewAssets"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "dataStatus": {
+      "type": "string",
+      "enum": ["provisional_iterating", "rc_verified", "release_verified"]
+    },
+    "statusLabel": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["en", "zh"],
+      "properties": {
+        "en": { "type": "string" },
+        "zh": { "type": "string" }
+      }
+    },
+    "buildMetadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["reportDate", "repoBranch", "commitSha", "runtimeStack", "hostRig", "mobileDevice", "verifiedBy"]
+    },
+    "benchmarks": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["id", "status", "label", "totalMBps", "badge", "tone", "summary", "logRef", "rails"],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["measured_verified", "measured_provisional", "measured_anomalous", "target_unverified", "untested"]
+          },
+          "totalMBps": { "type": "number", "minimum": 0 },
+          "rails": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": true,
+              "required": ["id", "name", "mbps", "colorToken", "state"],
+              "properties": {
+                "mbps": { "type": "number", "minimum": 0 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "scenarioSweeps": {
+      "type": "array",
+      "description": "Optional open-ended parameter sweep datasets from Dev-Side Agent",
+      "items": { "type": "object", "additionalProperties": true }
+    },
+    "engineeringGoals": {
+      "type": "array",
+      "description": "Optional newly introduced engineering goals or finer capabilities beyond initial spec",
+      "items": { "type": "object", "additionalProperties": true }
+    },
+    "dynamicFeatures": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["id", "layer", "status", "title", "detail", "evidenceRef"],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["verified", "in_progress", "planned", "experimental", "deprecated"]
+          }
+        }
+      }
+    },
+    "diagnosticLogs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["id", "category", "status", "timestamp", "commitSha", "title", "excerpt"],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["verified_log", "provisional_sample", "pending_dev_agent"]
+          }
+        }
+      }
+    },
+    "previewAssets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["kind", "path", "commitSha", "caption"],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["interactive_concept", "real_screenshot", "video_clip"]
+          }
+        }
+      }
+    },
+    "recommendedPageUpdates": {
+      "type": "array",
+      "description": "Free-form Dev-Agent proposals for new website sections, visual anchors, or pages",
+      "items": { "type": "object", "additionalProperties": true }
+    }
+  }
+}
