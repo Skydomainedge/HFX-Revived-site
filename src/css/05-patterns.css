@@ -464,12 +464,16 @@
 }
 
 .hfx-sim-status-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
   margin-left: auto;
   height: 28px;
   min-height: 28px;
   padding: 0 var(--md-sys-space-3);
   line-height: 1;
+  white-space: nowrap;
   align-self: center;
 }
 

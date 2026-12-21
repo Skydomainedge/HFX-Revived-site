@@ -335,6 +335,7 @@ html[lang="zh-CN"] .m3-display-medium {
   display: inline-flex;
   align-self: flex-start;
   align-items: center;
+  justify-content: center;
   gap: var(--md-sys-space-2);
   min-height: 32px;
   padding: var(--md-sys-space-1) var(--md-sys-space-3);
@@ -344,7 +345,7 @@ html[lang="zh-CN"] .m3-display-medium {
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-body-small-size);
   font-weight: var(--md-sys-typescale-label-large-weight);
-  line-height: 1;
+  line-height: 1.25;
   white-space: nowrap;
   overflow: hidden;
   transition:
@@ -1191,12 +1192,14 @@ html[lang="zh-CN"] .m3-display-medium {
   }
 
   .m3-chip {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     white-space: normal;
     min-width: 0;
     max-width: 100%;
-    line-height: 1.35;
-    padding-block: var(--md-sys-space-2);
+    line-height: 1.3;
+    padding: var(--md-sys-space-1) var(--md-sys-space-3);
   }
 
   .m3-ws-main {
