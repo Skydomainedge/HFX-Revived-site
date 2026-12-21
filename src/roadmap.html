@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Evaluation, Logs &amp; Roadmap — HFX-Revived</title>
-  <meta name="description" content="Dynamic benchmark table, Dev-Agent feature readiness matrix, diagnostic logs, real preview slots, and baseline upgrade roadmap.">
+  <title>Benchmarks &amp; Roadmap — HFX-Revived</title>
+  <meta name="description" content="Hardware benchmark observations, capability status, runtime diagnostic logs, and the four-phase HFX-Revived upgrade roadmap.">
   <link rel="icon" type="image/svg+xml" href="assets/svg/hfx-mark.svg">
   <script src="js/boot.js"></script>
   <link rel="stylesheet" href="css/01-tokens.css">
@@ -83,12 +83,12 @@
     <!-- Page intro -->
     <section class="m3-section m3-section--hero">
       <div class="m3-container m3-stack">
-        <span class="m3-label-medium m3-muted" data-i18n="road.eyebrow">Evaluation Report, Dynamic Features &amp; Roadmap</span>
-        <h1 class="m3-display-medium" data-i18n="road.title">Provisional benchmarks. Driven by Dev-Agent reports.</h1>
+        <span class="m3-label-medium m3-muted" data-i18n="road.eyebrow">Benchmarks &amp; Roadmap</span>
+        <h1 class="m3-display-medium" data-i18n="road.title">Measured progress, clear milestones.</h1>
         <p class="m3-body-large m3-muted" data-i18n="road.lead">
-          The visual specification is frozen while the engine iterates. Metrics, feature statuses, diagnostic logs, and build previews hydrate dynamically from intake/EVALUATION_REPORT.json.
+          Current figures reflect active engineering diagnostics. Benchmarks, capability status, and runtime logs update continuously as each layer lands.
         </p>
-        <span class="hfx-status-note" data-report-status>Provisional Data · Engine Iterating (Awaiting Dev-Agent Evaluation Report)</span>
+        <span class="hfx-status-note" data-report-status>Active Development · Metrics reflect current hardware observations</span>
       </div>
     </section>
 
@@ -97,8 +97,8 @@
       <div class="m3-container">
         <div class="m3-section__head m3-reveal">
           <div class="m3-section__intro">
-            <h2 class="m3-headline-large" data-i18n="road.benchHeading">Measured Diagnostics vs Target Envelope</h2>
-            <p class="m3-body-medium m3-muted" data-i18n="road.benchLead">Hydrated directly from intake/EVALUATION_REPORT.json via scripts/sync_report.py.</p>
+            <h2 class="m3-headline-large" data-i18n="road.benchHeading">Benchmark Observations</h2>
+            <p class="m3-body-medium m3-muted" data-i18n="road.benchLead">Measured hardware snapshots compared alongside the target evolution envelope.</p>
           </div>
         </div>
 
@@ -123,8 +123,8 @@
       <div class="m3-container">
         <div class="m3-section__head m3-reveal">
           <div class="m3-section__intro">
-            <h2 class="m3-headline-large" data-i18n="road.featHeading">Dynamic Feature Matrix (Report-Driven)</h2>
-            <p class="m3-body-medium m3-muted" data-i18n="road.featLead">Each capability displays its verified status and evidence reference directly from the Dev-Agent evaluation report.</p>
+            <h2 class="m3-headline-large" data-i18n="road.featHeading">Capability Status</h2>
+            <p class="m3-body-medium m3-muted" data-i18n="road.featLead">Current readiness of each core engine layer and client interface milestone.</p>
           </div>
         </div>
 
@@ -137,8 +137,8 @@
       <div class="m3-container">
         <div class="m3-section__head m3-reveal">
           <div class="m3-section__intro">
-            <h2 class="m3-headline-large" data-i18n="road.logHeading">Diagnostic Logs &amp; Preview Image Slots</h2>
-            <p class="m3-body-medium m3-muted" data-i18n="road.logLead">Sanitized runtime logs and build preview slots update automatically after Dev-Agent fills the report and runs sync_report.py.</p>
+            <h2 class="m3-headline-large" data-i18n="road.logHeading">Runtime Logs &amp; Previews</h2>
+            <p class="m3-body-medium m3-muted" data-i18n="road.logLead">Sanitized field telemetry samples and upcoming cross-platform interface previews.</p>
           </div>
         </div>
 
@@ -200,11 +200,11 @@
       <div class="m3-container m3-two-pane">
         <article class="m3-card">
           <div class="m3-cluster m3-cluster--between">
-            <h2 class="m3-title-large" data-i18n="road.cmdHeading">Report Sync, Preview &amp; QA</h2>
+            <h2 class="m3-title-large" data-i18n="road.cmdHeading">Local Preview &amp; Tooling</h2>
             <div class="m3-segmented" role="group" aria-label="Command presets">
-              <button type="button" class="m3-segmented__btn" data-cmd-tab="sync" aria-pressed="true" data-i18n="road.cmdSync">Sync Report</button>
-              <button type="button" class="m3-segmented__btn" data-cmd-tab="preview" aria-pressed="false" data-i18n="road.cmdPreview">Preview</button>
-              <button type="button" class="m3-segmented__btn" data-cmd-tab="lint" aria-pressed="false" data-i18n="road.cmdLint">M3E Lint</button>
+              <button type="button" class="m3-segmented__btn" data-cmd-tab="preview" aria-pressed="true" data-i18n="road.cmdPreview">Preview</button>
+              <button type="button" class="m3-segmented__btn" data-cmd-tab="sync" aria-pressed="false" data-i18n="road.cmdSync">Data Sync</button>
+              <button type="button" class="m3-segmented__btn" data-cmd-tab="lint" aria-pressed="false" data-i18n="road.cmdLint">UI Lint</button>
             </div>
           </div>
 

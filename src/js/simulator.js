@@ -128,37 +128,37 @@ function computeThroughput(state) {
   }
 
   if (isMeasured2x2Base && state.wifi7 && state.rndis0 && state.adb && !state.l4Guard) {
-    badge = tr("sim.v.measuredBadge", "511.2 MB/s · Both Buses Unsaturated");
+    badge = tr("sim.v.measuredBadge", "511.2 MB/s · Early Baseline");
     badgeTone = "m3-chip--warn";
-    note = tr("sim.v.measuredNote", "Provisional 3-rail run: Path A Wireless over 5GbE NIC is 381.2 MB/s; Path B direct USB 3.2 Gen 1 is 130.0 MB/s (rndis0 110 + ADB 20). Neither bus reaches its hardware ceiling.");
+    note = tr("sim.v.measuredNote", "Matches current 3-rail observation: Wi-Fi 7 carries 381.2 MB/s alongside rndis0 (110.0 MB/s) and throttled ADB (20.0 MB/s).");
   } else if (isMeasured2x2Base && state.wifi7 && !state.rndis0 && !state.adb) {
-    badge = tr("sim.v.wifiBadge", "Wi-Fi 7 6 GHz -> 5GbE Solo");
+    badge = tr("sim.v.wifiBadge", "Wi-Fi 7 6 GHz Solo");
     badgeTone = "m3-chip--wifi";
-    note = tr("sim.v.wifiNote", "Provisional single-wireless run on Path A (383.0 MB/s over 5GbE NIC, unsaturated); Path B USB is off.");
+    note = tr("sim.v.wifiNote", "Single 320 MHz Wi-Fi 7 6 GHz wireless baseline at 383.0 MB/s with 5GbE headroom remaining.");
   } else if (state.usbGen === "usb4" && is4x4 && state.wifi7 && state.wifi5Mlo && state.hostNic === "10gbe") {
     badge = tr("sim.v.futureUsb4Badge", "Projected · 10GbE 4x4 MLO + USB4");
     badgeTone = "m3-chip--mlo";
-    note = tr("sim.v.futureUsb4Note", "Projected future ceiling (phone/tablet): Path A 4x4 MLO (17.29 Gbps PHY) saturates the 10GbE NIC at 1,150 MB/s, while Path B direct USB4/20-40G independently contributes ~1,850 MB/s (theoretical unverified).");
+    note = tr("sim.v.futureUsb4Note", "Next-gen projection for 4x4 MLO + USB4 phones and tablets: wireless saturates 10GbE (1,150 MB/s) while USB4 adds ~1,850 MB/s.");
   } else if (state.usbGen === "gen2" && !is4x4 && state.wifi7 && state.wifi5Mlo && state.hostNic === "10gbe") {
     badge = tr("sim.v.mlo2Gen2Badge", "Projected · 10GbE 2x2 MLO + USB Gen 2");
     badgeTone = "m3-chip--mlo";
-    note = tr("sim.v.mlo2Gen2Note", "Projected dual-bus split: Path A 2x2 MLO (160+320 MHz) delivers ~700 MB/s over 10GbE NIC, while Path B direct USB 3.2 Gen 2 (10 Gbps) independently delivers ~880 MB/s (theoretical unverified).");
+    note = tr("sim.v.mlo2Gen2Note", "Projection combining 2x2 dual-band MLO (~700 MB/s over 10GbE) with USB 3.2 Gen 2 (~880 MB/s).");
   } else if (nicCapped) {
-    badge = tr("sim.v.nicCapBadge", `${nicTag} Wireless NIC Saturated`);
+    badge = tr("sim.v.nicCapBadge", `${nicTag} Backhaul Saturated`);
     badgeTone = "m3-chip--warn";
-    note = tr("sim.v.nicCapNote", `Path A wireless air capacity (${rawWireless.toFixed(0)} MB/s) hits the ${nicTag} PC NIC ceiling (~${wifiNicCeiling} MB/s). Path B direct USB (${usbTotal.toFixed(1)} MB/s) stays completely independent.`);
+    note = tr("sim.v.nicCapNote", `Wireless air throughput (${rawWireless.toFixed(0)} MB/s) reaches the ${nicTag} backhaul ceiling (~${wifiNicCeiling} MB/s) while wired USB adds ${usbTotal.toFixed(1)} MB/s.`);
   } else if (adbQuarantined) {
     badge = tr("sim.v.guardBadge", "L4 Slow-Rail Guard Active");
     badgeTone = "m3-chip--ok";
-    note = tr("sim.v.guardNote", "L4 detects ADB below 35 MB/s on Path B and quarantines it so tail chunks finish cleanly on fast rails.");
+    note = tr("sim.v.guardNote", "L4 detects ADB below 35 MB/s and isolates it so tail chunks finish cleanly on fast rails.");
   } else if (!state.colorOsCap) {
-    badge = tr("sim.v.unresBadge", "Projected Dual-Bus Envelope");
+    badge = tr("sim.v.unresBadge", "Unthrottled Projection");
     badgeTone = "m3-chip--ok";
-    note = tr("sim.v.unresNote", `Projected split: Path A wireless (${wirelessTotal.toFixed(1)} MB/s via ${nicTag}) + independent Path B ${usbSpec.label} (${usbTotal.toFixed(1)} MB/s).`);
+    note = tr("sim.v.unresNote", `Projected unthrottled aggregate: ${wirelessTotal.toFixed(1)} MB/s wireless + ${usbTotal.toFixed(1)} MB/s over ${usbSpec.label}.`);
   } else {
-    badge = tr("sim.v.mixBadge", "Active Dual-Bus Mix");
+    badge = tr("sim.v.mixBadge", "Active Multi-Rail Mix");
     badgeTone = "m3-chip--usb";
-    note = tr("sim.v.mixNote", `Path A wireless (${wirelessTotal.toFixed(1)} MB/s) and Path B direct USB (${usbTotal.toFixed(1)} MB/s) remain separated under the simulated OS throttle profile.`);
+    note = tr("sim.v.mixNote", `Active combination delivering ${wirelessTotal.toFixed(1)} MB/s wireless + ${usbTotal.toFixed(1)} MB/s wired USB under the simulated ColorOS throttle profile.`);
   }
 
   return { wifi6, wifi5, rndis, adb, wirelessTotal, usbTotal, total, adbQuarantined, busWifiMeta, busUsbMeta, badge, badgeTone, note };

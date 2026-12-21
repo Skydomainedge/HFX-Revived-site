@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simulator &amp; v5 Preview — HFX-Revived</title>
-  <meta name="description" content="Dual-bus multi-rail simulator separating Wireless-to-NIC (5GbE/10GbE Wi-Fi 7 MLO 2x2/4x4) from Direct USB (Gen 1, Gen 2, USB4 mobile and tablet tiers).">
+  <title>Throughput Simulator &amp; v5 Preview — HFX-Revived</title>
+  <meta name="description" content="Interactive multi-rail throughput simulator with Wi-Fi 7 MLO, high-speed USB tiers, 20 GB dynamic chunk transfer, and v5 Material 3 Expressive UI preview.">
   <link rel="icon" type="image/svg+xml" href="assets/svg/hfx-mark.svg">
   <script src="js/boot.js"></script>
   <link rel="stylesheet" href="css/01-tokens.css">
@@ -83,10 +83,10 @@
     <!-- Page intro -->
     <section class="m3-section m3-section--hero">
       <div class="m3-container m3-stack">
-        <span class="m3-label-medium m3-muted" data-i18n="sim.eyebrow">Interactive Dual-Bus Workbench &amp; v5 UI Preview</span>
-        <h1 class="m3-display-medium" data-i18n="sim.title">Multi-rail throughput simulator.</h1>
+        <span class="m3-label-medium m3-muted" data-i18n="sim.eyebrow">Throughput Simulator &amp; v5 Preview</span>
+        <h1 class="m3-display-medium" data-i18n="sim.title">Explore multi-rail throughput.</h1>
         <p class="m3-body-large m3-muted" data-i18n="sim.lead">
-          Strictly separates the Wireless-to-NIC bus (5GbE/10GbE Wi-Fi 7 MLO 2x2/4x4) from the independent Direct USB bus (USB 3.2 Gen 1, Gen 2, and USB4 phone/tablet schemes).
+          Toggle Wi-Fi 7 MLO, wired USB speeds, OS throttling, and L4 slow-rail isolation to compare current measurements with 10GbE and USB4 headroom.
         </p>
 
         <div class="m3-segmented" role="group" aria-label="Simulator presets">
@@ -109,13 +109,13 @@
             <button type="button" id="simResetBtn" class="m3-btn m3-btn--text m3-btn--sm" data-i18n="sim.resetSaved">Reset Saved</button>
           </div>
 
-          <!-- Group A: Path A Wireless Bus -->
+          <!-- Group A: Wireless Link -->
           <div class="hfx-ctrl-group">
-            <span class="m3-label-medium m3-muted" data-i18n="sim.grpWifi">Path A · Wireless Bus (via PC NIC)</span>
+            <span class="m3-label-medium m3-muted" data-i18n="sim.grpWifi">Wireless Link</span>
             <label class="m3-switch">
               <span>
                 <span class="m3-title-small" data-i18n="sim.swWifiTitle">Wi-Fi 7 6 GHz · 320 MHz</span><br>
-                <span class="m3-body-small m3-muted" data-i18n="sim.swWifiSub">Wireless bus via PC 5GbE / 10GbE NIC</span>
+                <span class="m3-body-small m3-muted" data-i18n="sim.swWifiSub">Primary 6 GHz wireless channel</span>
               </span>
               <input id="simWifi7" class="m3-switch__input" type="checkbox" checked>
             </label>
@@ -123,7 +123,7 @@
             <label class="m3-switch">
               <span>
                 <span class="m3-title-small" data-i18n="sim.swMlo5Title">Wi-Fi 7 MLO · 5 GHz 160 MHz</span><br>
-                <span class="m3-body-small m3-muted" data-i18n="sim.swMlo5Sub">Dual-band STR aggregation with 6 GHz 320 MHz</span>
+                <span class="m3-body-small m3-muted" data-i18n="sim.swMlo5Sub">Dual-band STR aggregation with 6 GHz</span>
               </span>
               <input id="simWifi5Mlo" class="m3-switch__input" type="checkbox">
             </label>
@@ -146,27 +146,27 @@
             </div>
           </div>
 
-          <!-- Group B: Path B Direct USB Bus -->
+          <!-- Group B: Wired USB Link -->
           <div class="hfx-ctrl-group">
-            <span class="m3-label-medium m3-muted" data-i18n="sim.grpUsb">Path B · Direct Wired USB Bus</span>
+            <span class="m3-label-medium m3-muted" data-i18n="sim.grpUsb">Wired USB Link</span>
             <label class="m3-switch">
               <span>
-                <span class="m3-title-small" data-i18n="sim.swRndisTitle">Direct USB Virtual NIC (rndis0 / NCM)</span><br>
-                <span class="m3-body-small m3-muted" data-i18n="sim.swRndisSub">Independent USB bus; scales with USB Gen 1 / Gen 2 / USB4</span>
+                <span class="m3-title-small" data-i18n="sim.swRndisTitle">USB Virtual NIC (rndis0 / NCM)</span><br>
+                <span class="m3-body-small m3-muted" data-i18n="sim.swRndisSub">High-rate wired channel over USB</span>
               </span>
               <input id="simRndis0" class="m3-switch__input" type="checkbox" checked>
             </label>
 
             <label class="m3-switch">
               <span>
-                <span class="m3-title-small" data-i18n="sim.swAdbTitle">Direct USB ADB Channel</span><br>
-                <span class="m3-body-small m3-muted" data-i18n="sim.swAdbSub">Suppressed to ~20 MB/s in 3-rail ColorOS mode</span>
+                <span class="m3-title-small" data-i18n="sim.swAdbTitle">USB ADB Channel</span><br>
+                <span class="m3-body-small m3-muted" data-i18n="sim.swAdbSub">Fallback ADB link (~20 MB/s under ColorOS)</span>
               </span>
               <input id="simAdb" class="m3-switch__input" type="checkbox" checked>
             </label>
 
             <div class="hfx-ctrl-field">
-              <span class="m3-label-medium m3-muted" data-i18n="sim.usbLabel">Path B · Direct USB Scheme (Phone / Tablet)</span>
+              <span class="m3-label-medium m3-muted" data-i18n="sim.usbLabel">USB Interface Spec (Phone / Tablet)</span>
               <div class="m3-segmented m3-segmented--compact" role="group" aria-label="Direct USB specification">
                 <button type="button" class="m3-segmented__btn" data-usb-gen="gen1" aria-pressed="true" data-i18n="sim.usbGen1">Gen 1 (5G)</button>
                 <button type="button" class="m3-segmented__btn" data-usb-gen="gen2" aria-pressed="false" data-i18n="sim.usbGen2">Gen 2 (10G)</button>
@@ -175,21 +175,21 @@
             </div>
           </div>
 
-          <!-- Group C: OS Throttle & L4 Policy -->
+          <!-- Group C: Scheduling & Environment -->
           <div class="hfx-ctrl-group">
-            <span class="m3-label-medium m3-muted" data-i18n="sim.grpPolicy">OS Throttle &amp; L4 Scheduler Policy</span>
+            <span class="m3-label-medium m3-muted" data-i18n="sim.grpPolicy">Scheduling &amp; Environment</span>
             <label class="m3-switch">
               <span>
-                <span class="m3-title-small" data-i18n="sim.swCapTitle">ColorOS Wired Throttle Profile</span><br>
-                <span class="m3-body-small m3-muted" data-i18n="sim.swCapSub">Simulates suspected OS cap on USB NIC + ADB</span>
+                <span class="m3-title-small" data-i18n="sim.swCapTitle">ColorOS Wired Throttling</span><br>
+                <span class="m3-body-small m3-muted" data-i18n="sim.swCapSub">Simulates OS-level limits on USB NIC &amp; ADB</span>
               </span>
               <input id="simColorOsCap" class="m3-switch__input" type="checkbox" checked>
             </label>
 
             <label class="m3-switch">
               <span>
-                <span class="m3-title-small" data-i18n="sim.swGuardTitle">L4 Slow-Rail Guard (&lt; 35 MB/s)</span><br>
-                <span class="m3-body-small m3-muted" data-i18n="sim.swGuardSub">Quarantines suppressed ADB to stop tail drag</span>
+                <span class="m3-title-small" data-i18n="sim.swGuardTitle">L4 Slow-Rail Isolation (&lt; 35 MB/s)</span><br>
+                <span class="m3-body-small m3-muted" data-i18n="sim.swGuardSub">Quarantines throttled ADB to protect tail latency</span>
               </span>
               <input id="simL4Guard" class="m3-switch__input" type="checkbox">
             </label>
@@ -200,37 +200,37 @@
         <article class="m3-card hfx-sim-card">
           <div class="m3-meter__header">
             <div>
-              <span class="m3-label-medium m3-muted" data-i18n="sim.aggLabel">Combined Dual-Bus Aggregate</span>
+              <span class="m3-label-medium m3-muted" data-i18n="sim.aggLabel">Aggregate Throughput</span>
               <div>
                 <span id="simTotalValue" class="m3-display-small m3-mono">511.2</span>
                 <span class="m3-meter__unit m3-mono">MB/s</span>
               </div>
             </div>
-            <span id="simStatusBadge" class="m3-chip m3-chip--telemetry m3-chip--warn">511.2 MB/s · Both Buses Unsaturated</span>
+            <span id="simStatusBadge" class="m3-chip m3-chip--telemetry m3-chip--warn">511.2 MB/s · Early Baseline</span>
           </div>
 
-          <!-- Strict visual separation: Path A (Wireless -> NIC) vs Path B (Direct USB) -->
+          <!-- Wireless vs Wired USB summary cards -->
           <div class="hfx-bus-split">
             <div class="hfx-bus-card">
-              <span class="m3-label-medium m3-muted" data-i18n="sim.busWifiTitle">Path A · Wireless -> PC NIC</span>
+              <span class="m3-label-medium m3-muted" data-i18n="sim.busWifiTitle">Wireless Link</span>
               <span id="simBusWifiSpeed" class="hfx-bus-card__speed">381.2 MB/s</span>
-              <span id="simBusWifiMeta" class="m3-body-small m3-mono m3-muted">2x2 5.76 Gbps -> 5GbE NIC</span>
+              <span id="simBusWifiMeta" class="m3-body-small m3-mono m3-muted">2x2 5.76 Gbps -> 5GbE</span>
             </div>
             <div class="hfx-bus-card">
-              <span class="m3-label-medium m3-muted" data-i18n="sim.busUsbTitle">Path B · Direct Wired USB</span>
+              <span class="m3-label-medium m3-muted" data-i18n="sim.busUsbTitle">Wired USB</span>
               <span id="simBusUsbSpeed" class="hfx-bus-card__speed">130.0 MB/s</span>
-              <span id="simBusUsbMeta" class="m3-body-small m3-mono m3-muted">USB 3.2 Gen 1 (~450 MB/s cap)</span>
+              <span id="simBusUsbMeta" class="m3-body-small m3-mono m3-muted">USB 3.2 Gen 1 (5 Gbps)</span>
             </div>
           </div>
 
           <div class="hfx-canvas-frame">
-            <canvas id="simHistoryCanvas" class="hfx-canvas" width="560" height="190" aria-label="Stacked dual-bus throughput history chart"></canvas>
+            <canvas id="simHistoryCanvas" class="hfx-canvas" width="560" height="190" aria-label="Stacked multi-rail throughput history chart"></canvas>
           </div>
 
-          <!-- Side-by-side dual-bus rail meters (mirroring Path A vs Path B above) -->
+          <!-- Side-by-side rail meters -->
           <div class="hfx-gauge-split">
             <div class="hfx-gauge-group">
-              <span class="m3-label-medium m3-muted" data-i18n="sim.groupWifi">Wireless Rails (Path A · via PC NIC)</span>
+              <span class="m3-label-medium m3-muted" data-i18n="sim.groupWifi">Wireless Rails</span>
               <div class="hfx-gauge-item">
                 <div class="hfx-gauge-item__head">
                   <span class="m3-title-small">Wi-Fi 7 6 GHz</span>
@@ -248,7 +248,7 @@
             </div>
 
             <div class="hfx-gauge-group">
-              <span class="m3-label-medium m3-muted" data-i18n="sim.groupUsb">Direct USB Rails (Path B · Independent Bus)</span>
+              <span class="m3-label-medium m3-muted" data-i18n="sim.groupUsb">Wired USB Rails</span>
               <div class="hfx-gauge-item">
                 <div class="hfx-gauge-item__head">
                   <span class="m3-title-small">USB <code>rndis0</code></span>
@@ -294,12 +294,12 @@
       <div class="m3-container">
         <div class="m3-section__head m3-reveal">
           <div class="m3-section__intro">
-            <h2 class="m3-headline-large" data-i18n="sim.v5Heading">v5 Material 3 Expressive Shell Concept</h2>
+            <h2 class="m3-headline-large" data-i18n="sim.v5Heading">v5 Material 3 Expressive Shell</h2>
             <p class="m3-body-medium m3-muted" data-i18n="sim.v5Lead">
-              Interactive preview of the planned v5 desktop and mobile UI shell. Automatically switches to verified build screenshots once backfilled in the evaluation report.
+              An early interactive preview of the upcoming desktop shell, keeping transfer queues, rail health, and integrity checks legible at a glance.
             </p>
           </div>
-          <span id="v5PreviewCaption" class="m3-chip m3-chip--assist" data-i18n="sim.v5Badge">v5 Concept Preview · Pending Real Screenshot</span>
+          <span id="v5PreviewCaption" class="m3-chip m3-chip--assist" data-i18n="sim.v5Badge">Interactive Preview</span>
         </div>
 
         <div class="hfx-v5-shell m3-reveal">
@@ -338,16 +338,16 @@
             <div class="hfx-v5-pane" role="tabpanel" data-v5-panel="rails" hidden>
               <h3 class="m3-title-large" data-i18n="sim.v5RailsTitle">Per-Rail Health Strip</h3>
               <div class="hfx-kv-row">
-                <span class="m3-title-small">Path A · Wi-Fi 7 6 GHz -> 5GbE NIC · 381.2 MB/s</span>
-                <span class="m3-body-small m3-muted">Wireless stream over PC 5GbE NIC (unsaturated).</span>
+                <span class="m3-title-small">Wi-Fi 7 6 GHz · 381.2 MB/s</span>
+                <span class="m3-body-small m3-muted">Primary 6 GHz wireless rail over 5GbE backhaul.</span>
               </div>
               <div class="hfx-kv-row">
-                <span class="m3-title-small">Path B · Direct USB 3.2 Gen 1 <code>rndis0</code> · 110.0 MB/s</span>
-                <span class="m3-body-small m3-muted">Main wired USB share (far below 5 Gbps limit).</span>
+                <span class="m3-title-small">USB Virtual NIC (<code>rndis0</code>) · 110.0 MB/s</span>
+                <span class="m3-body-small m3-muted">Wired USB NIC rail active alongside wireless.</span>
               </div>
               <div class="hfx-kv-row">
-                <span class="m3-title-small">Path B · Direct USB ADB · 20.0 MB/s</span>
-                <span class="m3-body-small m3-muted">Suppressed slow rail; eligible for L4 quarantine.</span>
+                <span class="m3-title-small">USB ADB · 20.0 MB/s</span>
+                <span class="m3-body-small m3-muted">Throttled slow rail; eligible for L4 quarantine.</span>
               </div>
             </div>
 

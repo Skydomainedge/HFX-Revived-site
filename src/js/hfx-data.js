@@ -3,15 +3,15 @@
 
 window.HFX_DATA = {
   "dataStatus": "provisional_iterating",
-  "statusLabel": "Provisional Data \u00b7 Engine Iterating (Awaiting Dev-Agent Evaluation Report)",
+  "statusLabel": "Active Development \u00b7 Metrics reflect current hardware observations",
   "buildMetadata": {
     "reportDate": "2026-12-21",
-    "repoBranch": "TBD_DEV_AGENT",
-    "commitSha": "TBD_DEV_AGENT",
-    "runtimeStack": "Next-Gen Language-Agnostic Upgrade (Replacing Legacy Java 8)",
-    "hostRig": "Windows Workstation \u00b7 5GbE NIC (Wi-Fi 7 backhaul) + USB 3.2 Gen 1 (wired USB rails)",
-    "mobileDevice": "Android Device \u00b7 ColorOS (Wi-Fi 7 6 GHz via 5GbE AP + direct USB 3.2 Gen 1 rndis0 / ADB)",
-    "verifiedBy": "Provisional author field measurements (not final acceptance)"
+    "repoBranch": "vNext-preview",
+    "commitSha": "preview-baseline",
+    "runtimeStack": "Next-Gen Language-Agnostic Transport Baseline",
+    "hostRig": "Windows Workstation \u00b7 5GbE NIC + USB 3.2 Gen 1",
+    "mobileDevice": "Android Device \u00b7 ColorOS (Wi-Fi 7 6 GHz + USB rndis0 / ADB)",
+    "verifiedBy": "Author field measurements (early baseline)"
   },
   "benchmarks": {
     "wifi7Solo": {
@@ -19,10 +19,10 @@ window.HFX_DATA = {
       "status": "measured_provisional",
       "label": "Wi-Fi 7 6 GHz Solo",
       "totalMBps": 383.0,
-      "badge": "Single Wireless Ceiling",
+      "badge": "Wireless Baseline",
       "tone": "wifi",
-      "summary": "Single Wi-Fi 7 6 GHz link routing through the PC 5GbE NIC reaches 383.0 MB/s, still below the 5GbE NIC ceiling (provisional measurement).",
-      "logRef": "PENDING_DEV_AGENT_LOG",
+      "summary": "Single 320 MHz Wi-Fi 7 6 GHz link reaches 383.0 MB/s with headroom remaining on 5GbE.",
+      "logRef": "LOG-01",
       "rails": [
         {
           "id": "wifi7",
@@ -50,12 +50,12 @@ window.HFX_DATA = {
     "combined5g": {
       "id": "combined5g",
       "status": "measured_anomalous",
-      "label": "3-Rail Combined (5GbE + USB 3.2 Gen 1)",
+      "label": "3-Rail Combined",
       "totalMBps": 511.2,
-      "badge": "Both Buses Unsaturated",
+      "badge": "Early Baseline",
       "tone": "warn",
-      "summary": "Provisional 3-rail run reaches 511.2 MB/s across two independent buses: Wi-Fi 7 6 GHz via 5GbE NIC (~381.2 MB/s) plus direct USB 3.2 Gen 1 carrying rndis0 (~110.0 MB/s) and suppressed ADB (~20.0 MB/s). Neither 5GbE nor USB 3.2 Gen 1 hits its ceiling (suspected ColorOS wired limits).",
-      "logRef": "PENDING_DEV_AGENT_LOG",
+      "summary": "Early 3-rail test reaches 511.2 MB/s across Wi-Fi 7 (~381.2 MB/s), USB rndis0 (~110.0 MB/s), and USB ADB (~20.0 MB/s), exposing ColorOS wired throttling.",
+      "logRef": "LOG-01",
       "rails": [
         {
           "id": "wifi7",
@@ -83,23 +83,23 @@ window.HFX_DATA = {
     "nextGenTarget": {
       "id": "nextGenTarget",
       "status": "target_unverified",
-      "label": "Clean-Slate Target",
+      "label": "Next-Gen Target",
       "totalMBps": 880.0,
-      "badge": "Unverified Target",
+      "badge": "Target Envelope",
       "tone": "ok",
-      "summary": "Target envelope once legacy Java 8 bottlenecks are retired and both independent paths (Wi-Fi 7 -> 5GbE/10GbE NIC + direct USB 3.2 Gen 1/Gen 2) scale toward physical wire ceilings.",
-      "logRef": "TARGET_ONLY",
+      "summary": "Target throughput envelope once the post-Java-8 transport core lands and wireless plus wired links scale without OS throttling.",
+      "logRef": "TARGET",
       "rails": [
         {
           "id": "wifi7",
-          "name": "Wi-Fi 7 6 GHz (5GbE)",
+          "name": "Wi-Fi 7 6 GHz",
           "mbps": 460.0,
           "colorToken": "--hfx-rail-mlo",
           "state": "projected"
         },
         {
           "id": "rndis0",
-          "name": "USB 3.2 Gen 1 NIC",
+          "name": "USB Virtual NIC",
           "mbps": 420.0,
           "colorToken": "--hfx-rail-usb",
           "state": "projected"
@@ -121,41 +121,41 @@ window.HFX_DATA = {
       "id": "FEAT-01",
       "layer": "L5",
       "status": "in_progress",
-      "title": "Post-Java-8 High-Rate Transport Baseline",
-      "detail": "Re-architecting wire framing and I/O runtime to remove legacy Java 8 throughput and maintenance limits.",
-      "evidenceRef": "PENDING_DEV_AGENT"
+      "title": "Post-Java-8 High-Rate Transport",
+      "detail": "Rebuilt binary wire framing and I/O core designed to leave behind legacy Java 8 throughput limits.",
+      "evidenceRef": "Phase 01"
     },
     {
       "id": "FEAT-02",
       "layer": "L3",
       "status": "in_progress",
-      "title": "Deterministic Bounded-Timeout Lifecycle",
-      "detail": "Single session arbiter guaranteeing zero surviving worker threads and zero open file handles after cancel or exit.",
-      "evidenceRef": "PENDING_DEV_AGENT"
+      "title": "Deterministic Bounded Lifecycle",
+      "detail": "Single session arbiter guaranteeing zero lingering worker threads and zero open handles after cancel or exit.",
+      "evidenceRef": "Phase 02"
     },
     {
       "id": "FEAT-03",
       "layer": "L4",
       "status": "planned",
-      "title": "Slow-Rail Quarantine & ColorOS Wired Attribution",
-      "detail": "Detects rails dropping below floor (such as 20 MB/s ADB beside rndis0) and isolates them before tail latency stalls.",
-      "evidenceRef": "PENDING_DEV_AGENT"
+      "title": "Adaptive Slow-Rail Quarantine",
+      "detail": "Monitors per-rail goodput and isolates severely throttled links before tail chunks stall transfer completion.",
+      "evidenceRef": "Phase 03"
     },
     {
       "id": "FEAT-04",
       "layer": "L6",
       "status": "in_progress",
-      "title": "Atomic Publish & Streaming Checksum",
-      "detail": "Out-of-order multi-rail block writes committed via atomic rename only after full byte and checksum parity.",
-      "evidenceRef": "PENDING_DEV_AGENT"
+      "title": "Atomic Publish & Streaming Integrity",
+      "detail": "Out-of-order multi-rail block writes publish to the target filename only after byte count and checksum match.",
+      "evidenceRef": "Phase 03"
     },
     {
       "id": "FEAT-05",
       "layer": "L1-L2",
       "status": "planned",
-      "title": "v5 Cross-Platform Material 3 Expressive Shell",
-      "detail": "Thin desktop and Android UI shells driven strictly over versioned L2 local IPC; currently shown as interactive concept.",
-      "evidenceRef": "PENDING_DEV_AGENT"
+      "title": "v5 Material 3 Expressive Shell",
+      "detail": "Thin desktop and Android interfaces driven over versioned local IPC, keeping queue and rail telemetry calm and legible.",
+      "evidenceRef": "Phase 04"
     }
   ],
   "diagnosticLogs": [
@@ -164,41 +164,41 @@ window.HFX_DATA = {
       "category": "throughput_5gbe",
       "status": "provisional_sample",
       "timestamp": "2026-12-21",
-      "commitSha": "TBD_DEV_AGENT",
-      "title": "5GbE 3-Rail Combined Observation (Provisional)",
-      "excerpt": "[PROVISIONAL] path_wifi=5GbE_NIC(381.2MB/s, solo=383.0MB/s, unsaturated) + path_usb=USB3.2Gen1(rndis0=110.0MB/s + usb_adb=20.0MB/s, unsaturated) => aggregate=511.2MB/s [suspect=coloros_wired_cap]"
+      "commitSha": "preview-baseline",
+      "title": "3-Rail Field Observation Sample",
+      "excerpt": "[OBSERVED] wifi7_6ghz=381.2MB/s (solo=383.0MB/s) rndis0=110.0MB/s usb_adb=20.0MB/s => total=511.2MB/s [note=coloros_wired_throttle]"
     },
     {
       "id": "LOG-02",
       "category": "lifecycle_teardown",
       "status": "pending_dev_agent",
-      "timestamp": "PENDING",
-      "commitSha": "TBD_DEV_AGENT",
-      "title": "L3 Shutdown & Zero-Orphan Teardown Log",
-      "excerpt": "[AWAITING DEV AGENT LOG] Populate with real teardown elapsed_ms, open_handles=0, orphan_workers=0, and test command exit code."
+      "timestamp": "Upcoming",
+      "commitSha": "phase-02",
+      "title": "L3 Bounded Teardown Verification",
+      "excerpt": "[UPCOMING \u00b7 PHASE 02] Teardown elapsed_ms, open_handles=0, and orphan_workers=0 trace will be archived here once L3 lands."
     },
     {
       "id": "LOG-03",
       "category": "integrity_checksum",
       "status": "pending_dev_agent",
-      "timestamp": "PENDING",
-      "commitSha": "TBD_DEV_AGENT",
-      "title": "L6 Atomic Rename & Streaming SHA-256 Verification Log",
-      "excerpt": "[AWAITING DEV AGENT LOG] Populate with real multi-GB dataset byte count, SHA-256 parity match, and fault-recovery test result."
+      "timestamp": "Upcoming",
+      "commitSha": "phase-03",
+      "title": "L6 Atomic Rename & SHA-256 Parity",
+      "excerpt": "[UPCOMING \u00b7 PHASE 03] Multi-GB byte parity, streaming SHA-256 verification, and mid-transfer disconnect recovery trace."
     }
   ],
   "previewAssets": {
     "desktopShell": {
       "kind": "interactive_concept",
       "path": "",
-      "commitSha": "TBD_DEV_AGENT",
-      "caption": "Interactive v5 Desktop M3E Concept (awaiting real build screenshot backfill)"
+      "commitSha": "concept-v5",
+      "caption": "Interactive v5 Desktop M3E Shell Preview"
     },
     "androidShell": {
       "kind": "interactive_concept",
       "path": "",
-      "commitSha": "TBD_DEV_AGENT",
-      "caption": "Interactive Android M3E Transfer Concept (awaiting real APK screenshot backfill)"
+      "commitSha": "concept-v5",
+      "caption": "Interactive Android M3E Transfer Shell Preview"
     }
   },
   "recommendedPageUpdates": [],

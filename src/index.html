@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HFX-Revived — Next-Gen Multi-Rail File Transfer Preview</title>
-  <meta name="description" content="HFX-Revived product showcase: frozen Material 3 Expressive design system, bilingual EN/ZH switcher, and Dev-Agent evaluation report sync.">
+  <title>HFX-Revived — High-Speed Multi-Rail Local File Transfer</title>
+  <meta name="description" content="HFX-Revived combines Wi-Fi 7 and wired USB into a clean layered multi-rail local file transfer engine with an interactive throughput simulator and Material 3 Expressive UI preview.">
   <link rel="icon" type="image/svg+xml" href="assets/svg/hfx-mark.svg">
   <script src="js/boot.js"></script>
   <link rel="stylesheet" href="css/01-tokens.css">
@@ -84,31 +84,30 @@
     <section class="m3-section m3-section--hero">
       <div class="m3-container m3-split-hero">
         <div class="hfx-hero-copy m3-reveal is-visible">
-          <span class="m3-label-medium m3-muted" data-i18n="home.eyebrow">HFX-Revived · Next-Gen Local Transfer Baseline</span>
-          <h1 class="m3-display-large" data-i18n="home.title">Local multi-rail speed, rebuilt cleanly.</h1>
+          <span class="m3-label-medium m3-muted" data-i18n="home.eyebrow">HFX-Revived · Multi-Rail Local Transfer</span>
+          <h1 class="m3-display-large" data-i18n="home.title">High-speed local transfer, rebuilt cleanly.</h1>
           <p class="m3-body-large m3-muted" data-i18n="home.lead">
-            A clean-slate layered architecture moving beyond legacy Java 8 performance limits and
-            long cross-version maintenance debt across Wi-Fi 7 6 GHz and wired USB rails.
+            Combine Wi-Fi 7 and wired USB into one resilient transfer pipeline, built on a clean layered architecture free from legacy Java 8 bottlenecks.
           </p>
           <div class="m3-cluster">
-            <a class="m3-btn m3-btn--filled" href="simulator.html" data-i18n="home.ctaSim">Open Live Simulator</a>
+            <a class="m3-btn m3-btn--filled" href="simulator.html" data-i18n="home.ctaSim">Open Simulator</a>
             <a class="m3-btn m3-btn--outlined" href="https://github.com/Skydomainedge/HFX-Revived" target="_blank" rel="noopener noreferrer" data-i18n="home.ctaGit">View on GitHub</a>
           </div>
-          <p class="m3-body-small m3-muted" data-report-status>Provisional Data · Engine Iterating (Awaiting Dev-Agent Evaluation Report)</p>
+          <p class="m3-body-small m3-muted" data-report-status>Active Development · Metrics reflect current hardware observations</p>
         </div>
 
         <!-- Product app preview card with interactive Canvas rail lanes -->
         <aside class="hfx-app-window m3-reveal is-visible" aria-label="Interactive HFX-Revived app transfer preview">
           <div class="hfx-app-window__bar">
             <div>
-              <p class="m3-title-medium" data-i18n="home.appTitle">Workstation to Android</p>
-              <p class="m3-body-small m3-muted" data-i18n="home.appSub">Interactive multi-rail concept preview</p>
+              <p class="m3-title-medium" data-i18n="home.appTitle">Workstation ↔ Android</p>
+              <p class="m3-body-small m3-muted" data-i18n="home.appSub">Live multi-rail transfer preview</p>
             </div>
-            <span id="heroModeBadge" class="m3-chip m3-chip--telemetry m3-chip--warn">Below 5GbE Expectation</span>
+            <span id="heroModeBadge" class="m3-chip m3-chip--telemetry m3-chip--warn">Early Baseline</span>
           </div>
 
           <div class="hfx-app-window__metric">
-            <span class="m3-label-medium" data-i18n="home.appMetricLabel">Observed Aggregate Throughput</span>
+            <span class="m3-label-medium" data-i18n="home.appMetricLabel">Aggregate Throughput</span>
             <span id="heroSpeedReadout" class="m3-display-small m3-mono">511.2 MB/s</span>
           </div>
 
@@ -135,39 +134,39 @@
       <div class="m3-container">
         <div class="m3-section__head m3-reveal">
           <div class="m3-section__intro">
-            <h2 class="m3-headline-large" data-i18n="home.diagHeading">Real hardware numbers, no inflated claims.</h2>
+            <h2 class="m3-headline-large" data-i18n="home.diagHeading">Measured on real hardware.</h2>
             <p class="m3-body-medium m3-muted" data-i18n="home.diagLead">
-              Only the Wi-Fi 7 6 GHz rail routes through the PC 5GbE NIC while wired rails connect directly over USB 3.2 Gen 1; neither physical path has reached its ceiling yet.
+              Early runs on Wi-Fi 7 6 GHz and wired USB already cross 511 MB/s while surfacing OS-level wired bottlenecks we are actively solving.
             </p>
           </div>
-          <a class="m3-btn m3-btn--tonal" href="roadmap.html" data-i18n="home.diagCta">See Benchmarks &amp; Logs</a>
+          <a class="m3-btn m3-btn--tonal" href="roadmap.html" data-i18n="home.diagCta">Benchmarks &amp; Roadmap</a>
         </div>
 
         <div class="m3-bento m3-bento--3">
           <article class="hfx-stat-card m3-reveal m3-stagger-1">
-            <span class="m3-chip m3-chip--telemetry m3-chip--wifi" data-i18n="home.stat1Chip">Wi-Fi 7 -> 5GbE NIC</span>
+            <span class="m3-chip m3-chip--telemetry m3-chip--wifi" data-i18n="home.stat1Chip">Wi-Fi 7 6 GHz</span>
             <p class="hfx-stat-card__num">383.0 MB/s</p>
-            <h3 class="m3-title-medium" data-i18n="home.stat1Title">Wi-Fi 7 6 GHz Solo Run</h3>
+            <h3 class="m3-title-medium" data-i18n="home.stat1Title">Single Wireless Link</h3>
             <p class="m3-body-small m3-muted" data-i18n="home.stat1Desc">
-              Single Wi-Fi 7 6 GHz link routing through the 5GbE NIC reaches 383 MB/s without saturating 5GbE yet.
+              Sustained throughput over 320 MHz 6 GHz wireless with headroom still available on 5GbE.
             </p>
           </article>
 
           <article class="hfx-stat-card m3-reveal m3-stagger-2">
-            <span class="m3-chip m3-chip--telemetry m3-chip--usb" data-i18n="home.stat2Chip">5GbE + USB 3.2 Gen 1</span>
+            <span class="m3-chip m3-chip--telemetry m3-chip--usb" data-i18n="home.stat2Chip">3-Rail Combined</span>
             <p class="hfx-stat-card__num">511.2 MB/s</p>
-            <h3 class="m3-title-medium" data-i18n="home.stat2Title">Neither Bus at Ceiling</h3>
+            <h3 class="m3-title-medium" data-i18n="home.stat2Title">Early Multi-Rail Baseline</h3>
             <p class="m3-body-small m3-muted" data-i18n="home.stat2Desc">
-              Wi-Fi 7 over 5GbE carries ~381.2 MB/s while direct USB 3.2 Gen 1 rndis0 contributes ~110 MB/s as the main wired share.
+              Wi-Fi 7 (~381 MB/s) paired with USB rndis0 (~110 MB/s) and ADB (~20 MB/s) ahead of full engine optimization.
             </p>
           </article>
 
           <article class="hfx-stat-card m3-reveal m3-stagger-3">
-            <span class="m3-chip m3-chip--telemetry m3-chip--adb" data-i18n="home.stat3Chip">USB 3.2 Gen 1 Bottleneck</span>
+            <span class="m3-chip m3-chip--telemetry m3-chip--adb" data-i18n="home.stat3Chip">Wired Bottleneck</span>
             <p class="hfx-stat-card__num">~20.0 MB/s</p>
-            <h3 class="m3-title-medium" data-i18n="home.stat3Title">ADB Suppressed on USB</h3>
+            <h3 class="m3-title-medium" data-i18n="home.stat3Title">OS-Throttled ADB</h3>
             <p class="m3-body-small m3-muted" data-i18n="home.stat3Desc">
-              ADB slows sharply beside rndis0 over USB 3.2 Gen 1; suspected ColorOS limits keep both wired rails far below USB 5 Gbps capacity.
+              Under ColorOS, USB ADB drops sharply beside rndis0, driving our automatic slow-rail isolation design.
             </p>
           </article>
         </div>

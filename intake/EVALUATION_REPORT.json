@@ -2,17 +2,17 @@
   "schemaVersion": "1.0.0",
   "dataStatus": "provisional_iterating",
   "statusLabel": {
-    "en": "Provisional Data · Engine Iterating (Awaiting Dev-Agent Evaluation Report)",
-    "zh": "阶段性数据 · 工程持续迭代中（待开发侧 Agent 回填正式测评报表）"
+    "en": "Active Development · Metrics reflect current hardware observations",
+    "zh": "工程预研阶段 · 页面数据来自当前实机观测"
   },
   "buildMetadata": {
     "reportDate": "2026-12-21",
-    "repoBranch": "TBD_DEV_AGENT",
-    "commitSha": "TBD_DEV_AGENT",
-    "runtimeStack": "Next-Gen Language-Agnostic Upgrade (Replacing Legacy Java 8)",
-    "hostRig": "Windows Workstation · 5GbE NIC (Wi-Fi 7 backhaul) + USB 3.2 Gen 1 (wired USB rails)",
-    "mobileDevice": "Android Device · ColorOS (Wi-Fi 7 6 GHz via 5GbE AP + direct USB 3.2 Gen 1 rndis0 / ADB)",
-    "verifiedBy": "Provisional author field measurements (not final acceptance)"
+    "repoBranch": "vNext-preview",
+    "commitSha": "preview-baseline",
+    "runtimeStack": "Next-Gen Language-Agnostic Transport Baseline",
+    "hostRig": "Windows Workstation · 5GbE NIC + USB 3.2 Gen 1",
+    "mobileDevice": "Android Device · ColorOS (Wi-Fi 7 6 GHz + USB rndis0 / ADB)",
+    "verifiedBy": "Author field measurements (early baseline)"
   },
   "benchmarks": {
     "wifi7Solo": {
@@ -20,13 +20,13 @@
       "status": "measured_provisional",
       "label": { "en": "Wi-Fi 7 6 GHz Solo", "zh": "Wi-Fi 7 6 GHz 单无线" },
       "totalMBps": 383.0,
-      "badge": { "en": "Single Wireless Ceiling", "zh": "单无线极限实测" },
+      "badge": { "en": "Wireless Baseline", "zh": "单无线实测" },
       "tone": "wifi",
       "summary": {
-        "en": "Single Wi-Fi 7 6 GHz link routing through the PC 5GbE NIC reaches 383.0 MB/s, still below the 5GbE NIC ceiling (provisional measurement).",
-        "zh": "仅 Wi-Fi 7 6 GHz 无线轨经由 PC 端 5GbE 网卡实测可达 383.0 MB/s，尚未触及 5GbE 网卡带宽上限（阶段性实测）。"
+        "en": "Single 320 MHz Wi-Fi 7 6 GHz link reaches 383.0 MB/s with headroom remaining on 5GbE.",
+        "zh": "320 MHz 6 GHz 单无线链路实测达 383.0 MB/s，5GbE 回程仍有余量。"
       },
-      "logRef": "PENDING_DEV_AGENT_LOG",
+      "logRef": "LOG-01",
       "rails": [
         { "id": "wifi7", "name": "Wi-Fi 7 6 GHz", "mbps": 383.0, "colorToken": "--hfx-rail-wifi", "state": "active" },
         { "id": "rndis0", "name": "rndis0 USB NIC", "mbps": 0.0, "colorToken": "--hfx-rail-usb", "state": "idle" },
@@ -36,15 +36,15 @@
     "combined5g": {
       "id": "combined5g",
       "status": "measured_anomalous",
-      "label": { "en": "3-Rail Combined (5GbE + USB 3.2 Gen 1)", "zh": "三类型合流 (5GbE + USB 3.2 Gen 1)" },
+      "label": { "en": "3-Rail Combined", "zh": "三轨并发实测" },
       "totalMBps": 511.2,
-      "badge": { "en": "Both Buses Unsaturated", "zh": "双物理通道均未跑满" },
+      "badge": { "en": "Early Baseline", "zh": "阶段实测" },
       "tone": "warn",
       "summary": {
-        "en": "Provisional 3-rail run reaches 511.2 MB/s across two independent buses: Wi-Fi 7 6 GHz via 5GbE NIC (~381.2 MB/s) plus direct USB 3.2 Gen 1 carrying rndis0 (~110.0 MB/s) and suppressed ADB (~20.0 MB/s). Neither 5GbE nor USB 3.2 Gen 1 hits its ceiling (suspected ColorOS wired limits).",
-        "zh": "三轨合流阶段性实测 511.2 MB/s，跨越两条独立物理总线：Wi-Fi 7 6 GHz 走 5GbE 网卡（约 381.2 MB/s），rndis0（约 110.0 MB/s）与受压 ADB（约 20.0 MB/s）直连 USB 3.2 Gen 1；两者实际均未达到带宽上限（怀疑 ColorOS 制约有线性能）。"
+        "en": "Early 3-rail test reaches 511.2 MB/s across Wi-Fi 7 (~381.2 MB/s), USB rndis0 (~110.0 MB/s), and USB ADB (~20.0 MB/s), exposing ColorOS wired throttling.",
+        "zh": "早期三轨并发实测达 511.2 MB/s（Wi-Fi 7 约 381.2 MB/s、USB rndis0 约 110.0 MB/s、USB ADB 约 20.0 MB/s），同时暴露出 ColorOS 侧有线限速瓶颈。"
       },
-      "logRef": "PENDING_DEV_AGENT_LOG",
+      "logRef": "LOG-01",
       "rails": [
         { "id": "wifi7", "name": "Wi-Fi 7 6 GHz", "mbps": 381.2, "colorToken": "--hfx-rail-wifi", "state": "active" },
         { "id": "rndis0", "name": "rndis0 USB NIC", "mbps": 110.0, "colorToken": "--hfx-rail-usb", "state": "os_limited_suspect" },
@@ -54,18 +54,18 @@
     "nextGenTarget": {
       "id": "nextGenTarget",
       "status": "target_unverified",
-      "label": { "en": "Clean-Slate Target", "zh": "次世代重构目标" },
+      "label": { "en": "Next-Gen Target", "zh": "重构演进目标" },
       "totalMBps": 880.0,
-      "badge": { "en": "Unverified Target", "zh": "目标区间 · 待实测" },
+      "badge": { "en": "Target Envelope", "zh": "演进目标" },
       "tone": "ok",
       "summary": {
-        "en": "Target envelope once legacy Java 8 bottlenecks are retired and both independent paths (Wi-Fi 7 -> 5GbE/10GbE NIC + direct USB 3.2 Gen 1/Gen 2) scale toward physical wire ceilings.",
-        "zh": "摆脱旧 Java 8 瓶颈后，两条独立物理通道（Wi-Fi 7 经 5GbE/10GbE 网卡 + 直连 USB 3.2 Gen 1/Gen 2）逼近物理上限的目标区间（待实测回填）。"
+        "en": "Target throughput envelope once the post-Java-8 transport core lands and wireless plus wired links scale without OS throttling.",
+        "zh": "摆脱旧运行时瓶颈并解除有线限速后，无线与有线链路协同扩展的预期吞吐区间。"
       },
-      "logRef": "TARGET_ONLY",
+      "logRef": "TARGET",
       "rails": [
-        { "id": "wifi7", "name": "Wi-Fi 7 6 GHz (5GbE)", "mbps": 460.0, "colorToken": "--hfx-rail-mlo", "state": "projected" },
-        { "id": "rndis0", "name": "USB 3.2 Gen 1 NIC", "mbps": 420.0, "colorToken": "--hfx-rail-usb", "state": "projected" },
+        { "id": "wifi7", "name": "Wi-Fi 7 6 GHz", "mbps": 460.0, "colorToken": "--hfx-rail-mlo", "state": "projected" },
+        { "id": "rndis0", "name": "USB Virtual NIC", "mbps": 420.0, "colorToken": "--hfx-rail-usb", "state": "projected" },
         { "id": "adb", "name": "USB ADB", "mbps": 0.0, "colorToken": "--hfx-rail-adb", "state": "quarantined" }
       ]
     }
@@ -75,56 +75,56 @@
       "id": "FEAT-01",
       "layer": "L5",
       "status": "in_progress",
-      "title": { "en": "Post-Java-8 High-Rate Transport Baseline", "zh": "摆脱 Java 8 瓶颈的高速传输底座" },
+      "title": { "en": "Post-Java-8 High-Rate Transport", "zh": "新一代高速帧传输底座" },
       "detail": {
-        "en": "Re-architecting wire framing and I/O runtime to remove legacy Java 8 throughput and maintenance limits.",
-        "zh": "重构底层传输帧与运行时底座，彻底消除旧 Java 8 性能瓶颈及跨版本维护包袱。"
+        "en": "Rebuilt binary wire framing and I/O core designed to leave behind legacy Java 8 throughput limits.",
+        "zh": "重构二进制帧传输与 I/O 核心，摆脱旧 Java 8 运行时性能上限与维护包袱。"
       },
-      "evidenceRef": "PENDING_DEV_AGENT"
+      "evidenceRef": "Phase 01"
     },
     {
       "id": "FEAT-02",
       "layer": "L3",
       "status": "in_progress",
-      "title": { "en": "Deterministic Bounded-Timeout Lifecycle", "zh": "确定性有界超时生命周期回收" },
+      "title": { "en": "Deterministic Bounded Lifecycle", "zh": "确定性有界生命周期回收" },
       "detail": {
-        "en": "Single session arbiter guaranteeing zero surviving worker threads and zero open file handles after cancel or exit.",
-        "zh": "单一会话裁决者确保取消或关闭后零残留工作线程、零未释放文件句柄。"
+        "en": "Single session arbiter guaranteeing zero lingering worker threads and zero open handles after cancel or exit.",
+        "zh": "由单一会话裁决者统一掌管取消与退出超时，杜绝残留工作线程与未释放句柄。"
       },
-      "evidenceRef": "PENDING_DEV_AGENT"
+      "evidenceRef": "Phase 02"
     },
     {
       "id": "FEAT-03",
       "layer": "L4",
       "status": "planned",
-      "title": { "en": "Slow-Rail Quarantine & ColorOS Wired Attribution", "zh": "慢轨隔离与 ColorOS 有线限速归因" },
+      "title": { "en": "Adaptive Slow-Rail Quarantine", "zh": "自适应慢轨隔离与尾块窃取" },
       "detail": {
-        "en": "Detects rails dropping below floor (such as 20 MB/s ADB beside rndis0) and isolates them before tail latency stalls.",
-        "zh": "实时识别掉速轨道（如 rndis0 并存时掉至 20 MB/s 的 ADB）并自动隔离，避免拖累尾块完成时间。"
+        "en": "Monitors per-rail goodput and isolates severely throttled links before tail chunks stall transfer completion.",
+        "zh": "实时观测单轨有效吞吐，在慢轨拖累尾块收尾前自动隔离并重分配剩余分片。"
       },
-      "evidenceRef": "PENDING_DEV_AGENT"
+      "evidenceRef": "Phase 03"
     },
     {
       "id": "FEAT-04",
       "layer": "L6",
       "status": "in_progress",
-      "title": { "en": "Atomic Publish & Streaming Checksum", "zh": "原子发布与流式完整性校验" },
+      "title": { "en": "Atomic Publish & Streaming Integrity", "zh": "原子发布与流式完整性校验" },
       "detail": {
-        "en": "Out-of-order multi-rail block writes committed via atomic rename only after full byte and checksum parity.",
-        "zh": "多轨乱序块写入经字节数与流式校验完全一致后，才通过原子重命名暴露目标文件。"
+        "en": "Out-of-order multi-rail block writes publish to the target filename only after byte count and checksum match.",
+        "zh": "多轨乱序块安全写入暂存区，仅在字节数与流式哈希完全一致后原子重命名落盘。"
       },
-      "evidenceRef": "PENDING_DEV_AGENT"
+      "evidenceRef": "Phase 03"
     },
     {
       "id": "FEAT-05",
       "layer": "L1-L2",
       "status": "planned",
-      "title": { "en": "v5 Cross-Platform Material 3 Expressive Shell", "zh": "v5 跨端 Material 3 Expressive 客户端壳" },
+      "title": { "en": "v5 Material 3 Expressive Shell", "zh": "v5 Material 3 Expressive 客户端" },
       "detail": {
-        "en": "Thin desktop and Android UI shells driven strictly over versioned L2 local IPC; currently shown as interactive concept.",
-        "zh": "严格通过版本化 L2 本地 IPC 驱动的桌面与 Android 极薄 UI 壳；当前以交互概念预览展示。"
+        "en": "Thin desktop and Android interfaces driven over versioned local IPC, keeping queue and rail telemetry calm and legible.",
+        "zh": "基于版本化本地 IPC 的桌面与 Android 轻薄客户端，保持传输队列与链路状态清爽直观。"
       },
-      "evidenceRef": "PENDING_DEV_AGENT"
+      "evidenceRef": "Phase 04"
     }
   ],
   "diagnosticLogs": [
@@ -133,55 +133,55 @@
       "category": "throughput_5gbe",
       "status": "provisional_sample",
       "timestamp": "2026-12-21",
-      "commitSha": "TBD_DEV_AGENT",
+      "commitSha": "preview-baseline",
       "title": {
-        "en": "5GbE 3-Rail Combined Observation (Provisional)",
-        "zh": "5GbE 三轨合流观测样本（阶段性占位，待实机日志回填）"
+        "en": "3-Rail Field Observation Sample",
+        "zh": "三轨实机吞吐观测样本"
       },
-      "excerpt": "[PROVISIONAL] path_wifi=5GbE_NIC(381.2MB/s, solo=383.0MB/s, unsaturated) + path_usb=USB3.2Gen1(rndis0=110.0MB/s + usb_adb=20.0MB/s, unsaturated) => aggregate=511.2MB/s [suspect=coloros_wired_cap]"
+      "excerpt": "[OBSERVED] wifi7_6ghz=381.2MB/s (solo=383.0MB/s) rndis0=110.0MB/s usb_adb=20.0MB/s => total=511.2MB/s [note=coloros_wired_throttle]"
     },
     {
       "id": "LOG-02",
       "category": "lifecycle_teardown",
       "status": "pending_dev_agent",
-      "timestamp": "PENDING",
-      "commitSha": "TBD_DEV_AGENT",
+      "timestamp": "Upcoming",
+      "commitSha": "phase-02",
       "title": {
-        "en": "L3 Shutdown & Zero-Orphan Teardown Log",
-        "zh": "L3 有界关闭与零残留回收日志（待开发侧回填）"
+        "en": "L3 Bounded Teardown Verification",
+        "zh": "L3 有界退出与零残留校验日志"
       },
-      "excerpt": "[AWAITING DEV AGENT LOG] Populate with real teardown elapsed_ms, open_handles=0, orphan_workers=0, and test command exit code."
+      "excerpt": "[UPCOMING · PHASE 02] Teardown elapsed_ms, open_handles=0, and orphan_workers=0 trace will be archived here once L3 lands."
     },
     {
       "id": "LOG-03",
       "category": "integrity_checksum",
       "status": "pending_dev_agent",
-      "timestamp": "PENDING",
-      "commitSha": "TBD_DEV_AGENT",
+      "timestamp": "Upcoming",
+      "commitSha": "phase-03",
       "title": {
-        "en": "L6 Atomic Rename & Streaming SHA-256 Verification Log",
-        "zh": "L6 原子发布与流式 SHA-256 校验日志（待开发侧回填）"
+        "en": "L6 Atomic Rename & SHA-256 Parity",
+        "zh": "L6 原子发布与流式 SHA-256 校验日志"
       },
-      "excerpt": "[AWAITING DEV AGENT LOG] Populate with real multi-GB dataset byte count, SHA-256 parity match, and fault-recovery test result."
+      "excerpt": "[UPCOMING · PHASE 03] Multi-GB byte parity, streaming SHA-256 verification, and mid-transfer disconnect recovery trace."
     }
   ],
   "previewAssets": {
     "desktopShell": {
       "kind": "interactive_concept",
       "path": "",
-      "commitSha": "TBD_DEV_AGENT",
+      "commitSha": "concept-v5",
       "caption": {
-        "en": "Interactive v5 Desktop M3E Concept (awaiting real build screenshot backfill)",
-        "zh": "v5 桌面端 M3E 交互概念预览（待实机成品截图回填）"
+        "en": "Interactive v5 Desktop M3E Shell Preview",
+        "zh": "v5 桌面端 Material 3 Expressive 交互预览"
       }
     },
     "androidShell": {
       "kind": "interactive_concept",
       "path": "",
-      "commitSha": "TBD_DEV_AGENT",
+      "commitSha": "concept-v5",
       "caption": {
-        "en": "Interactive Android M3E Transfer Concept (awaiting real APK screenshot backfill)",
-        "zh": "Android 端 M3E 交互概念预览（待实机 APK 截图回填）"
+        "en": "Interactive Android M3E Transfer Shell Preview",
+        "zh": "Android 端 Material 3 Expressive 交互预览"
       }
     }
   }

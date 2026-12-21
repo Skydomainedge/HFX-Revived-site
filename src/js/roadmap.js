@@ -1,22 +1,22 @@
 // Roadmap & Evaluation page: dynamic report table, feature matrix, logs, previews & commands
 
 const ROADMAP_COMMANDS = {
-  sync: {
-    label: "Python · Sync Dev-Agent Evaluation Report into Website",
-    code: `# 1. Fill intake/EVALUATION_REPORT.json (and drop PNGs into src/assets/previews/)
-# 2. Validate rail math & preview assets, then regenerate site data modules:
-python scripts/sync_report.py`
-  },
   preview: {
-    label: "PowerShell / Shell · Local Static Site Preview",
+    label: "Shell · Local Static Preview",
     code: `# Serve static files locally (no build step)
 python -m http.server 4173 --directory src
 
 # Open in browser:
-# http://127.0.0.1:4173/index.html`
+# http://127.0.0.1:4173/`
+  },
+  sync: {
+    label: "Python · Sync Benchmark & Report Data",
+    code: `# Update intake/EVALUATION_REPORT.json (and optional PNGs in src/assets/previews/)
+# Validate rail telemetry and rebuild site data modules:
+python scripts/sync_report.py`
   },
   lint: {
-    label: "Python · Frozen M3E Style, Zero-Gradient & Contrast Linter",
+    label: "Python · M3E Style, Zero-Gradient & Contrast Lint",
     code: `# Verify WCAG 2.1 AA contrast, zero gradients, and valid relative links
 python scripts/lint_m3e.py --stage all src`
   }
@@ -41,8 +41,8 @@ function statusLabelText(status) {
     measured_anomalous: "Anomalous",
     target_unverified: "Target",
     verified_log: "Verified Log",
-    provisional_sample: "Provisional Sample",
-    pending_dev_agent: "Pending Dev Agent"
+    provisional_sample: "Field Sample",
+    pending_dev_agent: "Upcoming"
   };
   return i18n ? i18n.t(`status.${status}`, fallbackMap[status] || status) : (fallbackMap[status] || status);
 }
@@ -151,7 +151,7 @@ function initCommandTabs() {
   tabs.forEach((btn) => {
     btn.addEventListener("click", () => selectTab(btn.dataset.cmdTab));
   });
-  selectTab("sync");
+  selectTab("preview");
 }
 
 document.addEventListener("DOMContentLoaded", () => {
