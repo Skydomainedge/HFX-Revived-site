@@ -218,7 +218,7 @@ html[lang="zh-CN"] .m3-display-medium {
   font-size: var(--md-sys-typescale-body-small-size);
 }
 
-.m3-btn__icon { width: 18px; height: 18px; flex: none; }
+.m3-btn__icon { display: block; width: 20px; height: 20px; flex: none; }
 
 /* 3. Segmented control (concentric 24px radius + M3E gliding spring pill indicator) */
 .m3-segmented {
@@ -344,6 +344,7 @@ html[lang="zh-CN"] .m3-display-medium {
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-body-small-size);
   font-weight: var(--md-sys-typescale-label-large-weight);
+  line-height: 1;
   white-space: nowrap;
   overflow: hidden;
   transition:
