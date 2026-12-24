@@ -319,7 +319,7 @@ window.HFX_ZH = {
   "ws.appSpeedLabel": "实测三轨合流",
   "ws.appSpeedNote": "Wi-Fi 7 6 GHz 单无线已达 383.0 MB/s，有线侧受系统限速",
   "ws.colorHeading": "实色表面阶梯与语义角色",
-  "ws.colorLead": "子亮底暗明度阶梯确保深浅主题嵌套层级清爽通透，全套 112 组对比度全部通过 WCAG 2.1 AA。",
+  "ws.colorLead": "子亮底暗明度阶梯确保深浅主题嵌套层级清爽通透，全套 114 组对比度全部通过 WCAG 2.1 AA。",
   "ws.typeHeading": "排版阶梯与圆角几何",
   "ws.typeLead": "几何展示标题配等宽表格数字，清晰呈现吞吐与延迟遥测。",
   "ws.compHeading": "核心组件原语与 CTL-02",

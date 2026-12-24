@@ -662,8 +662,8 @@ html[lang="zh-CN"] .m3-display-medium {
 }
 
 .m3-chip--wifi {
-  background-color: var(--md-sys-color-secondary-container);
-  color: var(--md-sys-color-on-secondary-container);
+  background-color: var(--hfx-wifi-container, var(--md-sys-color-secondary-container));
+  color: var(--hfx-on-wifi-container, var(--md-sys-color-on-secondary-container));
 }
 
 .m3-chip--adb {

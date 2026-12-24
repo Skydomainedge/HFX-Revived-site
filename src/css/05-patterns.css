@@ -90,8 +90,8 @@
   inset: 0 auto 0 0;
   width: var(--lane-pct, 0%);
   border-radius: inherit;
-  background-color: var(--lane-color, var(--md-sys-color-primary));
-  opacity: 0.24;
+  background-color: color-mix(in srgb, var(--lane-color, var(--md-sys-color-primary)) 22%, var(--hfx-surface-chart));
+  opacity: 1;
   transition: width var(--md-sys-motion-duration-default-spatial) var(--md-sys-motion-spring-default-spatial);
 }
 
@@ -496,8 +496,8 @@
 }
 
 .hfx-bus-tag--wifi {
-  background-color: var(--md-sys-color-secondary-container);
-  color: var(--md-sys-color-on-secondary-container);
+  background-color: var(--hfx-wifi-container, var(--md-sys-color-secondary-container));
+  color: var(--hfx-on-wifi-container, var(--md-sys-color-on-secondary-container));
 }
 
 .hfx-bus-tag--usb {
