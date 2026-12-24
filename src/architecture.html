@@ -99,28 +99,28 @@
         </div>
 
         <div class="m3-two-pane">
-          <div class="hfx-layer-stack" role="tablist" aria-label="Architecture layers">
-            <button type="button" class="hfx-layer-btn" role="tab" data-layer-id="L1" aria-selected="false">
+          <div class="hfx-layer-stack m3-seg-list" role="tablist" aria-label="Architecture layers">
+            <button type="button" class="hfx-layer-btn m3-seg-list__item m3-seg-list__item--primary" role="tab" data-layer-id="L1" aria-selected="false">
               <span><strong class="m3-title-medium" data-i18n="layer.L1.name">L1 · Client Shell</strong><br><span class="m3-body-small m3-muted" data-i18n="arch.l1Sub">Thin desktop, mobile, or web UI</span></span>
               <span class="hfx-layer-tag">L1</span>
             </button>
-            <button type="button" class="hfx-layer-btn" role="tab" data-layer-id="L2" aria-selected="false">
+            <button type="button" class="hfx-layer-btn m3-seg-list__item m3-seg-list__item--primary" role="tab" data-layer-id="L2" aria-selected="false">
               <span><strong class="m3-title-medium" data-i18n="layer.L2.name">L2 · Versioned Local IPC</strong><br><span class="m3-body-small m3-muted" data-i18n="arch.l2Sub">Structured command and event stream</span></span>
               <span class="hfx-layer-tag">L2</span>
             </button>
-            <button type="button" class="hfx-layer-btn" role="tab" data-layer-id="L3" aria-selected="false">
+            <button type="button" class="hfx-layer-btn m3-seg-list__item m3-seg-list__item--primary" role="tab" data-layer-id="L3" aria-selected="false">
               <span><strong class="m3-title-medium" data-i18n="layer.L3.name">L3 · Session &amp; Lifecycle Arbiter</strong><br><span class="m3-body-small m3-muted" data-i18n="arch.l3Sub">Single owner for teardown and settlement</span></span>
               <span class="hfx-layer-tag">L3</span>
             </button>
-            <button type="button" class="hfx-layer-btn" role="tab" data-layer-id="L4" aria-selected="true">
+            <button type="button" class="hfx-layer-btn m3-seg-list__item m3-seg-list__item--primary" role="tab" data-layer-id="L4" aria-selected="true">
               <span><strong class="m3-title-medium" data-i18n="layer.L4.name">L4 · Adaptive Multi-Rail Scheduler</strong><br><span class="m3-body-small m3-muted" data-i18n="arch.l4Sub">Chunk dispatch and slow-rail quarantine</span></span>
               <span class="hfx-layer-tag">L4</span>
             </button>
-            <button type="button" class="hfx-layer-btn" role="tab" data-layer-id="L5" aria-selected="false">
+            <button type="button" class="hfx-layer-btn m3-seg-list__item m3-seg-list__item--primary" role="tab" data-layer-id="L5" aria-selected="false">
               <span><strong class="m3-title-medium" data-i18n="layer.L5.name">L5 · Framed Transport &amp; Auth</strong><br><span class="m3-body-small m3-muted" data-i18n="arch.l5Sub">High-rate wire framing without Java 8 caps</span></span>
               <span class="hfx-layer-tag">L5</span>
             </button>
-            <button type="button" class="hfx-layer-btn" role="tab" data-layer-id="L6" aria-selected="false">
+            <button type="button" class="hfx-layer-btn m3-seg-list__item m3-seg-list__item--primary" role="tab" data-layer-id="L6" aria-selected="false">
               <span><strong class="m3-title-medium" data-i18n="layer.L6.name">L6 · Atomic Storage &amp; Integrity</strong><br><span class="m3-body-small m3-muted" data-i18n="arch.l6Sub">Out-of-order writes and checksum commit</span></span>
               <span class="hfx-layer-tag">L6</span>
             </button>
@@ -133,20 +133,20 @@
             </div>
             <h3 id="layerDetailTitle" class="m3-headline-medium">L4 · Adaptive Multi-Rail Scheduler</h3>
 
-            <ul class="hfx-kv-list">
-              <li class="hfx-kv-row">
+            <ul class="hfx-kv-list m3-seg-list">
+              <li class="hfx-kv-row m3-seg-list__item">
                 <span class="m3-label-medium m3-muted" data-i18n="arch.kOwns">Owns</span>
                 <span id="layerDetailOwns" class="m3-body-medium"></span>
               </li>
-              <li class="hfx-kv-row">
+              <li class="hfx-kv-row m3-seg-list__item">
                 <span class="m3-label-medium m3-muted" data-i18n="arch.kBoundary">Fault Boundary</span>
                 <span id="layerDetailBoundary" class="m3-body-medium"></span>
               </li>
-              <li class="hfx-kv-row">
+              <li class="hfx-kv-row m3-seg-list__item">
                 <span class="m3-label-medium m3-muted" data-i18n="arch.kRationale">Upgrade Rationale</span>
                 <span id="layerDetailRationale" class="m3-body-medium"></span>
               </li>
-              <li class="hfx-kv-row">
+              <li class="hfx-kv-row m3-seg-list__item">
                 <span class="m3-label-medium m3-muted" data-i18n="arch.kInvariant">Safety Invariant</span>
                 <span id="layerDetailInvariant" class="m3-body-medium m3-mono"></span>
               </li>

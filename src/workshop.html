@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/02-motion.css">
   <link rel="stylesheet" href="css/03-components.css">
   <link rel="stylesheet" href="css/04-layout.css">
+  <link rel="stylesheet" href="css/05-patterns.css">
 </head>
 <body class="m3-shell m3-theme-transition">
   <!-- Topbar -->
@@ -128,7 +129,7 @@
       <div class="m3-ws-heading-group">
         <h2 class="m3-headline-large" data-i18n="ws.colorHeading">Tonal Surfaces &amp; Semantic Color</h2>
         <p class="m3-body-medium m3-muted" data-i18n="ws.colorLead">
-          Five tone-based container levels replace borders and drop-shadow noise. All 62 Dark and Light pairings pass WCAG 2.1 AA.
+          Bright-child tonal surface steps keep nested cards clean in Dark and Light themes. All 112 pairings pass WCAG 2.1 AA.
         </p>
       </div>
 
@@ -236,14 +237,100 @@
       </div>
     </section>
 
-    <!-- Interactive primitives -->
+    <!-- Interactive primitives (CTL-02) -->
     <section id="controls" class="m3-ws-section m3-reveal">
       <div class="m3-ws-heading-group">
-        <h2 class="m3-headline-large" data-i18n="ws.compHeading">Core Components</h2>
+        <h2 class="m3-headline-large" data-i18n="ws.compHeading">Core Components &amp; CTL-02</h2>
         <p class="m3-body-medium m3-muted" data-i18n="ws.compLead">
-          Tactile pill buttons with press corner-morph, filter chips, switches, sliders, and solid tonal card surfaces.
+          Redundant check/close switches, fixed-width Connected Button Groups, SplitButtonLayout menus, stop-indicator sliders, and tactile buttons.
         </p>
       </div>
+
+      <!-- CTL-02 full interactive showcase card -->
+      <article class="m3-card">
+        <div class="hfx-ctl-tags">
+          <span class="m3-chip m3-chip--assist m3-mono">CTL</span>
+          <span class="m3-chip m3-chip--telemetry m3-chip--mlo">[CTL-02 · ✓/✕ + ConnectedGroup]</span>
+        </div>
+
+        <div class="m3-ws-heading-group">
+          <h3 class="m3-title-large" data-i18n="ws.ctlTitle">Redundant ✓/✕ Switch, Connected Group &amp; SplitButton</h3>
+          <p class="m3-body-small m3-muted" data-i18n="ws.ctlLead">
+            Four-state redundant switch glyphs, Connected Button Group with 2px micro-gaps and non-squeezing pill morph, SplitButtonLayout, and stateful stop-indicator slider.
+          </p>
+        </div>
+
+        <!-- 4-state redundant switch matrix -->
+        <div class="hfx-ctl-subcard">
+          <span class="m3-label-medium m3-muted" data-i18n="ws.ctlSwitchHeading">Redundant visual switch 4-state matrix (✓ On / ✕ Off · 24px thumb)</span>
+          <div class="m3-switch-matrix">
+            <label class="m3-switch-tile">
+              <input id="wsCtlSwOn" class="m3-switch__input" type="checkbox" checked>
+              <span class="m3-body-small" data-i18n="ws.swStateOn">Enabled On</span>
+            </label>
+            <label class="m3-switch-tile">
+              <input id="wsCtlSwOff" class="m3-switch__input" type="checkbox">
+              <span class="m3-body-small" data-i18n="ws.swStateOff">Enabled Off</span>
+            </label>
+            <label class="m3-switch-tile">
+              <input id="wsCtlSwDisOn" class="m3-switch__input" type="checkbox" checked disabled>
+              <span class="m3-body-small m3-muted" data-i18n="ws.swStateDisOn">Disabled On</span>
+            </label>
+            <label class="m3-switch-tile">
+              <input id="wsCtlSwDisOff" class="m3-switch__input" type="checkbox" disabled>
+              <span class="m3-body-small m3-muted" data-i18n="ws.swStateDisOff">Disabled Off</span>
+            </label>
+          </div>
+          <p id="wsCtlSwitchNote" class="m3-body-small m3-mono m3-muted"></p>
+        </div>
+
+        <!-- Connected Button Group (3 options, 2px micro-gap, active pill morph, fixed width) -->
+        <div class="hfx-ctl-block">
+          <span class="m3-label-medium m3-muted" data-i18n="ws.ctlConnHeading">Connected Button Group (2px micro-gap + active pill morph)</span>
+          <div class="m3-segmented m3-segmented--stretch" role="group" aria-label="Connected Button Group demo">
+            <button type="button" class="m3-segmented__btn" data-ctl-conn="compact" aria-pressed="true" data-i18n="ws.ctlConn1">Tightly Linked</button>
+            <button type="button" class="m3-segmented__btn" data-ctl-conn="stable" aria-pressed="false" data-i18n="ws.ctlConn2">Fixed Width</button>
+            <button type="button" class="m3-segmented__btn" data-ctl-conn="nowrap" aria-pressed="false" data-i18n="ws.ctlConn3">No Wrapping</button>
+          </div>
+        </div>
+
+        <!-- SplitButtonLayout (official Material Symbols Rounded save + keyboard_arrow_down) -->
+        <div class="hfx-ctl-block">
+          <span class="m3-label-medium m3-muted" data-i18n="ws.ctlSplitHeading">SplitButtonLayout (primary action + asymmetric micro-gap trigger)</span>
+          <div class="m3-ws-row">
+            <div id="wsSplitDemo" class="m3-split-btn m3-split-btn--tonal">
+              <button type="button" id="wsSplitMainBtn" class="m3-split-btn__main">
+                <svg class="m3-btn__icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
+                  <path d="M218.87-135.87q-34.48 0-58.74-24.26-24.26-24.26-24.26-58.74v-522.26q0-34.48 24.26-58.74 24.26-24.26 58.74-24.26H640.8q16.44 0 31.33 5.84 14.89 5.83 27.57 18.51L799.78-699.7q12.68 12.68 18.51 27.57 5.84 14.89 5.84 31.33v421.93q0 34.48-24.26 58.74-24.26 24.26-58.74 24.26H218.87ZM741.13-640.8 640.8-741.13H218.87v522.26h522.26V-640.8ZM556.5-286.37q31.5-31.5 31.5-76.5t-31.5-76.5q-31.5-31.5-76.5-31.5t-76.5 31.5q-31.5 31.5-31.5 76.5t31.5 76.5q31.5 31.5 76.5 31.5t76.5-31.5ZM308.37-549.13h253q17.45 0 29.48-12 12.02-12 12.02-29.41v-60.83q0-17.41-12.02-29.59-12.03-12.17-29.48-12.17h-253q-17.45 0-29.48 12-12.02 12-12.02 29.41v60.83q0 17.41 12.02 29.59 12.03 12.17 29.48 12.17Zm-89.5-78.67v408.93-522.26 113.33Z" />
+                </svg>
+                <span data-i18n="ws.splitSave">Save Profile</span>
+              </button>
+              <button type="button" class="m3-split-btn__trigger" data-split-trigger aria-expanded="false" aria-haspopup="menu" aria-controls="wsSplitMenu" aria-label="More profile actions">
+                <svg class="m3-split-btn__chevron" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
+                  <path d="M464.35-345.6q-7.7-3.1-13.42-8.81L261.17-544.17Q248.5-556.85 249-573.5t13.17-29.33q12.68-12.67 29.33-12.67t29.33 12.67L480-442.65l160.17-160.18Q652.85-615.5 669.5-615t29.33 13.17q12.67 12.68 12.67 29.33t-12.67 29.33L509.07-354.41q-5.72 5.71-13.42 8.81-7.69 3.1-15.65 3.1t-15.65-3.1Z" />
+                </svg>
+              </button>
+              <div id="wsSplitMenu" class="m3-split-btn__menu" role="menu" hidden>
+                <button type="button" class="m3-split-btn__item" role="menuitem" data-split-value="save-local" data-i18n="ws.splitOpt1">Save to localStorage</button>
+                <button type="button" class="m3-split-btn__item" role="menuitem" data-split-value="export-json" data-i18n="ws.splitOpt2">Export IPC JSON</button>
+                <button type="button" class="m3-split-btn__item" role="menuitem" data-split-value="reset-defaults" data-i18n="ws.splitOpt3">Reset rail defaults</button>
+              </div>
+            </div>
+            <span id="wsSplitStatus" class="m3-body-small m3-mono m3-muted" data-i18n="ws.splitIdle">Ready · click main action or menu</span>
+          </div>
+        </div>
+
+        <!-- M3E Expressive Stop-Indicator Slider -->
+        <div class="m3-slider-field">
+          <div class="m3-slider-field__top">
+            <label for="wsCtlSlider" class="m3-label-medium m3-muted" data-i18n="ws.ctlSliderLabel">M3E Stateful Stop-Indicator Slider</label>
+            <span id="wsCtlSliderValue" class="m3-body-small m3-mono">62%</span>
+          </div>
+          <div id="wsCtlSliderWrap" class="m3-slider-m3e" data-stops="5">
+            <input id="wsCtlSlider" class="m3-slider" type="range" min="0" max="100" value="62">
+          </div>
+        </div>
+      </article>
 
       <div class="m3-ws-grid-2">
         <article class="m3-card">
@@ -278,36 +365,40 @@
         <article class="m3-card">
           <h3 class="m3-title-large" data-i18n="ws.ctrlCardTitle">Switches &amp; Concurrency Slider</h3>
 
-          <label class="m3-switch">
-            <span>
-              <span class="m3-title-small" data-i18n="sim.swRndisTitle">USB Virtual NIC (rndis0 / NCM)</span><br>
-              <span class="m3-body-small m3-muted" data-i18n="ws.swUsbSub">~110 MB/s wired share</span>
-            </span>
-            <input id="wsSwitchUsb" class="m3-switch__input" type="checkbox" checked>
-          </label>
+          <div class="m3-seg-list">
+            <label class="m3-switch m3-seg-list__item">
+              <span>
+                <span class="m3-title-small" data-i18n="sim.swRndisTitle">USB Virtual NIC (rndis0 / NCM)</span><br>
+                <span class="m3-body-small m3-muted" data-i18n="ws.swUsbSub">~110 MB/s wired share</span>
+              </span>
+              <input id="wsSwitchUsb" class="m3-switch__input" type="checkbox" checked>
+            </label>
 
-          <label class="m3-switch">
-            <span>
-              <span class="m3-title-small" data-i18n="sim.swAdbTitle">USB ADB Channel</span><br>
-              <span class="m3-body-small m3-muted" data-i18n="ws.swAdbSub">Throttled to ~20 MB/s under ColorOS</span>
-            </span>
-            <input id="wsSwitchAdb" class="m3-switch__input" type="checkbox" checked>
-          </label>
+            <label class="m3-switch m3-seg-list__item">
+              <span>
+                <span class="m3-title-small" data-i18n="sim.swAdbTitle">USB ADB Channel</span><br>
+                <span class="m3-body-small m3-muted" data-i18n="ws.swAdbSub">Throttled to ~20 MB/s under ColorOS</span>
+              </span>
+              <input id="wsSwitchAdb" class="m3-switch__input" type="checkbox" checked>
+            </label>
 
-          <label class="m3-switch">
-            <span>
-              <span class="m3-title-small" data-i18n="sim.swGuardTitle">L4 Slow-Rail Isolation (&lt; 35 MB/s)</span><br>
-              <span class="m3-body-small m3-muted" data-i18n="sim.swGuardSub">Quarantines throttled ADB to protect tail latency</span>
-            </span>
-            <input id="wsSwitchGuard" class="m3-switch__input" type="checkbox" checked>
-          </label>
+            <label class="m3-switch m3-seg-list__item">
+              <span>
+                <span class="m3-title-small" data-i18n="sim.swGuardTitle">L4 Slow-Rail Isolation (&lt; 35 MB/s)</span><br>
+                <span class="m3-body-small m3-muted" data-i18n="sim.swGuardSub">Quarantines throttled ADB to protect tail latency</span>
+              </span>
+              <input id="wsSwitchGuard" class="m3-switch__input" type="checkbox" checked>
+            </label>
+          </div>
 
           <div class="m3-slider-field">
             <div class="m3-slider-field__top">
               <label for="wsStreamSlider" class="m3-title-small" data-i18n="ws.streamsLabel">Parallel Streams</label>
               <span id="wsStreamValue" class="m3-body-small m3-mono">4 streams</span>
             </div>
-            <input id="wsStreamSlider" class="m3-slider" type="range" min="1" max="8" value="4">
+            <div class="m3-slider-m3e" data-stops="8">
+              <input id="wsStreamSlider" class="m3-slider" type="range" min="1" max="8" value="4">
+            </div>
           </div>
 
           <div class="m3-card__subpanel">
@@ -330,6 +421,107 @@
           <p class="m3-body-small m3-muted" data-i18n="ws.outDesc">Base surface with hairline outline-variant for comparison specs.</p>
         </article>
       </div>
+    </section>
+
+    <!-- LST-01 Segmented Asymmetrical List interactive showcase -->
+    <section id="segmented-list" class="m3-ws-section m3-reveal">
+      <div class="m3-ws-heading-group">
+        <h2 class="m3-headline-large" data-i18n="ws.lstHeading">Segmented Asymmetrical List</h2>
+        <p class="m3-body-medium m3-muted" data-i18n="ws.lstLead">
+          Asymmetric 16px outer and 4px inner corners with 2px micro-gaps, corner expansion on selection, and Android 16 segmented switch rows.
+        </p>
+      </div>
+
+      <div class="hfx-lst-toolbar">
+        <span class="m3-title-small" data-i18n="ws.lstCountLabel">Group Item Count</span>
+        <div class="m3-segmented m3-segmented--compact" role="group" aria-label="Segmented list item count">
+          <button type="button" class="m3-segmented__btn" data-lst-count="1" aria-pressed="false" data-i18n="ws.lstCount1">1 Item · Solo</button>
+          <button type="button" class="m3-segmented__btn" data-lst-count="2" aria-pressed="false" data-i18n="ws.lstCount2">2 Items · Caps</button>
+          <button type="button" class="m3-segmented__btn" data-lst-count="4" aria-pressed="true" data-i18n="ws.lstCount4">4 Items · Full</button>
+        </div>
+      </div>
+
+      <article class="m3-card hfx-lst-card">
+        <div class="hfx-ctl-tags">
+          <span class="m3-chip m3-chip--assist m3-mono">LST</span>
+          <span class="m3-chip m3-chip--telemetry m3-chip--mlo">✓ [LST-01 · Segmented Asymmetrical]</span>
+        </div>
+
+        <div class="m3-ws-heading-group">
+          <h3 class="m3-title-large" data-i18n="ws.lstCardTitle">Segmented Asymmetrical Corners + Morph</h3>
+          <p class="m3-body-small m3-muted" data-i18n="ws.lstCardDesc">
+            SegmentedListItem + segmentedShapes (16px outer / 4px inner) + 2px micro-gap + corner expansion to 20px on press and selection.
+          </p>
+        </div>
+
+        <p class="m3-body-small m3-muted" data-i18n="ws.lstHint">
+          Click any item to test press and selection corner expansion (gap = 2px):
+        </p>
+
+        <div id="wsLstRadioList" class="m3-seg-list" role="radiogroup" aria-label="Segmented asymmetrical rail items">
+          <button type="button" class="m3-seg-list__item is-selected" role="radio" data-lst-item="wifi7" aria-checked="true" aria-selected="true">
+            <svg class="m3-seg-list__icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
+              <path d="M412-172q-28-28-28-68t28-68q28-28 68-28t68 28q28 28 28 68t-28 68q-28 28-68 28t-68-28Zm211.95-380.48q67.66 23.52 124.42 64.57 16.96 12.48 18.58 33.91 1.62 21.43-13.34 36.39-15.2 15.2-36.63 16.56-21.44 1.35-39.87-10.12-42.81-29.57-92.53-45.49-49.73-15.93-104.58-15.93-54.61 0-104.22 15.81-49.61 15.8-92.41 45.37-18.67 11.48-40.23 10.36-21.55-1.12-36.75-16.32-15.19-14.96-13.46-36.27 1.74-21.32 18.7-33.79 56.76-41.05 124.42-64.81Q403.72-576 480-576q76.28 0 143.95 23.52Zm92.26-222.5q111.16 41.02 201.92 114.83 17.2 14.72 18.94 36.03 1.73 21.32-13.46 36.51-16.2 16.2-38.63 15.82-22.44-.38-40.87-15.1-77.04-59.09-168.65-92.39-91.61-33.31-195.46-33.31-103.85 0-195.46 33.31-91.61 33.3-168.65 92.39-18.43 14.72-40.75 15.6-22.31.88-38.51-15.32-15.2-15.19-13.58-37.01 1.62-21.81 18.82-36.53 90.76-73.81 201.92-114.83Q354.96-816 480-816t236.21 41.02Z" />
+            </svg>
+            <span class="m3-seg-list__body">
+              <span class="m3-title-small" data-i18n="ws.lstItem1Title">Wireless · Wi-Fi 7 6 GHz</span>
+              <span class="m3-body-small m3-muted" data-i18n="ws.lstItem1Sub">Connected · Solid container + asymmetric outer radius</span>
+            </span>
+            <span class="m3-seg-list__radio" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="m3-seg-list__item" role="radio" data-lst-item="usb" aria-checked="false" aria-selected="false">
+            <svg class="m3-seg-list__icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
+              <path d="M426.49-110.93q-22.08-22.35-22.08-53.48 0-20.01 9.38-36.98 9.38-16.98 26.62-26.7v-100.5H324q-32.81 0-56.11-23.19-23.3-23.19-23.3-55.85v-80.22q-17-9.95-26.5-26.93t-9.5-37.22q0-31.37 22.4-53.48 22.41-22.11 53.64-22.11 31.46 0 53.41 22.11Q360-583.37 360-552q0 20.48-9.5 37.46-9.5 16.97-26.5 26.45V-408h116.41v-312h-44.32q-12.42 0-18.26-11.93-5.85-11.94 3.2-22.43l82.82-99.34q6.26-8.19 16.3-8.19 10.05 0 16 8.19l82.82 99.34q9.05 10.49 3.2 22.43Q576.33-720 563.91-720h-44.32v312H636v-68.41h-15.37q-9.2 0-14.91-5.84-5.72-5.84-5.72-15.03v-109.68q0-9.19 5.84-14.91 5.83-5.72 15.03-5.72h109.91q9.2 0 14.92 5.84 5.71 5.84 5.71 15.03v109.68q0 9.19-5.71 14.91-5.72 5.72-14.92 5.72h-15.37V-408q0 32.81-23.3 56.11-23.3 23.3-56.11 23.3H519.59v100.02q17.1 10.07 26.55 26.94 9.45 16.88 9.45 37.16 0 31.49-22.29 53.69-22.29 22.19-53.51 22.19t-53.3-22.34Z" />
+            </svg>
+            <span class="m3-seg-list__body">
+              <span class="m3-title-small" data-i18n="ws.lstItem2Title">Wired USB · rndis0 / NCM</span>
+              <span class="m3-body-small m3-muted" data-i18n="ws.lstItem2Sub">High-rate wired channel · Tight 4px inner corners</span>
+            </span>
+            <span class="m3-seg-list__radio" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="m3-seg-list__item" role="radio" data-lst-item="guard" aria-checked="false" aria-selected="false">
+            <svg class="m3-seg-list__icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
+              <path d="M466.33-92.97q-6.96-.62-12.92-2.86-132.67-43.47-213.11-162.1Q159.87-376.57 159.87-515v-177.85q0-26.28 14.41-47.3 14.42-21.02 38.76-30.22l237.13-90.8q14.68-5.72 29.83-5.72 15.15 0 29.83 5.72l237.13 90.8q24.34 9.2 38.76 30.22 14.41 21.02 14.41 47.3V-515q0 138.43-80.43 257.07-80.44 118.63-213.11 162.1-5.96 2.24-12.92 2.86-6.95.62-13.67.62t-13.67-.62ZM480-173.63q102.33-33.69 169.73-129 67.4-95.32 67.4-212.26v-177.96L480-783.65l-237.13 90.92V-515q0 117.05 67.4 212.37 67.4 95.31 169.73 129Zm0-304.89Z" />
+            </svg>
+            <span class="m3-seg-list__body">
+              <span class="m3-title-small" data-i18n="ws.lstItem3Title">L4 Slow-Rail Guard</span>
+              <span class="m3-body-small m3-muted" data-i18n="ws.lstItem3Sub">Quarantine below 35 MB/s · 2px micro-gap separation</span>
+            </span>
+            <span class="m3-seg-list__radio" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="m3-seg-list__item" role="radio" data-lst-item="telemetry" aria-checked="false" aria-selected="false">
+            <svg class="m3-seg-list__icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
+              <path d="M225.66-207.87q-17.44 0-29.62-11.96-12.17-11.97-12.17-29.33t12.02-29.54q12.03-12.17 29.48-12.17H229v-231.87q0-90.11 54.82-159.1 54.81-68.99 142.68-85.7v-51.09q0-22.39 15.55-37.95 15.56-15.55 37.95-15.55t37.95 15.55q15.55 15.56 15.55 37.95v51.09q88.11 16.71 142.8 85.58Q731-613.09 731-522.74v231.87h3.63q17.45 0 29.48 11.96 12.02 11.97 12.02 29.33t-12.02 29.54q-12.02 12.17-29.46 12.17H225.66ZM480-490.8Zm.03 405.56q-30.99 0-52.82-21.87-21.84-21.86-21.84-52.76h149.5q0 31.2-21.93 52.91-21.93 21.72-52.91 21.72ZM312-290.87h336v-231.87q0-70-49-119t-119-49q-70 0-119 49t-49 119v231.87Z" />
+            </svg>
+            <span class="m3-seg-list__body">
+              <span class="m3-title-small" data-i18n="ws.lstItem4Title">Live Transfer Telemetry</span>
+              <span class="m3-body-small m3-muted" data-i18n="ws.lstItem4Sub">NDJSON progress updates · Bottom large outer radius</span>
+            </span>
+            <span class="m3-seg-list__radio" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="hfx-ctl-block">
+          <span class="m3-body-small m3-muted" data-i18n="ws.lstSwitchHeading">Android 16 segmented switch list comparison</span>
+          <div class="m3-seg-list">
+            <label class="m3-switch m3-seg-list__item">
+              <span class="m3-title-small" data-i18n="ws.lstSw1">Enable dynamic corner morph</span>
+              <input id="wsLstSwMorph" class="m3-switch__input" type="checkbox" checked>
+            </label>
+            <label class="m3-switch m3-seg-list__item">
+              <span class="m3-title-small" data-i18n="ws.lstSw2">Quarantine slow rails</span>
+              <input id="wsLstSwGuard" class="m3-switch__input" type="checkbox">
+            </label>
+          </div>
+        </div>
+
+        <div class="m3-card__subpanel">
+          <p id="wsLstStatus" class="m3-body-small m3-mono"></p>
+        </div>
+      </article>
     </section>
 
     <!-- Motion tester -->

@@ -93,7 +93,8 @@ function initSiteTheme() {
   });
 }
 
-// M3E gliding pill indicators for segmented bars, v5 sidebar tabs, and desktop topbar nav
+// M3E gliding pill indicators for v5 sidebar tabs and desktop topbar nav
+// (Connected Button Groups use discrete 2px-gap full-pill morphing, not an overlapping indicator)
 function attachGlidingIndicator(container, activeSelector, indicatorClass, options = {}) {
   if (!container || container.classList.contains("has-indicator")) return null;
 
@@ -218,14 +219,6 @@ function attachGlidingIndicator(container, activeSelector, indicatorClass, optio
 }
 
 function initGlidingIndicators() {
-  document.querySelectorAll(".m3-segmented").forEach((group) => {
-    attachGlidingIndicator(
-      group,
-      '.m3-segmented__btn[aria-pressed="true"], .m3-segmented__btn[aria-selected="true"]',
-      "m3-segmented__indicator"
-    );
-  });
-
   document.querySelectorAll(".hfx-v5-sidebar").forEach((sidebar) => {
     attachGlidingIndicator(
       sidebar,
@@ -255,6 +248,147 @@ function initGlidingIndicators() {
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(refreshAllInstant);
   }
+}
+
+// SplitButtonLayout dropdown menus ([data-split-trigger] + click-outside / Escape / arrow keys)
+function initSplitButtons() {
+  const triggers = Array.from(document.querySelectorAll("[data-split-trigger]"));
+  if (!triggers.length) return;
+
+  const entries = triggers
+    .map((trigger) => {
+      const container = trigger.closest(".m3-split-btn");
+      const controlsId = trigger.getAttribute("aria-controls");
+      const menu = (controlsId && document.getElementById(controlsId))
+        || (container && container.querySelector(".m3-split-btn__menu"));
+      return menu ? { container, trigger, menu } : null;
+    })
+    .filter(Boolean);
+
+  if (!entries.length) return;
+
+  const setExpanded = (entry, isOpen) => {
+    entry.trigger.setAttribute("aria-expanded", String(isOpen));
+    entry.menu.hidden = !isOpen;
+  };
+
+  const closeAll = (exceptEntry = null) => {
+    entries.forEach((entry) => {
+      if (entry !== exceptEntry && entry.trigger.getAttribute("aria-expanded") === "true") {
+        setExpanded(entry, false);
+      }
+    });
+  };
+
+  entries.forEach((entry) => {
+    setExpanded(entry, entry.trigger.getAttribute("aria-expanded") === "true");
+
+    entry.trigger.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const willOpen = entry.trigger.getAttribute("aria-expanded") !== "true";
+      closeAll(entry);
+      setExpanded(entry, willOpen);
+    });
+
+    entry.menu.addEventListener("click", (event) => {
+      const item = event.target.closest('.m3-split-btn__item, [role="menuitem"]');
+      if (!item) return;
+      setExpanded(entry, false);
+      if (entry.container) {
+        entry.container.dispatchEvent(new CustomEvent("hfx:splitselect", {
+          bubbles: true,
+          detail: {
+            trigger: entry.trigger,
+            item,
+            value: item.dataset.splitValue || item.textContent.trim()
+          }
+        }));
+      }
+    });
+
+    entry.menu.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      const items = Array.from(entry.menu.querySelectorAll('.m3-split-btn__item, [role="menuitem"]'));
+      if (!items.length) return;
+      event.preventDefault();
+      const idx = items.indexOf(document.activeElement);
+      const next = event.key === "ArrowDown"
+        ? (idx + 1) % items.length
+        : (idx - 1 + items.length) % items.length;
+      items[next].focus();
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    const insideAny = entries.some((entry) => (
+      (entry.container && entry.container.contains(event.target))
+      || entry.menu.contains(event.target)
+    ));
+    if (!insideAny) closeAll();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const openEntry = entries.find((entry) => entry.trigger.getAttribute("aria-expanded") === "true");
+    if (!openEntry) return;
+    setExpanded(openEntry, false);
+    openEntry.trigger.focus();
+  });
+}
+
+// M3E Stop-Indicator Slider auto-sync (--slider-pct + discrete stop dots)
+function initM3ESliders() {
+  document.querySelectorAll(".m3-slider-m3e").forEach((wrap) => {
+    const input = wrap.querySelector('input[type="range"]');
+    if (!input) return;
+
+    const min = Number(input.min === "" ? 0 : input.min);
+    const max = Number(input.max === "" ? 100 : input.max);
+    const step = Number(input.step || 1);
+    const span = max - min;
+
+    let stopsEl = wrap.querySelector(".m3-slider-m3e__stops");
+    if (!stopsEl) {
+      stopsEl = document.createElement("span");
+      stopsEl.className = "m3-slider-m3e__stops";
+      stopsEl.setAttribute("aria-hidden", "true");
+      wrap.prepend(stopsEl);
+    }
+
+    if (stopsEl.children.length === 0) {
+      const explicitStops = Number(wrap.dataset.stops || 0);
+      const stepCount = span > 0 && step > 0 ? Math.round(span / step) + 1 : 0;
+      const count = explicitStops >= 2
+        ? explicitStops
+        : (stepCount >= 2 && stepCount <= 10 ? stepCount : 5);
+
+      for (let i = 0; i < count; i += 1) {
+        const pct = count === 1 ? 0 : (i / (count - 1)) * 100;
+        const dot = document.createElement("span");
+        dot.className = "m3-slider-m3e__stop";
+        dot.dataset.stopPct = String(pct);
+        dot.style.setProperty("--stop-pct", `${pct}%`);
+        stopsEl.appendChild(dot);
+      }
+    }
+
+    const dots = Array.from(stopsEl.querySelectorAll(".m3-slider-m3e__stop"));
+
+    const sync = () => {
+      const val = Number(input.value);
+      const pct = span > 0 ? Math.max(0, Math.min(100, ((val - min) / span) * 100)) : 0;
+      wrap.style.setProperty("--slider-pct", `${pct.toFixed(2)}%`);
+      dots.forEach((dot) => {
+        const dotPct = Number(dot.dataset.stopPct || parseFloat(dot.style.getPropertyValue("--stop-pct")) || 0);
+        dot.classList.toggle("is-active", dotPct < pct - 3.5);
+        dot.classList.toggle("is-covered", Math.abs(dotPct - pct) <= 4.5);
+      });
+    };
+
+    input.addEventListener("input", sync);
+    input.addEventListener("change", sync);
+    sync();
+  });
 }
 
 // Render provisional/verified data banner driven by HFX_DATA
@@ -357,6 +491,8 @@ function initSiteReveals() {
 document.addEventListener("DOMContentLoaded", () => {
   initSiteTheme();
   initGlidingIndicators();
+  initSplitButtons();
+  initM3ESliders();
   initSiteDrawer();
   initSiteCopyButtons();
   initSiteReveals();

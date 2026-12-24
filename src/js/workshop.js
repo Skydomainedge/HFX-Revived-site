@@ -156,6 +156,178 @@ function initTelemetrySegmented() {
   applyProfile("combined5g");
 }
 
+// CTL-02 interactive showcase: 4-state switch matrix, Connected Button Group, SplitButtonLayout & Stop-Indicator Slider
+function initCtl02Showcase() {
+  const swOn = document.getElementById("wsCtlSwOn");
+  const swOff = document.getElementById("wsCtlSwOff");
+  const swNote = document.getElementById("wsCtlSwitchNote");
+  const connBtns = document.querySelectorAll("[data-ctl-conn]");
+  const splitBox = document.getElementById("wsSplitDemo");
+  const splitMain = document.getElementById("wsSplitMainBtn");
+  const splitStatus = document.getElementById("wsSplitStatus");
+  const ctlSlider = document.getElementById("wsCtlSlider");
+  const ctlSliderWrap = document.getElementById("wsCtlSliderWrap");
+  const ctlSliderVal = document.getElementById("wsCtlSliderValue");
+
+  if (swOn && swOff && swNote) {
+    const syncSw = () => {
+      const a = swOn.checked ? "ON" : "OFF";
+      const b = swOff.checked ? "ON" : "OFF";
+      swNote.textContent = wsTr("ws.ctlSwNote", "Interactive switches: {a} / {b} · Disabled controls locked at 38% opacity")
+        .replace("{a}", a)
+        .replace("{b}", b);
+    };
+    swOn.addEventListener("change", syncSw);
+    swOff.addEventListener("change", syncSw);
+    window.addEventListener("hfx:langchange", syncSw);
+    syncSw();
+  }
+
+  if (connBtns.length) {
+    connBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        connBtns.forEach((other) => other.setAttribute("aria-pressed", String(other === btn)));
+      });
+    });
+  }
+
+  if (splitBox && splitStatus) {
+    let lastActionKey = "ws.splitIdle";
+    let lastActionFallback = "Ready · click main action or menu";
+
+    const renderSplitStatus = () => {
+      splitStatus.textContent = wsTr(lastActionKey, lastActionFallback);
+    };
+
+    if (splitMain) {
+      splitMain.addEventListener("click", () => {
+        lastActionKey = "ws.splitSaved";
+        lastActionFallback = "Action: Save Profile triggered";
+        renderSplitStatus();
+      });
+    }
+
+    splitBox.addEventListener("hfx:splitselect", (event) => {
+      const val = event.detail && event.detail.value;
+      if (val === "save-local") {
+        lastActionKey = "ws.splitAct1";
+        lastActionFallback = "Selected: Save to localStorage";
+      } else if (val === "export-json") {
+        lastActionKey = "ws.splitAct2";
+        lastActionFallback = "Selected: Export IPC JSON";
+      } else {
+        lastActionKey = "ws.splitAct3";
+        lastActionFallback = "Selected: Reset rail defaults";
+      }
+      renderSplitStatus();
+    });
+
+    window.addEventListener("hfx:langchange", renderSplitStatus);
+    renderSplitStatus();
+  }
+
+  if (ctlSlider && ctlSliderWrap && ctlSliderVal) {
+    const syncSlider = () => {
+      const min = Number(ctlSlider.min === "" ? 0 : ctlSlider.min);
+      const max = Number(ctlSlider.max === "" ? 100 : ctlSlider.max);
+      const val = Number(ctlSlider.value);
+      const pct = max > min ? Math.max(0, Math.min(100, ((val - min) / (max - min)) * 100)) : 0;
+      ctlSliderWrap.style.setProperty("--slider-pct", `${pct.toFixed(2)}%`);
+      ctlSliderVal.textContent = `${Math.round(val)}%`;
+    };
+    ctlSlider.addEventListener("input", syncSlider);
+    ctlSlider.addEventListener("change", syncSlider);
+    syncSlider();
+  }
+}
+
+// LST-01 Segmented Asymmetrical List interactive showcase (1 / 2 / 4 item switcher + radio selection + switch list)
+function initLst01Showcase() {
+  const listEl = document.getElementById("wsLstRadioList");
+  const countBtns = document.querySelectorAll("[data-lst-count]");
+  const swMorph = document.getElementById("wsLstSwMorph");
+  const swGuard = document.getElementById("wsLstSwGuard");
+  const statusEl = document.getElementById("wsLstStatus");
+  if (!listEl) return;
+
+  const items = Array.from(listEl.querySelectorAll("[data-lst-item]"));
+  if (!items.length) return;
+
+  let activeCount = 4;
+  let activeKey = items[0].dataset.lstItem;
+
+  const syncStatus = () => {
+    if (!statusEl) return;
+    const shapeDesc = activeCount === 1
+      ? wsTr("ws.lstShape1", "Solo (16px all outer)")
+      : activeCount === 2
+        ? wsTr("ws.lstShape2", "Caps (top/bottom 16px, inner 4px)")
+        : wsTr("ws.lstShape4", "Full (16px ends, 4px inner, 20px selected)");
+    const morphFlag = swMorph && swMorph.checked ? "ON" : "OFF";
+    const guardFlag = swGuard && swGuard.checked ? "ON" : "OFF";
+    statusEl.textContent = wsTr("ws.lstStatusTpl", "{count} visible · {shape} · Selected: {item} · Switches: {morph}/{guard}")
+      .replace("{count}", String(activeCount))
+      .replace("{shape}", shapeDesc)
+      .replace("{item}", activeKey)
+      .replace("{morph}", morphFlag)
+      .replace("{guard}", guardFlag);
+  };
+
+  const applySelection = (key) => {
+    activeKey = key;
+    items.forEach((item) => {
+      const on = item.dataset.lstItem === activeKey;
+      item.setAttribute("aria-checked", String(on));
+      item.setAttribute("aria-selected", String(on));
+      item.classList.toggle("is-selected", on);
+    });
+    syncStatus();
+  };
+
+  const applyCount = (count) => {
+    activeCount = Math.max(1, Math.min(items.length, Number(count) || 4));
+    countBtns.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(Number(btn.dataset.lstCount) === activeCount));
+    });
+
+    const visibleItems = [];
+    items.forEach((item, idx) => {
+      const isHidden = idx >= activeCount;
+      item.hidden = isHidden;
+      item.classList.remove("is-seg-first", "is-seg-last", "is-seg-only");
+      if (!isHidden) visibleItems.push(item);
+    });
+
+    if (visibleItems.length === 1) {
+      visibleItems[0].classList.add("is-seg-only");
+    } else if (visibleItems.length > 1) {
+      visibleItems[0].classList.add("is-seg-first");
+      visibleItems[visibleItems.length - 1].classList.add("is-seg-last");
+    }
+
+    if (!visibleItems.some((item) => item.dataset.lstItem === activeKey)) {
+      applySelection(visibleItems[0].dataset.lstItem);
+    } else {
+      syncStatus();
+    }
+  };
+
+  items.forEach((item) => {
+    item.addEventListener("click", () => applySelection(item.dataset.lstItem));
+  });
+
+  countBtns.forEach((btn) => {
+    btn.addEventListener("click", () => applyCount(Number(btn.dataset.lstCount)));
+  });
+
+  if (swMorph) swMorph.addEventListener("change", syncStatus);
+  if (swGuard) swGuard.addEventListener("change", syncStatus);
+  window.addEventListener("hfx:langchange", syncStatus);
+
+  applyCount(4);
+  applySelection(activeKey);
+}
+
 // Modal dialog sheet
 function initModalSheet() {
   const backdrop = document.getElementById("ipcSheetBackdrop");
@@ -194,6 +366,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initMotionTester();
   initFilterChips();
   initControlsSandbox();
+  initCtl02Showcase();
+  initLst01Showcase();
   initTelemetrySegmented();
   initModalSheet();
 });

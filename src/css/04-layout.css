@@ -29,7 +29,7 @@
 }
 
 .m3-section--band {
-  background-color: var(--md-sys-color-surface-container-low);
+  background-color: var(--md-sys-color-surface-dim);
 }
 
 .m3-section__head {

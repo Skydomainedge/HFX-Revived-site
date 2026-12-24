@@ -185,6 +185,23 @@ html.hfx-booting *::after {
     var(--md-sys-motion-spring-default-spatial) both;
 }
 
+@keyframes m3-popover-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.m3-popover-animate {
+  transform-origin: top left;
+  animation: m3-popover-enter var(--md-sys-motion-duration-fast-spatial)
+    var(--md-sys-motion-spring-fast-spatial) both;
+}
+
 /* 6. Reduced-motion accessibility guard */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -200,7 +217,12 @@ html.hfx-booting *::after {
     --md-sys-motion-duration-slow-effects: 1ms;
   }
 
-  .m3-morph-press:active:not(:disabled, [aria-disabled="true"]) {
+  .m3-morph-press:active:not(:disabled, [aria-disabled="true"]),
+  .m3-segmented__btn:active:not(:disabled, [aria-disabled="true"]),
+  .m3-btn-group__btn:active:not(:disabled, [aria-disabled="true"]),
+  .m3-split-btn__main:active:not(:disabled, [aria-disabled="true"]),
+  .m3-split-btn__trigger:active:not(:disabled, [aria-disabled="true"]),
+  .m3-seg-list__item:active:not(:disabled, [aria-disabled="true"]) {
     transform: none;
   }
 
@@ -222,6 +244,8 @@ html.hfx-booting *::after {
 
   .m3-pulse-dot,
   .m3-sheet-animate,
+  .m3-popover-animate,
+  .m3-split-btn__menu,
   .m3-panel-enter {
     animation: none;
   }

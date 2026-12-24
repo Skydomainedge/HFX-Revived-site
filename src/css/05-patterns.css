@@ -14,7 +14,8 @@
   gap: var(--md-sys-space-5);
   padding: var(--md-sys-space-7);
   border-radius: var(--md-sys-shape-corner-extra-large-plus);
-  background-color: var(--md-sys-color-surface-container);
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid color-mix(in srgb, var(--hfx-surface-card-border) 55%, transparent);
 }
 
 .hfx-app-window__bar {
@@ -36,7 +37,8 @@
 
 .hfx-canvas-frame {
   border-radius: var(--md-sys-shape-corner-large);
-  background-color: var(--md-sys-color-surface-container-lowest);
+  background-color: var(--hfx-surface-chart);
+  border: 1px solid color-mix(in srgb, var(--hfx-surface-card-border) 48%, transparent);
   padding: var(--md-sys-space-3);
   overflow: hidden;
 }
@@ -55,7 +57,8 @@
   gap: var(--md-sys-space-3);
   padding: var(--md-sys-space-4);
   border-radius: var(--md-sys-shape-corner-large);
-  background-color: var(--md-sys-color-surface-container-lowest);
+  background-color: var(--hfx-surface-chart);
+  border: 1px solid color-mix(in srgb, var(--hfx-surface-card-border) 48%, transparent);
 }
 
 .hfx-lane-row {
@@ -78,7 +81,7 @@
   position: relative;
   height: 20px;
   border-radius: var(--md-sys-shape-corner-full);
-  background-color: var(--md-sys-color-surface-container-high);
+  background-color: var(--hfx-surface-track);
   overflow: hidden;
 }
 
@@ -140,7 +143,8 @@
   gap: var(--md-sys-space-3);
   padding: var(--md-sys-space-7);
   border-radius: var(--md-sys-shape-corner-extra-large);
-  background-color: var(--md-sys-color-surface-container);
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid color-mix(in srgb, var(--hfx-surface-card-border) 55%, transparent);
 }
 
 .hfx-stat-card__num {
@@ -181,47 +185,18 @@
   color: var(--hfx-on-status-warn-container);
 }
 
-/* 3. Interactive flow stepper (Home) */
+/* 3. Interactive flow stepper (Home — inherits LST-01 .m3-seg-list geometry) */
 .hfx-stepper-list {
   display: flex;
   flex-direction: column;
-  gap: var(--md-sys-space-3);
+  gap: var(--md-sys-space-micro, 2px);
 }
 
 .hfx-step-btn {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  text-align: left;
-  display: flex;
-  align-items: center;
+  justify-content: flex-start;
   gap: var(--md-sys-space-4);
   padding: var(--md-sys-space-4) var(--md-sys-space-5);
-  border: 0;
-  border-radius: var(--md-sys-shape-corner-large);
-  background-color: var(--md-sys-color-surface-container);
-  color: var(--md-sys-color-on-surface);
   cursor: pointer;
-  transition:
-    background-color var(--md-sys-motion-duration-fast-effects) var(--md-sys-motion-spring-fast-effects),
-    color var(--md-sys-motion-duration-fast-effects) var(--md-sys-motion-spring-fast-effects),
-    border-radius var(--md-sys-motion-duration-fast-spatial) var(--md-sys-motion-spring-fast-spatial),
-    transform var(--md-sys-motion-duration-fast-spatial) var(--md-sys-motion-spring-fast-spatial);
-}
-
-.hfx-step-btn:hover {
-  background-color: var(--md-sys-color-surface-container-high);
-}
-
-.hfx-step-btn:active {
-  border-radius: var(--md-sys-shape-corner-medium);
-  transform: scale(0.985);
-}
-
-.hfx-step-btn[aria-selected="true"] {
-  background-color: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
-  border-radius: var(--md-sys-shape-corner-extra-large);
 }
 
 .hfx-step-btn__num {
@@ -233,7 +208,7 @@
   font-family: var(--md-ref-typeface-mono);
   font-size: var(--md-sys-typescale-label-medium-size);
   font-weight: 700;
-  background-color: var(--md-sys-color-surface-container-lowest);
+  background-color: var(--hfx-surface-track);
   color: var(--md-sys-color-on-surface);
   flex: none;
   transition:
@@ -248,48 +223,17 @@
   transform: scale(1.06);
 }
 
-/* 4. Layered architecture explorer (Architecture) */
+/* 4. Layered architecture explorer (Architecture — inherits LST-01 .m3-seg-list geometry) */
 .hfx-layer-stack {
   display: flex;
   flex-direction: column;
-  gap: var(--md-sys-space-3);
+  gap: var(--md-sys-space-micro, 2px);
 }
 
 .hfx-layer-btn {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  text-align: left;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   gap: var(--md-sys-space-4);
   padding: var(--md-sys-space-4) var(--md-sys-space-5);
-  border: 0;
-  border-radius: var(--md-sys-shape-corner-large);
-  background-color: var(--md-sys-color-surface-container-low);
-  color: var(--md-sys-color-on-surface);
   cursor: pointer;
-  transition:
-    background-color var(--md-sys-motion-duration-fast-effects) var(--md-sys-motion-spring-fast-effects),
-    color var(--md-sys-motion-duration-fast-effects) var(--md-sys-motion-spring-fast-effects),
-    transform var(--md-sys-motion-duration-fast-spatial) var(--md-sys-motion-spring-fast-spatial),
-    border-radius var(--md-sys-motion-duration-fast-spatial) var(--md-sys-motion-spring-fast-spatial);
-}
-
-.hfx-layer-btn:hover {
-  background-color: var(--md-sys-color-surface-container-high);
-}
-
-.hfx-layer-btn[aria-selected="true"] {
-  background-color: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
-  border-radius: var(--md-sys-shape-corner-extra-large);
-}
-
-.hfx-layer-btn:active {
-  border-radius: var(--md-sys-shape-corner-medium);
-  transform: scale(0.985);
 }
 
 .hfx-layer-tag {
@@ -298,7 +242,7 @@
   font-weight: 700;
   padding: var(--md-sys-space-1) var(--md-sys-space-3);
   border-radius: var(--md-sys-shape-corner-full);
-  background-color: var(--md-sys-color-surface-container-highest);
+  background-color: var(--hfx-surface-track);
   color: var(--md-sys-color-on-surface);
   flex: none;
   transition:
@@ -316,19 +260,27 @@
 .hfx-kv-list {
   display: flex;
   flex-direction: column;
-  gap: var(--md-sys-space-3);
+  gap: var(--md-sys-space-micro, 2px);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.hfx-kv-row {
+.hfx-kv-row,
+.hfx-v5-rail-row {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
   gap: var(--md-sys-space-1);
   padding: var(--md-sys-space-4);
+  background-color: var(--md-sys-color-surface-container-high);
+  cursor: default;
+}
+
+.hfx-kv-row:not(.m3-seg-list__item),
+.hfx-v5-rail-row:not(.m3-seg-list__item) {
   border-radius: var(--md-sys-shape-corner-large);
-  background-color: var(--md-sys-color-surface-container);
 }
 
 /* 5. Simulator balanced instrument workbench & v5 App concept shell */
@@ -347,15 +299,20 @@
 .hfx-ctrl-group {
   display: flex;
   flex-direction: column;
-  gap: var(--md-sys-space-2);
-  padding: var(--md-sys-space-3) var(--md-sys-space-4);
+  gap: var(--md-sys-space-3);
+  padding: var(--md-sys-space-4);
   border-radius: var(--md-sys-shape-corner-large);
   background-color: var(--md-sys-color-surface-container);
 }
 
-.hfx-ctrl-group .m3-switch {
+.hfx-ctrl-group .m3-switch:not(.m3-seg-list__item) {
   padding: var(--md-sys-space-1) var(--md-sys-space-2);
   margin: 0 calc(var(--md-sys-space-2) * -1);
+}
+
+.hfx-ctrl-group .m3-switch.m3-seg-list__item {
+  margin: 0;
+  padding: var(--md-sys-space-3) var(--md-sys-space-4);
 }
 
 .hfx-ctrl-row {
@@ -370,6 +327,16 @@
   flex-direction: column;
   gap: var(--md-sys-space-1);
   min-width: 0;
+}
+
+.hfx-ctrl-field .m3-segmented {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hfx-ctrl-field .m3-segmented::-webkit-scrollbar {
+  display: none;
 }
 
 .hfx-rail-list {
@@ -424,7 +391,7 @@
 .hfx-gauge-bar {
   height: 8px;
   border-radius: var(--md-sys-shape-corner-full);
-  background-color: var(--md-sys-color-surface-container-highest);
+  background-color: var(--hfx-surface-track);
   overflow: hidden;
 }
 
@@ -539,8 +506,8 @@
 }
 
 .hfx-bus-tag--policy {
-  background-color: var(--md-sys-color-surface-container-highest);
-  color: var(--md-sys-color-on-surface);
+  background-color: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
 }
 
 .hfx-bus-card__speed {
@@ -559,7 +526,8 @@
   padding: var(--md-sys-space-3);
   margin-top: var(--md-sys-space-1);
   border-radius: var(--md-sys-shape-corner-medium);
-  background-color: var(--md-sys-color-surface-container-low);
+  background-color: var(--md-sys-color-surface-container-high);
+  border: 1px solid color-mix(in srgb, var(--hfx-surface-card-border) 42%, transparent);
 }
 
 /* Simulator preset dock (inline single-row pill on desktop, floating M3E dock on mobile) */
@@ -615,7 +583,7 @@
 .hfx-idm-track {
   padding: 4px;
   border-radius: var(--md-sys-shape-corner-full);
-  background-color: var(--md-sys-color-surface-container-lowest);
+  background-color: var(--hfx-surface-track);
   overflow: hidden;
 }
 
@@ -650,7 +618,8 @@
 
 .hfx-v5-shell {
   border-radius: var(--md-sys-shape-corner-extra-large-plus);
-  background-color: var(--md-sys-color-surface-container);
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid color-mix(in srgb, var(--hfx-surface-card-border) 55%, transparent);
   padding: var(--md-sys-space-6);
   display: flex;
   flex-direction: column;
@@ -671,7 +640,7 @@
   gap: var(--md-sys-space-2);
   padding: var(--md-sys-space-4);
   border-radius: var(--md-sys-shape-corner-large);
-  background-color: var(--md-sys-color-surface-container-low);
+  background-color: var(--md-sys-color-surface-container);
 }
 
 .hfx-v5-sidebar .m3-v-indicator {
@@ -753,7 +722,7 @@
 .hfx-v5-pane {
   padding: var(--md-sys-space-5);
   border-radius: var(--md-sys-shape-corner-large);
-  background-color: var(--md-sys-color-surface-container-low);
+  background-color: var(--md-sys-color-surface-container);
   display: flex;
   flex-direction: column;
   gap: var(--md-sys-space-4);
@@ -774,6 +743,7 @@
   overflow-x: auto;
   border-radius: var(--md-sys-shape-corner-extra-large);
   background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid color-mix(in srgb, var(--hfx-surface-card-border) 55%, transparent);
 }
 
 .hfx-table {
@@ -813,11 +783,13 @@
   padding: var(--md-sys-space-6);
   border-radius: var(--md-sys-shape-corner-extra-large);
   background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid color-mix(in srgb, var(--hfx-surface-card-border) 55%, transparent);
 }
 
 .hfx-phase-card--active {
   background-color: var(--md-sys-color-primary-container);
   color: var(--md-sys-color-on-primary-container);
+  border-color: transparent;
 }
 
 /* 6b. Provisional status strip, log cards & real screenshot slot */
@@ -841,6 +813,7 @@
   padding: var(--md-sys-space-5);
   border-radius: var(--md-sys-shape-corner-extra-large);
   background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid color-mix(in srgb, var(--hfx-surface-card-border) 55%, transparent);
 }
 
 .hfx-log-excerpt {
@@ -848,6 +821,7 @@
   padding: var(--md-sys-space-3) var(--md-sys-space-4);
   border-radius: var(--md-sys-shape-corner-medium);
   background-color: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid color-mix(in srgb, var(--hfx-surface-card-border) 45%, transparent);
   font-family: var(--md-ref-typeface-mono);
   font-size: 0.8rem;
   line-height: 1.55;
@@ -859,6 +833,46 @@
   width: 100%;
   height: auto;
   border-radius: var(--md-sys-shape-corner-large);
+}
+
+/* 6c. Workshop CTL-02 & LST-01 interactive pattern showcases */
+.hfx-ctl-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md-sys-space-2);
+}
+
+.hfx-ctl-subcard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-3);
+  padding: var(--md-sys-space-4) var(--md-sys-space-5);
+  border-radius: var(--md-sys-shape-corner-large);
+  background-color: var(--md-sys-color-surface-container);
+}
+
+.hfx-ctl-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-2);
+}
+
+.hfx-lst-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md-sys-space-3);
+  padding: var(--md-sys-space-3) var(--md-sys-space-5);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid color-mix(in srgb, var(--hfx-surface-card-border) 55%, transparent);
+}
+
+.hfx-lst-card {
+  gap: var(--md-sys-space-5);
 }
 
 /* 7. Responsive adjustments */
@@ -882,26 +896,30 @@
 
   .hfx-preset-dock {
     position: fixed;
-    left: var(--md-sys-space-3);
-    right: var(--md-sys-space-3);
+    left: 50%;
+    transform: translateX(-50%);
     bottom: max(12px, env(safe-area-inset-bottom));
     z-index: var(--md-sys-z-topbar);
-    justify-content: center;
-    pointer-events: none;
-  }
-
-  .hfx-preset-dock .m3-segmented {
-    pointer-events: auto;
-    width: auto;
-    max-width: 100%;
+    width: max-content;
+    max-width: calc(100vw - var(--md-sys-space-6));
     padding: 5px;
-    scroll-padding-inline: var(--md-sys-space-3);
-    border: 1px solid var(--md-sys-color-outline-variant);
+    border: 1px solid var(--hfx-surface-card-border);
     border-radius: var(--md-sys-shape-corner-full);
-    background-color: color-mix(in srgb, var(--md-sys-color-surface-container-high) 96%, transparent);
+    background-color: color-mix(in srgb, var(--md-sys-color-surface-container-low) 92%, transparent);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     box-shadow: var(--md-sys-elevation-level3);
+    overflow: hidden;
+  }
+
+  .hfx-preset-dock .m3-segmented {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-full);
+    background-color: transparent;
+    scroll-padding-inline: var(--md-sys-space-2);
   }
 
   .hfx-preset-dock .m3-segmented__btn {

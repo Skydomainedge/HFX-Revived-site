@@ -116,21 +116,23 @@
               </svg>
               <span data-i18n="sim.grpWifi">Wireless Link</span>
             </span>
-            <label class="m3-switch">
-              <span>
-                <span class="m3-title-small" data-i18n="sim.swWifiTitle">Wi-Fi 7 6 GHz · 320 MHz</span><br>
-                <span class="m3-body-small m3-muted" data-i18n="sim.swWifiSub">Primary 6 GHz wireless channel</span>
-              </span>
-              <input id="simWifi7" class="m3-switch__input" type="checkbox" checked>
-            </label>
+            <div class="m3-seg-list">
+              <label class="m3-switch m3-seg-list__item">
+                <span>
+                  <span class="m3-title-small" data-i18n="sim.swWifiTitle">Wi-Fi 7 6 GHz · 320 MHz</span><br>
+                  <span class="m3-body-small m3-muted" data-i18n="sim.swWifiSub">Primary 6 GHz wireless channel</span>
+                </span>
+                <input id="simWifi7" class="m3-switch__input" type="checkbox" checked>
+              </label>
 
-            <label class="m3-switch">
-              <span>
-                <span class="m3-title-small" data-i18n="sim.swMlo5Title">Wi-Fi 7 MLO · 5 GHz 160 MHz</span><br>
-                <span class="m3-body-small m3-muted" data-i18n="sim.swMlo5Sub">Dual-band STR aggregation with 6 GHz</span>
-              </span>
-              <input id="simWifi5Mlo" class="m3-switch__input" type="checkbox">
-            </label>
+              <label class="m3-switch m3-seg-list__item">
+                <span>
+                  <span class="m3-title-small" data-i18n="sim.swMlo5Title">Wi-Fi 7 MLO · 5 GHz 160 MHz</span><br>
+                  <span class="m3-body-small m3-muted" data-i18n="sim.swMlo5Sub">Dual-band STR aggregation with 6 GHz</span>
+                </span>
+                <input id="simWifi5Mlo" class="m3-switch__input" type="checkbox">
+              </label>
+            </div>
 
             <div class="hfx-ctrl-row">
               <div class="hfx-ctrl-field">
@@ -158,21 +160,23 @@
               </svg>
               <span data-i18n="sim.grpUsb">Wired USB Link</span>
             </span>
-            <label class="m3-switch">
-              <span>
-                <span class="m3-title-small" data-i18n="sim.swRndisTitle">USB Virtual NIC (rndis0 / NCM)</span><br>
-                <span class="m3-body-small m3-muted" data-i18n="sim.swRndisSub">High-rate wired channel over USB</span>
-              </span>
-              <input id="simRndis0" class="m3-switch__input" type="checkbox" checked>
-            </label>
+            <div class="m3-seg-list">
+              <label class="m3-switch m3-seg-list__item">
+                <span>
+                  <span class="m3-title-small" data-i18n="sim.swRndisTitle">USB Virtual NIC (rndis0 / NCM)</span><br>
+                  <span class="m3-body-small m3-muted" data-i18n="sim.swRndisSub">High-rate wired channel over USB</span>
+                </span>
+                <input id="simRndis0" class="m3-switch__input" type="checkbox" checked>
+              </label>
 
-            <label class="m3-switch">
-              <span>
-                <span class="m3-title-small" data-i18n="sim.swAdbTitle">USB ADB Channel</span><br>
-                <span class="m3-body-small m3-muted" data-i18n="sim.swAdbSub">Fallback ADB link (~20 MB/s under ColorOS)</span>
-              </span>
-              <input id="simAdb" class="m3-switch__input" type="checkbox" checked>
-            </label>
+              <label class="m3-switch m3-seg-list__item">
+                <span>
+                  <span class="m3-title-small" data-i18n="sim.swAdbTitle">USB ADB Channel</span><br>
+                  <span class="m3-body-small m3-muted" data-i18n="sim.swAdbSub">Fallback ADB link (~20 MB/s under ColorOS)</span>
+                </span>
+                <input id="simAdb" class="m3-switch__input" type="checkbox" checked>
+              </label>
+            </div>
 
             <div class="hfx-ctrl-field">
               <span class="m3-label-medium m3-muted" data-i18n="sim.usbLabel">USB Interface Spec (Phone / Tablet)</span>
@@ -192,21 +196,23 @@
               </svg>
               <span data-i18n="sim.grpPolicy">Scheduling &amp; Environment</span>
             </span>
-            <label class="m3-switch">
-              <span>
-                <span class="m3-title-small" data-i18n="sim.swCapTitle">ColorOS Wired Throttling</span><br>
-                <span class="m3-body-small m3-muted" data-i18n="sim.swCapSub">Simulates OS-level limits on USB NIC &amp; ADB</span>
-              </span>
-              <input id="simColorOsCap" class="m3-switch__input" type="checkbox" checked>
-            </label>
+            <div class="m3-seg-list">
+              <label class="m3-switch m3-seg-list__item">
+                <span>
+                  <span class="m3-title-small" data-i18n="sim.swCapTitle">ColorOS Wired Throttling</span><br>
+                  <span class="m3-body-small m3-muted" data-i18n="sim.swCapSub">Simulates OS-level limits on USB NIC &amp; ADB</span>
+                </span>
+                <input id="simColorOsCap" class="m3-switch__input" type="checkbox" checked>
+              </label>
 
-            <label class="m3-switch">
-              <span>
-                <span class="m3-title-small" data-i18n="sim.swGuardTitle">L4 Slow-Rail Isolation (&lt; 35 MB/s)</span><br>
-                <span class="m3-body-small m3-muted" data-i18n="sim.swGuardSub">Quarantines throttled ADB to protect tail latency</span>
-              </span>
-              <input id="simL4Guard" class="m3-switch__input" type="checkbox">
-            </label>
+              <label class="m3-switch m3-seg-list__item">
+                <span>
+                  <span class="m3-title-small" data-i18n="sim.swGuardTitle">L4 Slow-Rail Isolation (&lt; 35 MB/s)</span><br>
+                  <span class="m3-body-small m3-muted" data-i18n="sim.swGuardSub">Quarantines throttled ADB to protect tail latency</span>
+                </span>
+                <input id="simL4Guard" class="m3-switch__input" type="checkbox">
+              </label>
+            </div>
           </div>
         </article>
 
@@ -363,27 +369,31 @@
 
             <div class="hfx-v5-pane" role="tabpanel" data-v5-panel="rails" hidden>
               <h3 class="m3-title-large" data-i18n="sim.v5RailsTitle">Per-Rail Health Strip</h3>
-              <div class="hfx-kv-row">
-                <span class="m3-title-small">Wi-Fi 7 6 GHz · 381.2 MB/s</span>
-                <span class="m3-body-small m3-muted" data-i18n="sim.v5Rail1Desc">Primary 6 GHz wireless rail over 5GbE backhaul.</span>
-              </div>
-              <div class="hfx-kv-row">
-                <span class="m3-title-small">USB Virtual NIC (<code>rndis0</code>) · 110.0 MB/s</span>
-                <span class="m3-body-small m3-muted" data-i18n="sim.v5Rail2Desc">Wired USB NIC rail active alongside wireless.</span>
-              </div>
-              <div class="hfx-kv-row">
-                <span class="m3-title-small">USB ADB · 20.0 MB/s</span>
-                <span class="m3-body-small m3-muted" data-i18n="sim.v5Rail3Desc">Throttled slow rail; eligible for L4 quarantine.</span>
+              <div class="hfx-kv-list m3-seg-list">
+                <div class="hfx-kv-row hfx-v5-rail-row m3-seg-list__item">
+                  <span class="m3-title-small">Wi-Fi 7 6 GHz · 381.2 MB/s</span>
+                  <span class="m3-body-small m3-muted" data-i18n="sim.v5Rail1Desc">Primary 6 GHz wireless rail over 5GbE backhaul.</span>
+                </div>
+                <div class="hfx-kv-row hfx-v5-rail-row m3-seg-list__item">
+                  <span class="m3-title-small">USB Virtual NIC (<code>rndis0</code>) · 110.0 MB/s</span>
+                  <span class="m3-body-small m3-muted" data-i18n="sim.v5Rail2Desc">Wired USB NIC rail active alongside wireless.</span>
+                </div>
+                <div class="hfx-kv-row hfx-v5-rail-row m3-seg-list__item">
+                  <span class="m3-title-small">USB ADB · 20.0 MB/s</span>
+                  <span class="m3-body-small m3-muted" data-i18n="sim.v5Rail3Desc">Throttled slow rail; eligible for L4 quarantine.</span>
+                </div>
               </div>
             </div>
 
             <div class="hfx-v5-pane" role="tabpanel" data-v5-panel="integrity" hidden>
               <h3 class="m3-title-large" data-i18n="sim.v5LogTitle">L3 Lifecycle &amp; L6 Atomic Commit</h3>
-              <div class="hfx-kv-row">
-                <span class="m3-body-small m3-mono" data-i18n="sim.v5Log1">L3 · session.quiesce: 0 orphan workers, 0 open handles</span>
-              </div>
-              <div class="hfx-kv-row">
-                <span class="m3-body-small m3-mono" data-i18n="sim.v5Log2">L6 · atomic.rename: destination published only after checksum match</span>
+              <div class="hfx-kv-list m3-seg-list">
+                <div class="hfx-kv-row hfx-v5-rail-row m3-seg-list__item">
+                  <span class="m3-body-small m3-mono" data-i18n="sim.v5Log1">L3 · session.quiesce: 0 orphan workers, 0 open handles</span>
+                </div>
+                <div class="hfx-kv-row hfx-v5-rail-row m3-seg-list__item">
+                  <span class="m3-body-small m3-mono" data-i18n="sim.v5Log2">L6 · atomic.rename: destination published only after checksum match</span>
+                </div>
               </div>
             </div>
           </div>
