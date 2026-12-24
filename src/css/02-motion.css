@@ -295,7 +295,8 @@ html.hfx-booting *::after {
   .m3-focal-shape:hover .m3-focal-shape__plate,
   .m3-focal-shape.is-active .m3-focal-shape__plate,
   .m3-focal-tile:hover .m3-focal-shape__plate,
-  .m3-focal-tile[aria-pressed="true"] .m3-focal-shape__plate {
+  .m3-focal-tile[aria-pressed="true"] .m3-focal-shape__plate,
+  .m3-focal-slot__layer {
     transform: none;
   }
 }

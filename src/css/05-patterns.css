@@ -20,9 +20,27 @@
 
 .hfx-app-window__bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--md-sys-space-3);
+}
+
+.hfx-hero-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md-sys-space-2) var(--md-sys-space-1);
+}
+
+.hfx-hero-controls .m3-segmented {
+  max-width: 100%;
+}
+
+.hfx-hero-controls .m3-btn--text {
+  flex: none;
+  padding: 0 var(--md-sys-space-2);
 }
 
 .hfx-app-window__metric {
@@ -242,6 +260,10 @@
   cursor: pointer;
 }
 
+.hfx-layer-btn > span:first-child {
+  min-width: 0;
+}
+
 .hfx-layer-tag {
   font-family: var(--md-ref-typeface-mono);
   font-size: var(--md-sys-typescale-label-medium-size);
@@ -418,9 +440,10 @@
 
 .hfx-sim-kpi-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--md-sys-space-3);
+  gap: var(--md-sys-space-2) var(--md-sys-space-3);
   min-height: 36px;
 }
 
@@ -590,7 +613,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--md-sys-space-2);
-  min-height: 24px;
+  min-height: 28px;
 }
 
 .hfx-diag-row {
@@ -846,6 +869,20 @@
   background-color: var(--md-sys-color-surface-container);
 }
 
+.hfx-table .m3-chip {
+  white-space: nowrap;
+}
+
+.hfx-table td:nth-child(2) {
+  white-space: nowrap;
+  min-width: 118px;
+}
+
+.hfx-table td:nth-child(3) {
+  white-space: nowrap;
+  min-width: 124px;
+}
+
 .hfx-table tr:last-child td {
   border-bottom: 0;
 }
@@ -1009,6 +1046,106 @@
   }
 }
 
+@media (max-width: 767px) {
+  /* Transform benchmark table into LST-01 segmented asymmetrical cards on mobile */
+  .hfx-table-wrap {
+    overflow-x: visible;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    padding: 0;
+  }
+
+  .hfx-table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .hfx-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .hfx-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--md-sys-space-micro, 2px);
+  }
+
+  .hfx-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--md-sys-space-2) var(--md-sys-space-3);
+    padding: var(--md-sys-space-4);
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-seg-inner, 4px);
+    background-color: var(--md-sys-color-surface-container-high);
+  }
+
+  .hfx-table tbody tr:first-child {
+    border-radius: var(--md-sys-shape-corner-seg-outer, 16px) var(--md-sys-shape-corner-seg-outer, 16px)
+      var(--md-sys-shape-corner-seg-inner, 4px) var(--md-sys-shape-corner-seg-inner, 4px);
+  }
+
+  .hfx-table tbody tr:last-child {
+    border-radius: var(--md-sys-shape-corner-seg-inner, 4px) var(--md-sys-shape-corner-seg-inner, 4px)
+      var(--md-sys-shape-corner-seg-outer, 16px) var(--md-sys-shape-corner-seg-outer, 16px);
+  }
+
+  .hfx-table tbody tr:only-child {
+    border-radius: var(--md-sys-shape-corner-seg-outer, 16px);
+  }
+
+  .hfx-table tbody td {
+    display: block;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .hfx-table tbody td:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .hfx-table tbody td:nth-child(3) {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    align-self: center;
+    min-width: 0;
+  }
+
+  .hfx-table tbody td:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-width: 0;
+    font-size: var(--md-sys-typescale-title-large-size);
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .hfx-table tbody td:nth-child(4) {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    line-height: 1.55;
+  }
+
+  .hfx-table tbody tr .m3-chip--assist {
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+}
+
 @media (max-width: 680px) {
   .hfx-ctrl-row,
   .hfx-gauge-split {
@@ -1020,8 +1157,17 @@
   .hfx-app-window,
   .hfx-stat-card,
   .hfx-v5-shell,
-  .hfx-phase-card {
+  .hfx-phase-card,
+  .hfx-log-card {
     padding: var(--md-sys-space-5);
+  }
+
+  .hfx-sim-card {
+    padding: var(--md-sys-space-4);
+  }
+
+  .hfx-ctrl-group {
+    padding: var(--md-sys-space-3);
   }
 
   .hfx-timeline {

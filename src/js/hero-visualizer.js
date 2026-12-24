@@ -35,9 +35,10 @@ function initHeroVisualizer() {
     const labelTarget = pauseBtn.querySelector(".m3-btn__label") || pauseBtn;
     const iconPath = pauseBtn.querySelector("svg path");
     pauseBtn.setAttribute("aria-pressed", String(paused));
+    pauseBtn.setAttribute("aria-label", paused ? "Resume lane motion" : "Pause lane motion");
     labelTarget.textContent = paused
-      ? (i18n ? i18n.t("ui.resumeMotion", "Resume Motion") : "Resume Motion")
-      : (i18n ? i18n.t("ui.pauseMotion", "Pause Motion") : "Pause Motion");
+      ? (i18n ? i18n.t("ui.resumeMotion", "Resume") : "Resume")
+      : (i18n ? i18n.t("ui.pauseMotion", "Pause") : "Pause");
     if (iconPath) iconPath.setAttribute("d", paused ? ICON_PATH_PLAY : ICON_PATH_PAUSE);
     board.classList.toggle("is-paused", paused);
   }

@@ -181,9 +181,8 @@ function initSimulator() {
   const idmCanvas = document.getElementById("simIdmCanvas");
   const chunkPctEl = document.getElementById("simChunkPct");
   const chunkLegendEl = document.getElementById("simChunkLegend");
-  const burstLoaderEl = document.getElementById("simBurstLoader");
-  const burstDoneEl = document.getElementById("simBurstDoneFocal");
-  const standbyFocalEl = document.getElementById("simStandbyFocal");
+  const burstFocalEl = document.getElementById("simBurstFocal");
+  const diagFocalEl = document.getElementById("simDiagFocal");
   const canvas = document.getElementById("simHistoryCanvas");
   if (!swWifi || !swMlo5 || !canvas) return;
 
@@ -212,8 +211,8 @@ function initSimulator() {
   let burstElapsed = 0;
 
   function syncBurstFocal() {
-    if (burstLoaderEl) burstLoaderEl.hidden = !burstActive;
-    if (burstDoneEl) burstDoneEl.hidden = !(burstCompleted && !burstActive);
+    if (!burstFocalEl) return;
+    burstFocalEl.dataset.state = burstActive ? "running" : (burstCompleted ? "done" : "idle");
   }
   let burstSentMB = 0;
   let burstSampleAcc = 0;
@@ -786,7 +785,7 @@ function initSimulator() {
     setText("simBusWifiMeta", res.busWifiMeta);
     setText("simBusUsbMeta", res.busUsbMeta);
     setText("simDiagnosticNote", res.note);
-    if (standbyFocalEl) standbyFocalEl.hidden = res.total > 0;
+    if (diagFocalEl) diagFocalEl.dataset.state = res.total > 0 ? "active" : "standby";
 
     setText("simWifiVal", `${res.wifi6.toFixed(1)} MB/s`);
     setText("simMlo5Val", `${res.wifi5.toFixed(1)} MB/s`);

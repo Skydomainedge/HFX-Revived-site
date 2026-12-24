@@ -670,6 +670,8 @@ html[lang="zh-CN"] .m3-display-medium {
   border-radius: var(--md-sys-shape-corner-full);
   font-family: var(--md-ref-typeface-mono);
   font-size: var(--md-sys-typescale-label-medium-size);
+  white-space: nowrap;
+  flex: none;
 }
 
 .m3-chip--usb {
@@ -1753,6 +1755,76 @@ html[lang="zh-CN"] .m3-display-medium {
   animation-play-state: paused;
 }
 
+/* Fixed-footprint stateful cross-morphing focal slot (0px layout shift across states) */
+.m3-focal-slot {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--slot-size, 28px);
+  height: var(--slot-size, 28px);
+  flex: none;
+  isolation: isolate;
+}
+
+.m3-focal-slot__layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.62) rotate(-24deg);
+  will-change: opacity, transform;
+  transition:
+    opacity var(--md-sys-motion-duration-fast-effects) var(--md-sys-motion-spring-fast-effects),
+    transform var(--md-sys-motion-duration-default-spatial) var(--md-sys-motion-spring-default-spatial);
+}
+
+.m3-focal-slot[data-state="idle"] > .m3-focal-slot__layer[data-slot="idle"],
+.m3-focal-slot[data-state="running"] > .m3-focal-slot__layer[data-slot="running"],
+.m3-focal-slot[data-state="done"] > .m3-focal-slot__layer[data-slot="done"],
+.m3-focal-slot[data-state="active"] > .m3-focal-slot__layer[data-slot="active"],
+.m3-focal-slot[data-state="standby"] > .m3-focal-slot__layer[data-slot="standby"] {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.m3-focal-slot:not([data-state="running"]) .m3-loader__blob {
+  animation-play-state: paused;
+}
+
+.m3-focal-slot .m3-loader {
+  --loader-size: 100%;
+  width: 100%;
+  height: 100%;
+}
+
+.m3-focal-slot .m3-focal-shape {
+  --focal-size: var(--slot-size, 28px);
+  --focal-icon-size: 16px;
+  width: 100%;
+  height: 100%;
+}
+
+.m3-focal-slot__badge {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--md-sys-shape-corner-full);
+  display: grid;
+  place-items: center;
+  background-color: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
+  border: 1px solid color-mix(in srgb, var(--hfx-surface-card-border) 70%, transparent);
+}
+
+.m3-focal-slot__icon,
+.m3-focal-slot__badge > svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
 /* SHP-02 Workshop 4-slot curated focal gallery */
 .m3-focal-grid {
   display: grid;
@@ -2114,6 +2186,11 @@ html[lang="zh-CN"] .m3-display-medium {
     padding: var(--md-sys-space-1) var(--md-sys-space-3);
   }
 
+  .m3-chip--telemetry {
+    white-space: nowrap;
+    flex: none;
+  }
+
   .m3-ws-main {
     padding: var(--md-sys-space-8) var(--md-sys-space-4) var(--md-sys-space-14);
   }
@@ -2121,5 +2198,47 @@ html[lang="zh-CN"] .m3-display-medium {
   .m3-card,
   .m3-app-preview {
     padding: var(--md-sys-space-5);
+  }
+}
+
+@media (max-width: 460px) {
+  .m3-topbar__inner {
+    padding: var(--md-sys-space-3);
+    gap: var(--md-sys-space-2);
+  }
+
+  .m3-brand {
+    gap: var(--md-sys-space-2);
+    font-size: 0.96rem;
+    white-space: nowrap;
+    flex: none;
+  }
+
+  .m3-brand__mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .m3-topbar__actions {
+    gap: 6px;
+    flex: none;
+  }
+
+  .m3-topbar__actions .m3-btn--sm {
+    min-height: 36px;
+    padding: 0 10px;
+    gap: 4px;
+    font-size: 0.78rem;
+  }
+
+  .m3-topbar__actions .m3-btn--sm .m3-btn__icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .m3-topbar__actions .m3-btn--icon {
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
   }
 }
