@@ -181,6 +181,9 @@ function initSimulator() {
   const idmCanvas = document.getElementById("simIdmCanvas");
   const chunkPctEl = document.getElementById("simChunkPct");
   const chunkLegendEl = document.getElementById("simChunkLegend");
+  const burstLoaderEl = document.getElementById("simBurstLoader");
+  const burstDoneEl = document.getElementById("simBurstDoneFocal");
+  const standbyFocalEl = document.getElementById("simStandbyFocal");
   const canvas = document.getElementById("simHistoryCanvas");
   if (!swWifi || !swMlo5 || !canvas) return;
 
@@ -205,7 +208,13 @@ function initSimulator() {
   let shiftProgress = 1; // 0 -> 1 over 240ms when existing bars step left by 1 discrete slot
   let exitingBar = null; // Outgoing leftmost sample shrinking cleanly top-to-bottom
   let burstActive = false;
+  let burstCompleted = false;
   let burstElapsed = 0;
+
+  function syncBurstFocal() {
+    if (burstLoaderEl) burstLoaderEl.hidden = !burstActive;
+    if (burstDoneEl) burstDoneEl.hidden = !(burstCompleted && !burstActive);
+  }
   let burstSentMB = 0;
   let burstSampleAcc = 0;
   let sampleTick = 0;
@@ -449,6 +458,8 @@ function initSimulator() {
     idmInitialCount = 0;
     idmDynamicSplits = 0;
     burstSentMB = 0;
+    burstCompleted = false;
+    syncBurstFocal();
     drawIdmBar(base);
   }
 
@@ -685,6 +696,8 @@ function initSimulator() {
         burstSentMB = DATASET_MB;
         drawIdmBar(base);
         burstActive = false;
+        burstCompleted = base.total > 0;
+        syncBurstFocal();
         if (burstBtn) burstBtn.disabled = false;
         if (statusEl) {
           statusEl.textContent = `${tr("sim.burstDone", "20 GB burst complete")} · ${realTag} ${burstRealElapsed.toFixed(1)}s · ${wifiTag} ${base.wirelessTotal.toFixed(1)} + ${usbTag} ${base.usbTotal.toFixed(1)} MB/s`;
@@ -773,6 +786,7 @@ function initSimulator() {
     setText("simBusWifiMeta", res.busWifiMeta);
     setText("simBusUsbMeta", res.busUsbMeta);
     setText("simDiagnosticNote", res.note);
+    if (standbyFocalEl) standbyFocalEl.hidden = res.total > 0;
 
     setText("simWifiVal", `${res.wifi6.toFixed(1)} MB/s`);
     setText("simMlo5Val", `${res.wifi5.toFixed(1)} MB/s`);
@@ -870,6 +884,8 @@ function initSimulator() {
       const key = btn.dataset.simPreset;
       if (!PRESETS[key]) return;
       burstActive = false;
+      burstCompleted = false;
+      syncBurstFocal();
       if (burstBtn) burstBtn.disabled = false;
       presetButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
       centerPresetInDock(btn, false);
@@ -898,6 +914,8 @@ function initSimulator() {
       initIdmRandomRanges();
       drawIdmBar(base);
       burstActive = true;
+      burstCompleted = false;
+      syncBurstFocal();
       burstElapsed = 0;
       burstRealElapsed = 0;
       burstSentMB = 0;
@@ -911,6 +929,8 @@ function initSimulator() {
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
       burstActive = false;
+      burstCompleted = false;
+      syncBurstFocal();
       if (burstBtn) burstBtn.disabled = false;
       state = { ...DEFAULT_STATE };
       try { window.localStorage.removeItem(SIM_STORAGE_KEY); } catch (_) { /* noop */ }

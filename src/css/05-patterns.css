@@ -170,6 +170,12 @@
   flex: none;
 }
 
+.hfx-icon-badge svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
 .hfx-icon-badge--secondary {
   background-color: var(--md-sys-color-secondary-container);
   color: var(--md-sys-color-on-secondary-container);
@@ -580,6 +586,25 @@
   gap: var(--md-sys-space-2);
 }
 
+.hfx-chunk-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-sys-space-2);
+  min-height: 24px;
+}
+
+.hfx-diag-row {
+  display: flex;
+  align-items: center;
+  gap: var(--md-sys-space-3);
+}
+
+.hfx-diag-row > p {
+  margin: 0;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
 .hfx-idm-track {
   padding: 4px;
   border-radius: var(--md-sys-shape-corner-full);
@@ -675,6 +700,9 @@
   position: relative;
   z-index: 1;
   width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--md-sys-space-3);
   text-align: left;
   padding: var(--md-sys-space-3) var(--md-sys-space-4);
   border: 0;
@@ -689,6 +717,58 @@
     color var(--md-sys-motion-duration-fast-effects) var(--md-sys-motion-spring-fast-effects),
     transform var(--md-sys-motion-duration-fast-spatial) var(--md-sys-motion-spring-fast-spatial),
     border-radius var(--md-sys-motion-duration-fast-spatial) var(--md-sys-motion-spring-fast-spatial);
+}
+
+.hfx-v5-nav-icon,
+.hfx-phase-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.hfx-v5-pane-head,
+.hfx-schema-head,
+.hfx-phase-head {
+  display: flex;
+  align-items: center;
+  gap: var(--md-sys-space-3);
+}
+
+.hfx-phase-head {
+  gap: var(--md-sys-space-2);
+}
+
+.hfx-inspector-head {
+  display: flex;
+  align-items: center;
+  gap: var(--md-sys-space-4);
+}
+
+.hfx-inspector-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-space-2);
+  min-width: 0;
+}
+
+.hfx-attr-anchors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--md-sys-space-4) var(--md-sys-space-6);
+}
+
+.hfx-attr-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-sys-space-3);
+}
+
+.hfx-attr-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .hfx-v5-nav-item::before {

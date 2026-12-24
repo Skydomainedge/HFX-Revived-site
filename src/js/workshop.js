@@ -328,6 +328,56 @@ function initLst01Showcase() {
   applySelection(activeKey);
 }
 
+// SHP-02 Curated Focal Shapes interactive showcase (Loader pause/resume + 4-slot budget readout)
+function initShp02Showcase() {
+  const tiles = Array.from(document.querySelectorAll("[data-shp-slot]"));
+  const loaderEl = document.getElementById("wsShpLoader");
+  const statusEl = document.getElementById("wsShpStatus");
+  if (!tiles.length || !statusEl) return;
+
+  let activeSlot = "loader";
+  let loaderPaused = false;
+
+  const renderStatus = () => {
+    if (activeSlot === "loader") {
+      const stateText = loaderPaused
+        ? wsTr("ws.shpPaused", "Paused (click Loader tile to resume)")
+        : wsTr("ws.shpRunning", "Morphing (click Loader tile to pause)");
+      statusEl.textContent = wsTr("ws.shpDescLoader", "Slot 1 · Loader · Active burst progress only · {state}").replace("{state}", stateText);
+    } else if (activeSlot === "burst") {
+      statusEl.textContent = wsTr("ws.shpDescBurst", "Slot 2 · SoftBurst (10-lobe) · Verification badges & schema milestones · Budget: <= 2 per page");
+    } else if (activeSlot === "clover") {
+      statusEl.textContent = wsTr("ws.shpDescClover", "Slot 3 · Clover4 (4-petal) · Identity, author & layer inspector emblems · Rotates 90deg on switch");
+    } else {
+      statusEl.textContent = wsTr("ws.shpDescSunny", "Slot 4 · Sunny (8-lobe) · Empty standby states & transfer completion anchors");
+    }
+  };
+
+  tiles.forEach((tile) => {
+    tile.addEventListener("click", () => {
+      const slot = tile.dataset.shpSlot;
+      activeSlot = slot;
+      tiles.forEach((t) => t.setAttribute("aria-pressed", String(t === tile)));
+
+      if (slot === "loader" && loaderEl) {
+        loaderPaused = !loaderPaused;
+        loaderEl.classList.toggle("is-paused", loaderPaused);
+      } else {
+        const focal = tile.querySelector(".m3-focal-shape");
+        if (focal) {
+          focal.classList.remove("is-spinning");
+          void focal.offsetWidth;
+          focal.classList.add("is-spinning");
+        }
+      }
+      renderStatus();
+    });
+  });
+
+  window.addEventListener("hfx:langchange", renderStatus);
+  renderStatus();
+}
+
 // Modal dialog sheet
 function initModalSheet() {
   const backdrop = document.getElementById("ipcSheetBackdrop");
@@ -368,6 +418,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initControlsSandbox();
   initCtl02Showcase();
   initLst01Showcase();
+  initShp02Showcase();
   initTelemetrySegmented();
   initModalSheet();
 });

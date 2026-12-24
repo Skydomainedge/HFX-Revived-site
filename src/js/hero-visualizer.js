@@ -26,13 +26,19 @@ function initHeroVisualizer() {
   let shownSpeed = 511.2;
   let speedRaf = null;
 
+  const ICON_PATH_PAUSE = "M610.76-177.41q-34.24 0-58.62-24.38-24.38-24.39-24.38-58.62v-439.18q0-34.23 24.38-58.62 24.38-24.38 58.62-24.38h88.83q34.23 0 58.62 24.38 24.38 24.39 24.38 58.62v439.18q0 34.23-24.38 58.62-24.39 24.38-58.62 24.38h-88.83Zm-350.35 0q-34.23 0-58.62-24.38-24.38-24.39-24.38-58.62v-439.18q0-34.23 24.38-58.62 24.39-24.38 58.62-24.38h88.83q34.24 0 58.62 24.38 24.38 24.39 24.38 58.62v439.18q0 34.23-24.38 58.62-24.38 24.38-58.62 24.38h-88.83Zm350.35-83h88.83v-439.18h-88.83v439.18Zm-350.35 0h88.83v-439.18h-88.83v439.18Zm0-439.18v439.18-439.18Zm350.35 0v439.18-439.18Z";
+  const ICON_PATH_PLAY = "M327.87-277.7v-404.6q0-18.87 12.6-30.31 12.6-11.43 29.33-11.43 5.27 0 11.11 1.62 5.85 1.62 11.25 4.97l312.49 202.91q9.2 6.04 14.42 15.34 5.21 9.29 5.21 19.36t-5.21 19.37q-5.22 9.3-14.42 15.01l-312.5 203.04q-5.4 3.35-11.39 4.91-5.99 1.55-11.39 1.55-16.55 0-29.03-11.43-12.47-11.44-12.47-30.31Zm84-203.3Zm-1 127.5L606.5-480 410.87-606.5v253Z";
+
   function syncPauseLabel() {
     if (!pauseBtn) return;
     const i18n = window.HFX_I18N;
+    const labelTarget = pauseBtn.querySelector(".m3-btn__label") || pauseBtn;
+    const iconPath = pauseBtn.querySelector("svg path");
     pauseBtn.setAttribute("aria-pressed", String(paused));
-    pauseBtn.textContent = paused
+    labelTarget.textContent = paused
       ? (i18n ? i18n.t("ui.resumeMotion", "Resume Motion") : "Resume Motion")
       : (i18n ? i18n.t("ui.pauseMotion", "Pause Motion") : "Pause Motion");
+    if (iconPath) iconPath.setAttribute("d", paused ? ICON_PATH_PLAY : ICON_PATH_PAUSE);
     board.classList.toggle("is-paused", paused);
   }
 
