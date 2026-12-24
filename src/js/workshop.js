@@ -341,9 +341,12 @@ function initShp02Showcase() {
   const renderStatus = () => {
     if (activeSlot === "loader") {
       const stateText = loaderPaused
-        ? wsTr("ws.shpPaused", "Paused (click Loader tile to resume)")
-        : wsTr("ws.shpRunning", "Morphing (click Loader tile to pause)");
-      statusEl.textContent = wsTr("ws.shpDescLoader", "Slot 1 · Loader · Active burst progress only · {state}").replace("{state}", stateText);
+        ? wsTr("ws.shpPaused", "Paused (click tile to resume)")
+        : wsTr("ws.shpRunning", "Running (click tile to pause)");
+      statusEl.textContent = wsTr(
+        "ws.shpDescLoader",
+        "Slot 1 · ContainedLoadingIndicator (androidx.compose.material3 / nsh07/Tomato) · 7-polygon morph (SoftBurst → Cookie9 → Pentagon → Pill → Sunny → Cookie4 → Oval), 650ms damped-spring beat + compound rotation · {state}"
+      ).replace("{state}", stateText);
     } else if (activeSlot === "burst") {
       statusEl.textContent = wsTr("ws.shpDescBurst", "Slot 2 · SoftBurst (10-lobe) · Verification badges & schema milestones · Budget: <= 2 per page");
     } else if (activeSlot === "clover") {

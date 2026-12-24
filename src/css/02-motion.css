@@ -202,29 +202,6 @@ html.hfx-booting *::after {
     var(--md-sys-motion-spring-fast-spatial) both;
 }
 
-@keyframes m3-loader-morph {
-  0% {
-    border-radius: 56% 44% 58% 42% / 44% 56% 44% 56%;
-    transform: rotate(0deg) scale(1);
-  }
-  25% {
-    border-radius: 42% 58% 46% 54% / 58% 42% 56% 44%;
-    transform: rotate(90deg) scale(0.94);
-  }
-  50% {
-    border-radius: 58% 42% 44% 56% / 46% 54% 58% 42%;
-    transform: rotate(180deg) scale(1.03);
-  }
-  75% {
-    border-radius: 44% 56% 56% 44% / 54% 46% 42% 58%;
-    transform: rotate(270deg) scale(0.95);
-  }
-  100% {
-    border-radius: 56% 44% 58% 42% / 44% 56% 44% 56%;
-    transform: rotate(360deg) scale(1);
-  }
-}
-
 @keyframes m3-focal-spin {
   0% {
     transform: rotate(0deg) scale(1);
@@ -282,14 +259,8 @@ html.hfx-booting *::after {
   .m3-popover-animate,
   .m3-split-btn__menu,
   .m3-panel-enter,
-  .m3-loader__blob,
   .m3-focal-shape.is-spinning .m3-focal-shape__plate {
     animation: none;
-  }
-
-  .m3-loader__blob {
-    border-radius: 52% 48% 54% 46% / 46% 54% 48% 52%;
-    transform: none;
   }
 
   .m3-focal-shape:hover .m3-focal-shape__plate,

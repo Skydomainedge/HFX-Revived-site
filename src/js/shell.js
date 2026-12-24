@@ -432,6 +432,269 @@ function initM3ESliders() {
   });
 }
 
+// Authentic Material 3 Expressive 7-polygon ContainedLoadingIndicator morph engine
+// Matches androidx.compose.material3.LoadingIndicatorDefaults.IndeterminateIndicatorPolygons:
+// SoftBurst -> Cookie9Sided -> Pentagon -> Pill -> Sunny -> Cookie4Sided -> Oval
+// MorphIntervalMillis = 650ms, damped spring (zeta=0.6, stiffness=200), +50deg/beat drift + +90deg/beat spring kick
+function initM3ELoaders() {
+  const loaderEls = Array.from(document.querySelectorAll(".m3-loader"));
+  if (!loaderEls.length) return;
+
+  const SAMPLES = 60;
+  const BEAT_MS = 650;
+  const ZETA = 0.6;
+  const STIFFNESS = 200;
+  const WN = Math.sqrt(STIFFNESS);
+  const WD = WN * Math.sqrt(1 - ZETA * ZETA);
+  const ALPHA = ZETA * WN;
+  const ALPHA_OVER_WD = ALPHA / WD;
+
+  function rawSpring(tSec) {
+    const decay = Math.exp(-ALPHA * tSec);
+    return 1 - decay * (Math.cos(WD * tSec) + ALPHA_OVER_WD * Math.sin(WD * tSec));
+  }
+  const SPRING_END = rawSpring(BEAT_MS / 1000);
+  function springProgress(localMs) {
+    const tSec = Math.max(0, Math.min(BEAT_MS, localMs)) / 1000;
+    return rawSpring(tSec) / SPRING_END;
+  }
+
+  const cosTable = new Float32Array(SAMPLES);
+  const sinTable = new Float32Array(SAMPLES);
+  const thetas = new Float32Array(SAMPLES);
+  for (let i = 0; i < SAMPLES; i += 1) {
+    const theta = (2 * Math.PI * i) / SAMPLES;
+    thetas[i] = theta;
+    cosTable[i] = Math.cos(theta);
+    sinTable[i] = Math.sin(theta);
+  }
+
+  function rSoftBurst(t) {
+    return 39.8 + 6.7 * Math.cos(10 * t);
+  }
+
+  function rCookie9Sided(t) {
+    return 41.2 + 4.4 * Math.cos(9 * t) - 0.7 * Math.cos(18 * t);
+  }
+
+  function rPentagon(t) {
+    const sides = 5;
+    const rOuter = 46.5;
+    const rc = 10.5;
+    const half = Math.PI / sides;
+    const rcCenter = rOuter - rc;
+    const period = 2 * half;
+    let ang = (((t + Math.PI / 2) % period) + period) % period;
+    if (ang > half) ang = period - ang;
+    const apothem = rcCenter * Math.cos(half) + rc;
+    const tTrans = Math.atan2(rc * Math.sin(half), rcCenter + rc * Math.cos(half));
+    if (ang <= tTrans) {
+      const b = rcCenter * Math.cos(ang);
+      return b + Math.sqrt(Math.max(0, b * b - (rcCenter * rcCenter - rc * rc)));
+    }
+    return apothem / Math.cos(half - ang);
+  }
+
+  function rPill(t) {
+    const halfLen = 45.8;
+    const halfH = 25.5;
+    const offset = halfLen - halfH;
+    let a = Math.abs((((t + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) - Math.PI);
+    if (a > Math.PI / 2) a = Math.PI - a;
+    if (a <= Math.atan2(halfH, offset)) {
+      const b = offset * Math.cos(a);
+      return b + Math.sqrt(Math.max(0, b * b - (offset * offset - halfH * halfH)));
+    }
+    return halfH / Math.sin(a);
+  }
+
+  function rSunny(t) {
+    return 41.2 + 5.2 * Math.cos(8 * t);
+  }
+
+  function rCookie4Sided(t) {
+    const u = t - Math.PI / 4;
+    return 38.8 + 7.6 * Math.cos(4 * u) - 0.8 * Math.cos(8 * u);
+  }
+
+  function rOval(t) {
+    const rx = 46.0;
+    const ry = 29.0;
+    const ct = Math.cos(t);
+    const st = Math.sin(t);
+    return (rx * ry) / Math.hypot(ry * ct, rx * st);
+  }
+
+  const SHAPE_DEFS = [
+    ["SoftBurst", rSoftBurst],
+    ["Cookie9Sided", rCookie9Sided],
+    ["Pentagon", rPentagon],
+    ["Pill", rPill],
+    ["Sunny", rSunny],
+    ["Cookie4Sided", rCookie4Sided],
+    ["Oval", rOval]
+  ];
+
+  const SHAPE_NAMES = SHAPE_DEFS.map((def) => def[0]);
+  const SHAPE_RADII = SHAPE_DEFS.map((def) => {
+    const arr = new Float32Array(SAMPLES);
+    for (let i = 0; i < SAMPLES; i += 1) {
+      arr[i] = def[1](thetas[i]);
+    }
+    return arr;
+  });
+
+  const px = new Float32Array(SAMPLES);
+  const py = new Float32Array(SAMPLES);
+
+  function buildMorphPath(radiiA, radiiB, factor) {
+    for (let i = 0; i < SAMPLES; i += 1) {
+      const r = radiiA[i] + (radiiB[i] - radiiA[i]) * factor;
+      px[i] = 50 + r * cosTable[i];
+      py[i] = 50 + r * sinTable[i];
+    }
+
+    const parts = new Array(SAMPLES + 1);
+    parts[0] = `M${px[0].toFixed(2)} ${py[0].toFixed(2)}`;
+    for (let i = 0; i < SAMPLES; i += 1) {
+      const prev = (i - 1 + SAMPLES) % SAMPLES;
+      const next = (i + 1) % SAMPLES;
+      const next2 = (i + 2) % SAMPLES;
+      const c1x = px[i] + (px[next] - px[prev]) / 6;
+      const c1y = py[i] + (py[next] - py[prev]) / 6;
+      const c2x = px[next] - (px[next2] - px[i]) / 6;
+      const c2y = py[next] - (py[next2] - py[i]) / 6;
+      parts[i + 1] = `C${c1x.toFixed(2)} ${c1y.toFixed(2)} ${c2x.toFixed(2)} ${c2y.toFixed(2)} ${px[next].toFixed(2)} ${py[next].toFixed(2)}`;
+    }
+    return `${parts.join("")}Z`;
+  }
+
+  const staticPath = buildMorphPath(SHAPE_RADII[0], SHAPE_RADII[0], 0);
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const instances = loaderEls.map((el) => {
+    const legacyBlob = el.querySelector(".m3-loader__blob");
+    if (legacyBlob) legacyBlob.remove();
+
+    let svgEl = el.querySelector("svg.m3-loader__svg");
+    if (!svgEl) {
+      svgEl = document.createElementNS(SVG_NS, "svg");
+      svgEl.setAttribute("class", "m3-loader__svg");
+      svgEl.setAttribute("viewBox", "0 0 100 100");
+      svgEl.setAttribute("aria-hidden", "true");
+      el.appendChild(svgEl);
+    }
+
+    let pathEl = svgEl.querySelector("path.m3-loader__path");
+    if (!pathEl) {
+      pathEl = document.createElementNS(SVG_NS, "path");
+      pathEl.setAttribute("class", "m3-loader__path");
+      svgEl.appendChild(pathEl);
+    }
+
+    pathEl.setAttribute("d", staticPath);
+    svgEl.style.transform = "rotate(0deg)";
+    el.dataset.loaderShape = SHAPE_NAMES[0];
+
+    return {
+      el,
+      svgEl,
+      pathEl,
+      slot: el.closest(".m3-focal-slot"),
+      elapsedMs: 0,
+      lastTs: null,
+      active: false
+    };
+  });
+
+  function isLoaderActive(inst) {
+    if (reducedMotionQuery.matches || document.hidden) return false;
+    if (inst.el.hidden || inst.el.closest("[hidden]")) return false;
+    if (inst.el.classList.contains("is-paused")) return false;
+    if (inst.slot && inst.slot.dataset.state !== "running") return false;
+    return true;
+  }
+
+  function renderInstance(inst) {
+    const totalBeats = inst.elapsedMs / BEAT_MS;
+    const beatIndex = Math.floor(totalBeats);
+    const localMs = inst.elapsedMs - beatIndex * BEAT_MS;
+    const localFrac = localMs / BEAT_MS;
+    const s = springProgress(localMs);
+
+    const idxA = beatIndex % SHAPE_RADII.length;
+    const idxB = (idxA + 1) % SHAPE_RADII.length;
+    const angleDeg = ((beatIndex + localFrac) * 50 + (beatIndex + s) * 90) % 360;
+
+    inst.pathEl.setAttribute("d", buildMorphPath(SHAPE_RADII[idxA], SHAPE_RADII[idxB], s));
+    inst.svgEl.style.transform = `rotate(${angleDeg.toFixed(2)}deg)`;
+    inst.el.dataset.loaderShape = SHAPE_NAMES[s >= 0.5 ? idxB : idxA];
+  }
+
+  let rafId = null;
+
+  function tick(now) {
+    let anyActive = false;
+    for (let i = 0; i < instances.length; i += 1) {
+      const inst = instances[i];
+      if (!inst.active) continue;
+      anyActive = true;
+      if (inst.lastTs !== null) {
+        const dt = Math.min(64, Math.max(0, now - inst.lastTs));
+        inst.elapsedMs += dt;
+      }
+      inst.lastTs = now;
+      renderInstance(inst);
+    }
+    rafId = anyActive ? window.requestAnimationFrame(tick) : null;
+  }
+
+  function syncActiveState() {
+    let anyActive = false;
+    const isReduced = reducedMotionQuery.matches;
+    instances.forEach((inst) => {
+      const nextActive = isLoaderActive(inst);
+      inst.active = nextActive;
+      if (!nextActive) {
+        inst.lastTs = null;
+        if (isReduced) {
+          inst.pathEl.setAttribute("d", staticPath);
+          inst.svgEl.style.transform = "rotate(0deg)";
+          inst.el.dataset.loaderShape = SHAPE_NAMES[0];
+        }
+      } else {
+        anyActive = true;
+      }
+      inst.el.dataset.loaderState = isReduced ? "static" : (nextActive ? "running" : "paused");
+    });
+
+    if (anyActive && rafId === null) {
+      rafId = window.requestAnimationFrame(tick);
+    } else if (!anyActive && rafId !== null) {
+      window.cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  const observedSlots = new Set();
+  instances.forEach((inst) => {
+    const selfObserver = new MutationObserver(syncActiveState);
+    selfObserver.observe(inst.el, { attributes: true, attributeFilter: ["class", "hidden"] });
+
+    if (inst.slot && !observedSlots.has(inst.slot)) {
+      observedSlots.add(inst.slot);
+      const slotObserver = new MutationObserver(syncActiveState);
+      slotObserver.observe(inst.slot, { attributes: true, attributeFilter: ["data-state", "hidden"] });
+    }
+  });
+
+  document.addEventListener("visibilitychange", syncActiveState);
+  if (reducedMotionQuery.addEventListener) {
+    reducedMotionQuery.addEventListener("change", syncActiveState);
+  }
+  syncActiveState();
+}
+
 // Render provisional/verified data banner driven by HFX_DATA
 function syncDataStatusBanners() {
   if (!window.HFX_DATA) return;
@@ -536,6 +799,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initGlidingIndicators();
   initSplitButtons();
   initM3ESliders();
+  initM3ELoaders();
   initSiteDrawer();
   initSiteCopyButtons();
   initSiteReveals();
